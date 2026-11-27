@@ -1,0 +1,46 @@
+version: 1
+reviewed_on: "2026-11-25"
+providers:
+  cpcb_ogd:
+    purpose: observed_station_air_quality
+    status: candidate_requires_phase4_poc
+    source_register_id: S01
+    data_kind: observation
+    required_metadata: [provider, station_id, observed_at, fetched_at, parameter, value, unit, quality_status]
+    fallback: unavailable_or_explicitly_stale_cache
+    never_substitute_with: open_meteo_forecast
+  open_meteo_air_quality:
+    purpose: hourly_pollutant_forecast
+    status: candidate_requires_phase4_poc_and_terms_review
+    source_register_id: S04
+    data_kind: forecast
+    required_metadata: [provider, model_or_product, valid_at, fetched_at, parameter, value, unit, quality_status]
+    fallback: unavailable
+    forbidden_mapping:
+      - relabel_european_aqi_as_india_national_aqi
+      - relabel_us_aqi_as_india_national_aqi
+  open_meteo_weather:
+    purpose: weather_context
+    status: candidate_requires_phase4_poc_and_terms_review
+    source_register_id: S15
+    data_kind: forecast
+    required_metadata: [provider, valid_at, fetched_at, parameter, value, unit]
+  open_meteo_geocoding:
+    purpose: locality_search
+    status: candidate_requires_phase3_or_4_poc
+    source_register_id: S09
+    user_confirmation_required: true
+    precise_location_storage_default: false
+  google_gemini:
+    purpose: natural_language_explanation_and_read_only_tool_orchestration
+    status: candidate_requires_phase9_model_and_terms_review
+    source_register_id: S11
+    api_key_location: server_secret_manager
+    tools_allowlist_only: true
+    arbitrary_sql_or_url_fetch: false
+  supabase:
+    purpose: authentication_and_postgresql
+    status: proposed_platform
+    source_register_ids: [S12, S13]
+    rls_required_on_exposed_tables: true
+    service_role_in_browser: false

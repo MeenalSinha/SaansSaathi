@@ -1,0 +1,60 @@
+# Copy this template for each reviewed deterministic recommendation rule.
+rule_id: example_rule_id
+rule_version: 1.0.0
+status: draft # draft | reviewed | active | retired
+category: outdoor_activity
+purpose: Describe one concrete household decision the rule supports.
+
+inputs:
+  required:
+    - parameter: pm25
+      data_kind: forecast
+      unit: "µg/m³"
+      freshness_max_minutes: 120
+      coverage_required: true
+  optional: []
+
+trigger:
+  expression: "REPLACE_WITH_REVIEWED_DETERMINISTIC_EXPRESSION"
+  threshold_source_id: S06
+  threshold_version: "REVIEW_REQUIRED"
+
+recommendation:
+  action: "Use a clear, actionable, non-alarmist instruction."
+  reason_template: "Explain the input condition and why this action is suggested."
+  target_group: household
+  priority: normal
+  validity_minutes: 180
+  alternatives: []
+
+safety:
+  suppress_when:
+    - required_input_missing
+    - required_input_stale
+    - input_quality_is_suspect
+  avoid_claims:
+    - medical_diagnosis
+    - guaranteed_safe_time
+    - quantified_health_risk
+
+explainability:
+  source_refs: [S04, S06]
+  input_fields_to_record: [parameter, value, unit, data_kind, valid_at, fetched_at, source]
+  assumptions: []
+  limitations: []
+
+tests:
+  - name: normal_trigger_case
+    expected: recommendation_generated
+  - name: missing_input
+    expected: insufficient_data
+  - name: stale_input
+    expected: suppressed
+  - name: boundary_value
+    expected: explicitly_defined
+
+review:
+  domain_reviewer: null
+  safety_reviewer: null
+  reviewed_at: null
+  evidence_links: []

@@ -1,0 +1,9 @@
+flowchart LR
+  USER[Household user] --> WEB[Next.js web application]
+  WEB --> API[FastAPI application API]
+  API --> DB[(Supabase PostgreSQL)]
+  API --> CPCB[CPCB / data.gov.in observations]
+  API --> OM[Open-Meteo forecast + weather]
+  API --> GEO[Geocoding]
+  API --> GEM[Gemini API]
+  API --> OBS[Monitoring / logs]

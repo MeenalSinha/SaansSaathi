@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+from typing import Annotated
+
+import httpx
+from fastapi import Depends, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from app.core.config import Settings
+from app.core.exceptions import AuthenticationError
+from app.core.security import AuthenticatedUser, JwksCache, verify_access_token
+from app.integrations.geocoding import GeocodingClient
+from app.integrations.supabase_rest import SupabaseRest
+from app.repositories.households import HouseholdRepository
+from app.services.account import AccountService
+from app.services.households import HouseholdService
+from app.services.locations import LocationService, SlidingWindowLimiter
+
+bearer_scheme = HTTPBearer(auto_error=False, description="Supabase access token (JWT)")
+
+
+def get_settings_dep(request: Request) -> Settings:
+    settings: Settings = request.app.state.settings
+    return settings
+
+
+def get_http_client(request: Request) -> httpx.AsyncClient:
+    client: httpx.AsyncClient = request.app.state.http_client
+    return client
+
+
+SettingsDep = Annotated[Settings, Depends(get_settings_dep)]
+HttpClientDep = Annotated[httpx.AsyncClient, Depends(get_http_client)]
+
+
+async def get_current_user(
+    request: Request,
+    settings: SettingsDep,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
+) -> AuthenticatedUser:
+    if credentials is None or credentials.scheme.lower() != "bearer" or not credentials.credentials:
+        raise AuthenticationError()
+    jwks: JwksCache | None = request.app.state.jwks
+    return await verify_access_token(credentials.credentials, settings, _require(jwks))
+
+
+def _require(jwks: JwksCache | None) -> JwksCache:
+    if jwks is None:
+        from app.core.exceptions import NotConfiguredError
+
+        raise NotConfiguredError("Authentication is not configured on the server.")
+    return jwks
+
+
+CurrentUser = Annotated[AuthenticatedUser, Depends(get_current_user)]
+
+
+def get_household_repo(settings: SettingsDep, client: HttpClientDep) -> HouseholdRepository:
+    return HouseholdRepository(SupabaseRest(settings, client))
+
+
+def get_household_service(
+    settings: SettingsDep, repo: Annotated[HouseholdRepository, Depends(get_household_repo)]
+) -> HouseholdService:
+    return HouseholdService(repo, settings)
+
+
+def get_account_service(
+    settings: SettingsDep,
+    client: HttpClientDep,
+    repo: Annotated[HouseholdRepository, Depends(get_household_repo)],
+) -> AccountService:
+    return AccountService(repo, settings, client)
+
+
+def get_location_service(
+    request: Request, settings: SettingsDep, client: HttpClientDep
+) -> LocationService:
+    limiter: SlidingWindowLimiter = request.app.state.geocoding_limiter
+    return LocationService(GeocodingClient(settings, client), settings, limiter)

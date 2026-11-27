@@ -1,0 +1,79 @@
+/*
+ * SaansSaathi design tokens: the single source of truth for colour, type, radius, elevation,
+ * layout dimensions, focus and motion. Colours are space-separated RGB triplets so Tailwind can
+ * apply opacity. Contrast pairs (foreground/background, primary-foreground/primary, and each
+ * semantic colour on its -soft surface) are chosen to meet WCAG 2.2 AA (4.5:1) for body text.
+ */
+:root {
+  /* Surfaces */
+  --color-background: 248 245 239; /* warm off-white page */
+  --color-surface: 255 253 249;
+  --color-surface-muted: 242 238 229;
+  --color-border: 224 218 204;
+  --color-border-strong: 148 140 124; /* 3:1 against surface for input boundaries */
+
+  /* Text */
+  --color-foreground: 28 38 32;
+  --color-muted: 84 95 89;
+
+  /* Brand: deep forest green */
+  --color-primary: 31 77 58;
+  --color-primary-hover: 22 57 43;
+  --color-primary-soft: 226 237 230;
+  --color-primary-foreground: 255 253 249;
+
+  /* Semantic */
+  --color-warning: 143 66 14; /* muted orange, text-safe */
+  --color-warning-soft: 251 236 223;
+  --color-danger: 160 36 36; /* severe alerts */
+  --color-danger-hover: 128 28 28;
+  --color-danger-soft: 251 229 226;
+  --color-info: 38 86 130; /* weather-related information */
+  --color-info-soft: 228 238 247;
+  --color-success: 28 98 60;
+  --color-success-soft: 225 242 231;
+
+  /* Typography */
+  --font-sans: "Public Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --text-xs: 0.75rem;
+  --leading-xs: 1rem;
+  --text-sm: 0.875rem;
+  --leading-sm: 1.25rem;
+  --text-base: 1rem;
+  --leading-base: 1.5rem;
+  --text-lg: 1.125rem;
+  --leading-lg: 1.65rem;
+  --text-xl: 1.25rem;
+  --leading-xl: 1.75rem;
+  --text-2xl: 1.5rem;
+  --leading-2xl: 2rem;
+  --text-3xl: 1.875rem;
+  --leading-3xl: 2.25rem;
+  --text-4xl: 2.5rem;
+  --leading-4xl: 2.75rem;
+
+  /* Shape and elevation */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --shadow-card: 0 1px 2px rgb(28 38 32 / 0.06), 0 0 0 1px rgb(var(--color-border) / 0.6);
+  --shadow-raised: 0 8px 24px rgb(28 38 32 / 0.14);
+
+  /* Layout */
+  --sidebar-width: 15.5rem;
+  --header-height: 3.5rem;
+  --content-max: 72rem;
+  --prose-max: 40rem;
+  --touch-target: 2.75rem;
+
+  /* Focus */
+  --focus-ring-color: 31 77 58;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

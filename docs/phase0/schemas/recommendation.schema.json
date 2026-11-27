@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saanssaathi.example/schemas/recommendation.schema.json",
+  "title": "SaansSaathi Recommendation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "rule_id", "rule_version", "category", "priority", "action", "reason", "source_refs", "valid_from", "expires_at", "status"],
+  "properties": {
+    "id": {"type": "string", "format": "uuid"},
+    "rule_id": {"type": "string", "minLength": 1},
+    "rule_version": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "enum": ["outdoor_activity", "ventilation", "indoor_source_control", "commute", "household_precaution", "sustainability"]},
+    "priority": {"type": "string", "enum": ["high", "normal", "low", "informational"]},
+    "target_group": {"type": ["string", "null"]},
+    "action": {"type": "string", "minLength": 1, "maxLength": 500},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "trigger_summary": {"type": "string", "maxLength": 500},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "valid_from": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "status": {"type": "string", "enum": ["suggested", "accepted", "dismissed", "completed", "expired", "superseded"]}
+  }
+}

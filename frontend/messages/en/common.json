@@ -1,0 +1,606 @@
+{
+  "brand": {
+    "name": "SaansSaathi",
+    "tagline": "Breathe smarter. Live safer. Build cleaner communities.",
+    "disclaimer": "SaansSaathi provides environmental decision support, not medical advice. It does not diagnose or treat any condition. If you or a family member has a health concern, consult a qualified clinician."
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "loading": "Loading",
+    "save": "Save changes",
+    "saving": "Saving",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "edit": "Edit",
+    "remove": "Remove",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "optional": "Optional",
+    "required": "Required",
+    "retry": "Try again",
+    "close": "Close",
+    "dismiss": "Dismiss notification",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "primaryNavigation": "Primary navigation",
+    "planned": "Planned",
+    "notYetAvailable": "Not yet available",
+    "yes": "Yes",
+    "no": "No",
+    "notProvided": "Not provided",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "increase": "Increase {label}",
+    "decrease": "Decrease {label}"
+  },
+  "nav": {
+    "groups": {
+      "main": "Home",
+      "modules": "Planned modules",
+      "account": "Account"
+    },
+    "overview": "Overview",
+    "household": "Household",
+    "airIntelligence": "Air Intelligence",
+    "dailyPlan": "My Daily Plan",
+    "indoorAir": "Indoor Air",
+    "familyProtection": "Family Protection",
+    "commuteImpact": "Commute & Impact",
+    "community": "Community",
+    "aiAdvisor": "AI Advisor",
+    "settings": "Settings",
+    "plannedLabel": "{name}, not yet available",
+    "signOut": "Sign out",
+    "signingOut": "Signing out",
+    "account": "Account menu",
+    "breadcrumbs": "Breadcrumbs"
+  },
+  "landing": {
+    "nav": {
+      "login": "Log in",
+      "signup": "Create account",
+      "how": "How it works",
+      "privacy": "Privacy"
+    },
+    "hero": {
+      "eyebrow": "Household air-quality guidance for Delhi NCR",
+      "title": "Understand the air your household breathes, and plan around it.",
+      "body": "SaansSaathi is being built to help urban families make practical decisions during severe winter smog: what is happening outside, how it touches your routines, and what you can reasonably do about it.",
+      "primary": "Create your household profile",
+      "secondary": "Log in"
+    },
+    "benefits": {
+      "title": "What SaansSaathi is designed to help with",
+      "lead": "It is not just an AQI number. Each question below maps to a module that is being added step by step.",
+      "items": [
+        {
+          "title": "Know what is happening",
+          "body": "Official station observations and model forecasts, clearly labelled and never blended."
+        },
+        {
+          "title": "Plan your routines",
+          "body": "See how conditions affect school runs, exercise, errands and commutes."
+        },
+        {
+          "title": "Protect your family",
+          "body": "Guidance that reflects whether children or older adults live in your home."
+        },
+        {
+          "title": "Improve indoor air",
+          "body": "Practical steps for rooms you actually use, without assuming you own a purifier."
+        },
+        {
+          "title": "Compare lower-emission options",
+          "body": "Understand commute choices using figures you provide."
+        },
+        {
+          "title": "See what your decisions change",
+          "body": "Transparent calculations with stated assumptions."
+        }
+      ]
+    },
+    "how": {
+      "title": "How it works",
+      "lead": "SaansSaathi is released in stages. This is what is available today and what is planned.",
+      "availableNow": "Available now",
+      "planned": "Planned",
+      "steps": [
+        {
+          "title": "Create an account",
+          "body": "Sign up with an e-mail address and password. Sessions are handled securely.",
+          "status": "available"
+        },
+        {
+          "title": "Describe your household",
+          "body": "Share coarse member groups, routines, commute and budget. All of it is optional except the basics.",
+          "status": "available"
+        },
+        {
+          "title": "Choose your locality",
+          "body": "Search for your area and confirm it. Only a locality and rounded coordinates are saved.",
+          "status": "available"
+        },
+        {
+          "title": "Get air-quality guidance",
+          "body": "Live observations, forecasts and household recommendations are not enabled yet.",
+          "status": "planned"
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Built to collect as little as possible",
+      "items": [
+        "No names, birth dates or school details for children.",
+        "No individual medical histories or diagnoses.",
+        "Location is saved at locality level with rounded coordinates, and only after you confirm it.",
+        "Device location is optional and only requested when you choose it.",
+        "You can edit or delete your household information at any time."
+      ]
+    },
+    "footer": {
+      "status": "System status",
+      "rights": "SaansSaathi. Early development release."
+    }
+  },
+  "auth": {
+    "panel": {
+      "title": "Cleaner decisions start with a clearer picture.",
+      "body": "Your household profile stays private to your account. It is used only to tailor guidance as new modules are released."
+    },
+    "login": {
+      "title": "Log in",
+      "subtitle": "Welcome back to SaansSaathi.",
+      "submit": "Log in",
+      "submitting": "Logging in",
+      "forgot": "Forgot your password?",
+      "noAccount": "New to SaansSaathi?",
+      "signupLink": "Create an account"
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "You will set up your household next.",
+      "submit": "Create account",
+      "submitting": "Creating account",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log in",
+      "passwordHint": "At least {min} characters, with at least one letter and one number.",
+      "checkEmailTitle": "Check your e-mail",
+      "checkEmailBody": "If this address can be registered, we have sent a confirmation link to {email}. Open it to finish creating your account."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your account e-mail and we will send a reset link.",
+      "submit": "Send reset link",
+      "submitting": "Sending",
+      "sentTitle": "Check your e-mail",
+      "sentBody": "If an account exists for {email}, a password reset link is on its way.",
+      "back": "Back to log in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "Use a password you do not use anywhere else.",
+      "submit": "Update password",
+      "submitting": "Updating",
+      "successTitle": "Password updated",
+      "successBody": "Your password has been changed. You can continue to your account.",
+      "continue": "Continue",
+      "noSessionTitle": "This reset link is not valid",
+      "noSessionBody": "The link may have expired or already been used. Request a new one.",
+      "requestNew": "Request a new link"
+    },
+    "fields": {
+      "email": "E-mail address",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "newPassword": "New password"
+    },
+    "errors": {
+      "invalidCredentials": "The e-mail address or password is not correct.",
+      "emailNotConfirmed": "Please confirm your e-mail address first. Check your inbox for the confirmation link.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "weakPassword": "This password is too weak. Try a longer or less common password.",
+      "generic": "We could not complete that request. Please try again.",
+      "network": "We could not reach the authentication service. Check your connection and try again.",
+      "notConfigured": "Authentication is not configured for this deployment.",
+      "callbackFailed": "That sign-in link is invalid or has expired. Please try again."
+    },
+    "notices": {
+      "sessionEnded": "You have been signed out. Please log in again.",
+      "config": "This deployment is missing required configuration, so sign-in is unavailable.",
+      "loggedOut": "You have been logged out."
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid e-mail address.",
+    "passwordMin": "Use at least {min} characters.",
+    "passwordMax": "Use at most {max} characters.",
+    "passwordMix": "Include at least one letter and one number.",
+    "passwordMatch": "The passwords do not match.",
+    "number": "Enter a number.",
+    "integer": "Enter a whole number.",
+    "nonNegative": "Enter zero or more.",
+    "max": "Enter {max} or less.",
+    "min": "Enter {min} or more.",
+    "householdSize": "A household can have at most {max} people.",
+    "adults": "At least one adult is required.",
+    "nameLength": "Use at most {max} characters.",
+    "locationRequired": "Search for and confirm a location to continue.",
+    "chooseOne": "Choose an option."
+  },
+  "errors": {
+    "unavailable": "The service is currently unavailable. Please try again shortly.",
+    "timeout": "The request took too long. Please try again.",
+    "network": "We could not reach the server. Check your connection and try again.",
+    "generic": "Something went wrong. Please try again.",
+    "forbidden": "You do not have permission to do that.",
+    "notFound": "We could not find that.",
+    "invalidResponse": "The server sent an unexpected response.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "configMissing": "This deployment is missing required configuration.",
+    "boundaryTitle": "Something went wrong",
+    "boundaryBody": "An unexpected error interrupted this page. Your data has not been changed.",
+    "reference": "Reference: {id}",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "goHome": "Go to the home page",
+    "configTitle": "Configuration required",
+    "configBody": "These public settings are missing or invalid: {names}. See docs/development/environment-variables.md."
+  },
+  "location": {
+    "title": "Your locality",
+    "searchLabel": "Search for your city or locality",
+    "searchHint": "For example, a neighbourhood, sector or town in Delhi NCR.",
+    "searching": "Searching",
+    "results": "{count} locations found",
+    "noResults": "No locations match \"{query}\". Check the spelling or try a nearby area.",
+    "tooShort": "Type at least {min} characters to search.",
+    "providerFailed": "Location search is unavailable right now.",
+    "providerFailedHint": "You can try again, or enter your location manually.",
+    "attribution": "Search results provided by Open-Meteo geocoding.",
+    "confirmTitle": "Confirm this location",
+    "confirmBody": "Check that this is the right place. Only the locality and approximate coordinates (rounded to about {km} km) are saved.",
+    "confirmAction": "Confirm location",
+    "chooseDifferent": "Choose a different location",
+    "confirmedTitle": "Saved location",
+    "change": "Change location",
+    "remove": "Remove saved location",
+    "removeTitle": "Remove saved location?",
+    "removeBody": "Your household will no longer have a saved locality. You can add one again at any time.",
+    "precision": {
+      "label": "Precision",
+      "locality": "Locality level, with coordinates rounded to {decimals} decimal places",
+      "locality_manual": "Locality level, entered manually (no coordinates)",
+      "coarse_coordinates": "Approximate device position, rounded to {decimals} decimal places"
+    },
+    "fields": {
+      "label": "Place name",
+      "locality": "Locality",
+      "city": "City",
+      "region": "State or region",
+      "country": "Country"
+    },
+    "device": {
+      "title": "Use approximate device location",
+      "explain": "Your browser will ask for permission to share your position. We round it to about {km} km before saving and never store exact coordinates. You can search manually instead at any time.",
+      "action": "Share approximate location",
+      "waiting": "Waiting for permission",
+      "denied": "Location permission was not granted. You can search for your locality instead.",
+      "unavailable": "Your device could not provide a location. You can search for your locality instead.",
+      "unsupported": "This browser does not support device location. Please search for your locality.",
+      "labelHint": "Name this place (for example, your neighbourhood).",
+      "cityHint": "City or district"
+    },
+    "manual": {
+      "title": "Enter location manually",
+      "explain": "Use this if location search is unavailable. No coordinates are stored for manual entries.",
+      "action": "Enter manually",
+      "submit": "Use this location"
+    },
+    "modes": {
+      "search": "Search",
+      "device": "Device location",
+      "manual": "Enter manually"
+    },
+    "modeGroup": "How to choose your location"
+  },
+  "onboarding": {
+    "title": "Set up your household",
+    "subtitle": "A few coarse details help tailor guidance. Nothing here identifies individual people.",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "basics": "Basics",
+      "members": "Members",
+      "activities": "Routines",
+      "commute": "Commute",
+      "budget": "Budget",
+      "location": "Location",
+      "review": "Review"
+    },
+    "basics": {
+      "title": "Household basics",
+      "body": "Give your household a name if you like. A name is optional and should not be a person's full name.",
+      "name": "Household name",
+      "namePlaceholder": "For example, Home or Flat 4B",
+      "nameHint": "Optional."
+    },
+    "members": {
+      "title": "Who lives in your household?",
+      "body": "Enter counts only. We never ask for names, ages or birth dates.",
+      "adults": "Adults",
+      "adultsHint": "People aged 18 to 59.",
+      "children": "Children",
+      "childrenHint": "People under 18.",
+      "older": "Older adults",
+      "olderHint": "People aged 60 and over.",
+      "total": "Total household size: {total}"
+    },
+    "activities": {
+      "title": "Daily routines",
+      "body": "Select the routines that apply. You can skip this step.",
+      "morning_exercise": "Morning exercise outdoors",
+      "evening_exercise": "Evening exercise outdoors",
+      "work_commute": "Commute to work",
+      "school_commute": "School commute",
+      "grocery_trips": "Grocery and errand trips",
+      "otherTitle": "Other recurring activities",
+      "other": {
+        "outdoor_play": "Outdoor play",
+        "walking_for_leisure": "Walking for leisure",
+        "outdoor_work": "Outdoor work",
+        "market_visits": "Market visits",
+        "community_or_religious_visits": "Community or religious visits"
+      }
+    },
+    "commute": {
+      "title": "Commute",
+      "body": "Tell us about your main regular journey. Distances and frequency are exactly what you enter; we do not estimate them.",
+      "share": "I want to add commute details",
+      "skipNote": "You can skip this and add it later.",
+      "mode": "Main mode of travel",
+      "modeOptions": {
+        "walking": "Walking",
+        "cycling": "Cycling",
+        "public_bus": "Public bus",
+        "metro_rail": "Metro or rail",
+        "auto_or_e_rickshaw": "Auto or e-rickshaw",
+        "ride_hailing": "Ride-hailing taxi",
+        "car": "Car",
+        "two_wheeler": "Scooter or motorcycle",
+        "other": "Other"
+      },
+      "distance": "Distance, one way (km)",
+      "trips": "One-way trips per week",
+      "tripsHint": "A return journey counts as two trips.",
+      "vehicle": "Vehicle type",
+      "vehicleOptions": {
+        "hatchback": "Hatchback",
+        "sedan": "Sedan",
+        "suv": "SUV",
+        "scooter": "Scooter",
+        "motorcycle": "Motorcycle",
+        "other": "Other"
+      },
+      "fuel": "Fuel type",
+      "fuelOptions": {
+        "petrol": "Petrol",
+        "diesel": "Diesel",
+        "cng": "CNG",
+        "electric": "Electric",
+        "hybrid": "Hybrid"
+      },
+      "occupancy": "People travelling together",
+      "unspecified": "Not specified"
+    },
+    "budget": {
+      "title": "Monthly budget",
+      "body": "Optional. A rough monthly amount you could set aside for air-quality measures such as filters or masks.",
+      "share": "I want to share a monthly budget",
+      "amount": "Monthly budget (INR)",
+      "skipNote": "You can skip this. Nothing depends on it."
+    },
+    "locationStep": {
+      "title": "Where is your household?",
+      "body": "Search for your locality and confirm it."
+    },
+    "review": {
+      "title": "Review your details",
+      "body": "Check everything below. Use Back to change anything before saving.",
+      "collectedTitle": "What we collect, and why",
+      "collected": [
+        "Household counts and routines, to tailor guidance. Optional beyond the basics.",
+        "Commute and budget, only if you provide them.",
+        "Locality and rounded coordinates, to look up air quality for your area later. You confirm this first."
+      ],
+      "rows": {
+        "name": "Household name",
+        "members": "Members",
+        "activities": "Routines",
+        "commute": "Commute",
+        "budget": "Monthly budget",
+        "location": "Location",
+        "language": "Language"
+      },
+      "membersValue": "{adults} adults, {children} children, {older} older adults",
+      "commuteValue": "{mode}, {distance} km one way, {trips} trips per week",
+      "none": "None selected",
+      "save": "Save household",
+      "saving": "Saving household"
+    },
+    "saveFailed": "Your household could not be saved. Nothing was changed. Please try again.",
+    "saved": "Household saved."
+  },
+  "household": {
+    "title": "Household profile",
+    "subtitle": "View and update the details used to tailor guidance for your household.",
+    "sections": {
+      "basics": "Basics",
+      "members": "Members",
+      "activities": "Routines",
+      "commute": "Commute",
+      "budget": "Budget",
+      "location": "Location",
+      "preferences": "Preferences"
+    },
+    "language": "Preferred language",
+    "languageOptions": {
+      "en": "English",
+      "hi": "Hindi"
+    },
+    "languageUnavailable": "Hindi is not available yet",
+    "saved": "Household profile saved.",
+    "saveFailed": "Changes could not be saved. Please try again.",
+    "unsaved": "You have unsaved changes.",
+    "discard": "Discard changes",
+    "danger": {
+      "title": "Delete household",
+      "body": "Deleting removes this household and everything saved with it: members, routines, commute, budget and location. This cannot be undone.",
+      "action": "Delete household",
+      "confirmTitle": "Delete this household?",
+      "confirmBody": "Type {word} to confirm. This permanently removes the household and its saved information.",
+      "confirmWord": "DELETE",
+      "confirmLabel": "Confirmation",
+      "ownerOnly": "Only a household owner can delete the household.",
+      "deleted": "Household deleted.",
+      "failed": "The household could not be deleted."
+    },
+    "completion": {
+      "title": "Profile completion",
+      "percent": "{percent}% complete",
+      "items": {
+        "household_members": "Household members",
+        "location": "Location",
+        "activities": "Routines",
+        "commute": "Commute",
+        "budget": "Budget"
+      },
+      "done": "Added",
+      "todo": "Not yet added"
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "welcome": "Your household at a glance",
+    "summaryTitle": "Household summary",
+    "locationTitle": "Selected location",
+    "noLocation": "No location is saved yet.",
+    "addLocation": "Add a location",
+    "members": "Members",
+    "membersValue": "{adults} adults, {children} children, {older} older adults",
+    "activities": "Routines",
+    "budget": "Monthly budget",
+    "budgetValue": "INR {amount}",
+    "noActivities": "No routines selected",
+    "quickActions": "Quick actions",
+    "editHousehold": "Edit household profile",
+    "openSettings": "Open settings",
+    "environment": {
+      "title": "Current air quality and weather",
+      "body": "Air-quality observations, forecasts and weather have not been enabled yet. Nothing is shown here until real data is connected, so you will not see placeholder readings."
+    },
+    "recommendations": {
+      "title": "Daily recommendations",
+      "body": "Personalised recommendations depend on air-quality data and are not yet available."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "body": "You have no notifications. Alerts are not yet available."
+    },
+    "modules": {
+      "title": "Modules on the way",
+      "body": "These parts of SaansSaathi are planned and are not yet available."
+    },
+    "multiple": "You belong to {count} households. Showing {name}."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your account, privacy and how SaansSaathi is presented.",
+    "account": {
+      "title": "Account",
+      "email": "Signed in as",
+      "signOut": "Sign out",
+      "deleteTitle": "Delete account",
+      "deleteBody": "Permanently deletes your account and any households you own alone. Households shared with other members must be handled first.",
+      "deleteAction": "Delete my account",
+      "confirmTitle": "Delete your account?",
+      "confirmBody": "Type {word} to confirm. This cannot be undone.",
+      "failed": "Your account could not be deleted.",
+      "notEnabled": "Account deletion is not enabled on this server. Contact the operator.",
+      "sharedHouseholds": "You own a household that has other members. Delete it or remove those members first."
+    },
+    "household": {
+      "title": "Household settings",
+      "body": "Members, routines, commute and budget are edited on the household page.",
+      "link": "Open household profile"
+    },
+    "locationPrefs": {
+      "title": "Location preferences",
+      "body": "Your saved locality and its precision are shown and edited on the household page.",
+      "current": "Current location",
+      "none": "No location saved",
+      "link": "Change location"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "body": "What SaansSaathi stores about your household:",
+      "items": [
+        "Coarse counts of adults, children and older adults. Never names or ages.",
+        "Optional routines, commute and budget that you entered.",
+        "A saved locality with rounded coordinates, confirmed by you.",
+        "No individual medical information and no exact device position."
+      ]
+    },
+    "language": {
+      "title": "Language",
+      "body": "English is the active interface language. Hindi support is planned and is not available yet."
+    },
+    "app": {
+      "title": "Application preferences",
+      "distance": "Distance unit",
+      "temperature": "Temperature unit",
+      "units": {
+        "km": "Kilometres",
+        "mi": "Miles",
+        "celsius": "Celsius",
+        "fahrenheit": "Fahrenheit"
+      },
+      "noHousehold": "Create a household to set application preferences.",
+      "saved": "Preferences saved."
+    }
+  },
+  "status": {
+    "title": "System status",
+    "subtitle": "Live check of the connection between this site and the SaansSaathi backend.",
+    "check": "Check again",
+    "checking": "Checking",
+    "states": {
+      "available": "Backend available",
+      "unavailable": "Backend unavailable",
+      "failed": "Backend request failed",
+      "config_missing": "Configuration missing",
+      "invalid_response": "Invalid response"
+    },
+    "descriptions": {
+      "available": "The backend responded and reports that it is running.",
+      "unavailable": "The backend could not be reached. It may be stopped or the API address may be wrong.",
+      "failed": "The backend answered with an error.",
+      "config_missing": "The API address is not configured for this deployment.",
+      "invalid_response": "The backend answered, but not in the expected format."
+    },
+    "readiness": {
+      "title": "Dependencies",
+      "ready": "All required dependencies are ready.",
+      "notReady": "One or more dependencies are not ready.",
+      "jwks": "Authentication keys",
+      "database": "Database",
+      "values": {
+        "ok": "Ready",
+        "unavailable": "Unavailable",
+        "not_configured": "Not configured"
+      }
+    },
+    "environment": "Environment",
+    "requestId": "Request reference"
+  }
+}

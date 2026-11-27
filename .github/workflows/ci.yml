@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/pyproject.toml }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest -q
+      - run: pip-audit --skip-editable
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --omit=dev
+      - name: Build with placeholder public configuration
+        run: npm run build
+        env:
+          NEXT_PUBLIC_APP_NAME: SaansSaathi
+          NEXT_PUBLIC_API_BASE_URL: https://api.invalid/api/v1
+          NEXT_PUBLIC_SUPABASE_URL: https://supabase.invalid
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder-not-a-credential
+      - name: Generated API types are up to date
+        run: |
+          pip install -e ../backend
+          npm run gen:api
+          git diff --exit-code src/lib/api/schema.d.ts
+
+  database:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: db-tests } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: db-tests/package-lock.json }
+      - run: npm ci
+      - run: npm test
+
+  e2e-public:
+    runs-on: ubuntu-latest
+    needs: [frontend]
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          NEXT_PUBLIC_APP_NAME: SaansSaathi
+          NEXT_PUBLIC_API_BASE_URL: https://api.invalid/api/v1
+          NEXT_PUBLIC_SUPABASE_URL: https://supabase.invalid
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder-not-a-credential
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Repository hardcoding and secret audit
+        run: python3 scripts/audit_repo.py
+      - name: Secret scanning (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

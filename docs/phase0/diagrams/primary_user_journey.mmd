@@ -1,0 +1,17 @@
+flowchart TD
+  A[Landing and product explanation] --> B[Sign up / log in]
+  B --> C[Select city and locality manually]
+  C --> D[Create household profile]
+  D --> E[Select coarse household groups]
+  E --> F[Add optional routine, commute, budget]
+  F --> G[Review privacy choices]
+  G --> H[Fetch environmental context]
+  H --> I{Data available and valid?}
+  I -->|Yes| J[Show observations and forecasts separately]
+  I -->|Partial| K[Show available values and caveats]
+  I -->|No| L[Show unavailable state]
+  J --> M[Run deterministic rules]
+  K --> M
+  L --> N[General non-time-specific guidance]
+  M --> O[Generate daily plan]
+  O --> P[User accepts, edits or dismisses actions]

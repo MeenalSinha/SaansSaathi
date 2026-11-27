@@ -1,0 +1,33 @@
+flowchart TB
+  subgraph FRONTEND[Frontend — Next.js / React / TypeScript]
+    PAGES[Pages and layouts]
+    COMPONENTS[Accessible reusable components]
+    CLIENT[Typed API client]
+    PAGES --> COMPONENTS --> CLIENT
+  end
+  subgraph BACKEND[Backend — FastAPI modular monolith]
+    API[Versioned API routes]
+    AUTH[Auth and ownership checks]
+    ENV[Environmental service]
+    AQI[AQI interpreter]
+    RULES[Deterministic recommendation engine]
+    PLAN[Daily planner]
+    ROOM[Indoor room estimator]
+    IMPACT[Impact calculator]
+    AI[Gemini orchestration]
+    ADAPTERS[Provider adapters]
+    API --> AUTH
+    API --> ENV
+    ENV --> AQI
+    API --> RULES
+    RULES --> PLAN
+    API --> ROOM
+    API --> IMPACT
+    API --> AI
+    ENV --> ADAPTERS
+    AI --> RULES
+  end
+  CLIENT --> API
+  API --> DB[(Supabase PostgreSQL / Auth)]
+  ADAPTERS --> PROVIDERS[CPCB / Open-Meteo / Geocoding]
+  AI --> GEMINI[Gemini API]

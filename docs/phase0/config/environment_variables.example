@@ -1,0 +1,42 @@
+# Frontend (only public values; never put service-role or Gemini secrets here)
+NEXT_PUBLIC_APP_NAME=SaansSaathi
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+# Backend
+APP_ENV=development
+APP_HOST=0.0.0.0
+APP_PORT=8000
+APP_LOG_LEVEL=INFO
+CORS_ALLOWED_ORIGINS=http://localhost:3000
+
+# Supabase — server-side only where applicable
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY= # server only; privileged; never commit or expose to browser
+SUPABASE_JWT_JWKS_URL=
+DATABASE_URL= # optional server-side direct connection; prefer managed secret storage
+
+# External provider configuration
+DATA_GOV_IN_API_KEY=
+DATA_GOV_IN_RESOURCE_ID=
+OPEN_METEO_BASE_URL=https://air-quality-api.open-meteo.com/v1/air-quality
+OPEN_METEO_GEOCODING_BASE_URL=https://geocoding-api.open-meteo.com/v1/search
+OPEN_METEO_WEATHER_BASE_URL=https://api.open-meteo.com/v1/forecast
+OPEN_METEO_ATTRIBUTION_TEXT=
+
+# GenAI — server-side only
+GOOGLE_GENAI_API_KEY=
+GEMINI_MODEL_ID= # select and verify supported model during Phase 9
+
+# Operational limits
+ENVIRONMENT_CACHE_TTL_SECONDS=600
+PROVIDER_TIMEOUT_SECONDS=8
+PROVIDER_MAX_RETRIES=2
+AI_REQUESTS_PER_USER_PER_HOUR=20
+AI_MAX_OUTPUT_TOKENS=800
+
+# Observability (optional, configure before release)
+OTEL_EXPORTER_OTLP_ENDPOINT=
+ERROR_MONITOR_DSN=

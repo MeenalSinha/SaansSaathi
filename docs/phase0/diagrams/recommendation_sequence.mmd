@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant UI as Web UI
+  participant API as FastAPI
+  participant ENV as Environmental service
+  participant RULE as Rule engine
+  participant DB as PostgreSQL
+  participant AI as Gemini
+  UI->>API: Request daily plan (authenticated)
+  API->>DB: Authorize household and load minimal profile
+  API->>ENV: Get observation and forecast snapshots
+  ENV-->>API: Typed data with freshness and provenance
+  API->>RULE: Evaluate versioned rules
+  RULE-->>API: Prioritized structured recommendations
+  API->>AI: Optional explanation request with minimal context
+  AI-->>API: Structured explanation
+  API->>API: Validate response against tool output
+  API->>DB: Persist plan and actions
+  API-->>UI: Plan + evidence + expiry + limitations

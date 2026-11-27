@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saanssaathi.example/schemas/assistant_response.schema.json",
+  "title": "SaansSaathi Assistant Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer", "source_refs", "limitations", "follow_up_needed", "safety_category"],
+  "properties": {
+    "answer": {"type": "string", "minLength": 1, "maxLength": 5000},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "follow_up_needed": {"type": "boolean"},
+    "follow_up_question": {"type": ["string", "null"], "maxLength": 500},
+    "safety_category": {"type": "string", "enum": ["general_environmental_guidance", "needs_more_context", "medical_boundary", "unsupported_request", "service_unavailable"]}
+  }
+}

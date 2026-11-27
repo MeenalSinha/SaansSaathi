@@ -1,0 +1,1778 @@
+{
+  "components": {
+    "schemas": {
+      "AccountDeleteRequest": {
+        "properties": {
+          "confirm": {
+            "const": true,
+            "title": "Confirm",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "title": "AccountDeleteRequest",
+        "type": "object"
+      },
+      "ActivityPreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "evening_exercise": {
+            "default": false,
+            "title": "Evening Exercise",
+            "type": "boolean"
+          },
+          "grocery_trips": {
+            "default": false,
+            "title": "Grocery Trips",
+            "type": "boolean"
+          },
+          "morning_exercise": {
+            "default": false,
+            "title": "Morning Exercise",
+            "type": "boolean"
+          },
+          "other": {
+            "items": {
+              "$ref": "#/components/schemas/OtherActivity"
+            },
+            "maxItems": 5,
+            "title": "Other",
+            "type": "array"
+          },
+          "school_commute": {
+            "default": false,
+            "title": "School Commute",
+            "type": "boolean"
+          },
+          "work_commute": {
+            "default": false,
+            "title": "Work Commute",
+            "type": "boolean"
+          }
+        },
+        "title": "ActivityPreferences",
+        "type": "object"
+      },
+      "CommuteIn": {
+        "additionalProperties": false,
+        "properties": {
+          "distance_km_one_way": {
+            "minimum": 0.0,
+            "title": "Distance Km One Way",
+            "type": "number"
+          },
+          "fuel_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FuelType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "$ref": "#/components/schemas/CommuteMode"
+          },
+          "occupancy_persons": {
+            "default": 1,
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Occupancy Persons",
+            "type": "integer"
+          },
+          "trips_per_week": {
+            "minimum": 0.0,
+            "title": "Trips Per Week",
+            "type": "number"
+          },
+          "vehicle_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VehicleType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "distance_km_one_way",
+          "trips_per_week"
+        ],
+        "title": "CommuteIn",
+        "type": "object"
+      },
+      "CommuteMode": {
+        "enum": [
+          "walking",
+          "cycling",
+          "public_bus",
+          "metro_rail",
+          "auto_or_e_rickshaw",
+          "ride_hailing",
+          "car",
+          "two_wheeler",
+          "other"
+        ],
+        "title": "CommuteMode",
+        "type": "string"
+      },
+      "CommuteOut": {
+        "additionalProperties": false,
+        "properties": {
+          "distance_km_one_way": {
+            "minimum": 0.0,
+            "title": "Distance Km One Way",
+            "type": "number"
+          },
+          "fuel_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FuelType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "$ref": "#/components/schemas/CommuteMode"
+          },
+          "occupancy_persons": {
+            "default": 1,
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Occupancy Persons",
+            "type": "integer"
+          },
+          "trips_per_week": {
+            "minimum": 0.0,
+            "title": "Trips Per Week",
+            "type": "number"
+          },
+          "vehicle_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VehicleType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "distance_km_one_way",
+          "trips_per_week"
+        ],
+        "title": "CommuteOut",
+        "type": "object"
+      },
+      "DistanceUnit": {
+        "enum": [
+          "km",
+          "mi"
+        ],
+        "title": "DistanceUnit",
+        "type": "string"
+      },
+      "Envelope_HouseholdOut_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HouseholdOut"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[HouseholdOut]",
+        "type": "object"
+      },
+      "Envelope_LiveOut_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LiveOut"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[LiveOut]",
+        "type": "object"
+      },
+      "Envelope_LocationSearchResult_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationSearchResult"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[LocationSearchResult]",
+        "type": "object"
+      },
+      "Envelope_MeOut_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MeOut"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[MeOut]",
+        "type": "object"
+      },
+      "Envelope_OptionsOut_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/OptionsOut"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[OptionsOut]",
+        "type": "object"
+      },
+      "Envelope_ReadyOut_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReadyOut"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[ReadyOut]",
+        "type": "object"
+      },
+      "Envelope_list_HouseholdSummary__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/HouseholdSummary"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[list[HouseholdSummary]]",
+        "type": "object"
+      },
+      "FuelType": {
+        "enum": [
+          "petrol",
+          "diesel",
+          "cng",
+          "electric",
+          "hybrid"
+        ],
+        "title": "FuelType",
+        "type": "string"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthCheck": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthCheck",
+        "type": "object"
+      },
+      "HouseholdCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_preferences": {
+            "$ref": "#/components/schemas/ActivityPreferences"
+          },
+          "client_request_id": {
+            "format": "uuid",
+            "title": "Client Request Id",
+            "type": "string"
+          },
+          "commute": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommuteIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LocationIn"
+          },
+          "member_groups": {
+            "$ref": "#/components/schemas/MemberGroups"
+          },
+          "monthly_budget_inr": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Budget Inr"
+          },
+          "preferred_language": {
+            "maxLength": 5,
+            "minLength": 2,
+            "title": "Preferred Language",
+            "type": "string"
+          },
+          "unit_preferences": {
+            "$ref": "#/components/schemas/UnitPreferences"
+          }
+        },
+        "required": [
+          "member_groups",
+          "preferred_language",
+          "location",
+          "client_request_id"
+        ],
+        "title": "HouseholdCreate",
+        "type": "object"
+      },
+      "HouseholdOut": {
+        "properties": {
+          "activity_preferences": {
+            "$ref": "#/components/schemas/ActivityPreferences"
+          },
+          "commute": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommuteOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completion": {
+            "$ref": "#/components/schemas/ProfileCompletion"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocationOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "member_groups": {
+            "$ref": "#/components/schemas/MemberGroups"
+          },
+          "monthly_budget_inr": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Budget Inr"
+          },
+          "preferred_language": {
+            "title": "Preferred Language",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MemberRole"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "unit_preferences": {
+            "$ref": "#/components/schemas/UnitPreferences"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "timezone",
+          "role",
+          "created_at",
+          "updated_at",
+          "member_groups",
+          "activity_preferences",
+          "monthly_budget_inr",
+          "preferred_language",
+          "unit_preferences",
+          "commute",
+          "location",
+          "completion"
+        ],
+        "title": "HouseholdOut",
+        "type": "object"
+      },
+      "HouseholdSummary": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "locality_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locality Label"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MemberRole"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "role",
+          "locality_label",
+          "created_at"
+        ],
+        "title": "HouseholdSummary",
+        "type": "object"
+      },
+      "HouseholdUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_preferences": {
+            "$ref": "#/components/schemas/ActivityPreferences"
+          },
+          "commute": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommuteIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocationIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "member_groups": {
+            "$ref": "#/components/schemas/MemberGroups"
+          },
+          "monthly_budget_inr": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Budget Inr"
+          },
+          "preferred_language": {
+            "maxLength": 5,
+            "minLength": 2,
+            "title": "Preferred Language",
+            "type": "string"
+          },
+          "unit_preferences": {
+            "$ref": "#/components/schemas/UnitPreferences"
+          }
+        },
+        "required": [
+          "member_groups",
+          "preferred_language"
+        ],
+        "title": "HouseholdUpdate",
+        "type": "object"
+      },
+      "LiveOut": {
+        "properties": {
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service",
+          "environment"
+        ],
+        "title": "LiveOut",
+        "type": "object"
+      },
+      "LocationCandidate": {
+        "properties": {
+          "admin1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Admin1"
+          },
+          "admin2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Admin2"
+          },
+          "admin3": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Admin3"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "feature_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Code"
+          },
+          "latitude": {
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "title": "Longitude",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "provider_id": {
+            "title": "Provider Id",
+            "type": "integer"
+          },
+          "suggested": {
+            "$ref": "#/components/schemas/SuggestedLocation"
+          }
+        },
+        "required": [
+          "provider_id",
+          "name",
+          "feature_code",
+          "admin1",
+          "admin2",
+          "admin3",
+          "country",
+          "country_code",
+          "latitude",
+          "longitude",
+          "description",
+          "suggested"
+        ],
+        "title": "LocationCandidate",
+        "type": "object"
+      },
+      "LocationIn": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "country_code": {
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Country Code",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "locality": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locality"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "precision_level": {
+            "$ref": "#/components/schemas/PrecisionLevel",
+            "default": "locality"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          }
+        },
+        "required": [
+          "label",
+          "city",
+          "country_code",
+          "confirmed"
+        ],
+        "title": "LocationIn",
+        "type": "object"
+      },
+      "LocationOut": {
+        "properties": {
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "latitude_rounded": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude Rounded"
+          },
+          "locality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locality"
+          },
+          "longitude_rounded": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude Rounded"
+          },
+          "precision_level": {
+            "$ref": "#/components/schemas/PrecisionLevel"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "locality",
+          "city",
+          "region",
+          "country_code",
+          "latitude_rounded",
+          "longitude_rounded",
+          "precision_level",
+          "is_primary",
+          "updated_at"
+        ],
+        "title": "LocationOut",
+        "type": "object"
+      },
+      "LocationSearchResult": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/LocationCandidate"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": [
+          "query",
+          "results",
+          "attribution"
+        ],
+        "title": "LocationSearchResult",
+        "type": "object"
+      },
+      "MeOut": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email"
+        ],
+        "title": "MeOut",
+        "type": "object"
+      },
+      "MemberGroups": {
+        "additionalProperties": false,
+        "properties": {
+          "adults": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Adults",
+            "type": "integer"
+          },
+          "children": {
+            "default": 0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Children",
+            "type": "integer"
+          },
+          "older_adults": {
+            "default": 0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Older Adults",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "adults"
+        ],
+        "title": "MemberGroups",
+        "type": "object"
+      },
+      "MemberRole": {
+        "enum": [
+          "owner",
+          "adult_member"
+        ],
+        "title": "MemberRole",
+        "type": "string"
+      },
+      "Meta": {
+        "properties": {
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          }
+        },
+        "title": "Meta",
+        "type": "object"
+      },
+      "OptionsOut": {
+        "properties": {
+          "commute_modes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Commute Modes",
+            "type": "array"
+          },
+          "coordinate_decimals": {
+            "title": "Coordinate Decimals",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "default_language": {
+            "title": "Default Language",
+            "type": "string"
+          },
+          "default_timezone": {
+            "title": "Default Timezone",
+            "type": "string"
+          },
+          "distance_units": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Distance Units",
+            "type": "array"
+          },
+          "fuel_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Fuel Types",
+            "type": "array"
+          },
+          "geocoding_min_query_length": {
+            "title": "Geocoding Min Query Length",
+            "type": "integer"
+          },
+          "max_commute_distance_km": {
+            "title": "Max Commute Distance Km",
+            "type": "number"
+          },
+          "max_household_size": {
+            "title": "Max Household Size",
+            "type": "integer"
+          },
+          "max_monthly_budget": {
+            "title": "Max Monthly Budget",
+            "type": "integer"
+          },
+          "max_trips_per_week": {
+            "title": "Max Trips Per Week",
+            "type": "integer"
+          },
+          "other_activities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Other Activities",
+            "type": "array"
+          },
+          "private_vehicle_modes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Private Vehicle Modes",
+            "type": "array"
+          },
+          "supported_languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Languages",
+            "type": "array"
+          },
+          "temperature_units": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Temperature Units",
+            "type": "array"
+          },
+          "vehicle_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Vehicle Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "commute_modes",
+          "private_vehicle_modes",
+          "vehicle_types",
+          "fuel_types",
+          "other_activities",
+          "distance_units",
+          "temperature_units",
+          "supported_languages",
+          "default_language",
+          "default_timezone",
+          "currency",
+          "max_household_size",
+          "max_monthly_budget",
+          "max_commute_distance_km",
+          "max_trips_per_week",
+          "coordinate_decimals",
+          "geocoding_min_query_length"
+        ],
+        "title": "OptionsOut",
+        "type": "object"
+      },
+      "OtherActivity": {
+        "enum": [
+          "outdoor_play",
+          "walking_for_leisure",
+          "outdoor_work",
+          "market_visits",
+          "community_or_religious_visits"
+        ],
+        "title": "OtherActivity",
+        "type": "string"
+      },
+      "PrecisionLevel": {
+        "enum": [
+          "locality",
+          "coarse_coordinates"
+        ],
+        "title": "PrecisionLevel",
+        "type": "string"
+      },
+      "ProfileCompletion": {
+        "properties": {
+          "completed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Completed",
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "percent": {
+            "title": "Percent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "percent",
+          "completed",
+          "missing"
+        ],
+        "title": "ProfileCompletion",
+        "type": "object"
+      },
+      "ReadyOut": {
+        "properties": {
+          "checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/HealthCheck"
+            },
+            "title": "Checks",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "ReadyOut",
+        "type": "object"
+      },
+      "SuggestedLocation": {
+        "properties": {
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "locality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locality"
+          },
+          "precision_level": {
+            "$ref": "#/components/schemas/PrecisionLevel",
+            "default": "locality"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          }
+        },
+        "required": [
+          "label",
+          "locality",
+          "city",
+          "region",
+          "country_code"
+        ],
+        "title": "SuggestedLocation",
+        "type": "object"
+      },
+      "TemperatureUnit": {
+        "enum": [
+          "celsius",
+          "fahrenheit"
+        ],
+        "title": "TemperatureUnit",
+        "type": "string"
+      },
+      "UnitPreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "distance": {
+            "$ref": "#/components/schemas/DistanceUnit",
+            "default": "km"
+          },
+          "temperature": {
+            "$ref": "#/components/schemas/TemperatureUnit",
+            "default": "celsius"
+          }
+        },
+        "title": "UnitPreferences",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VehicleType": {
+        "enum": [
+          "hatchback",
+          "sedan",
+          "suv",
+          "scooter",
+          "motorcycle",
+          "other"
+        ],
+        "title": "VehicleType",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "description": "Supabase access token (JWT)",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "SaansSaathi backend: household profiles, location search and health checks.",
+    "title": "SaansSaathi API",
+    "version": "0.3.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/account/delete": {
+      "post": {
+        "operationId": "delete_account_api_v1_account_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete the caller's account (requires server-side admin configuration)",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/v1/health/live": {
+      "get": {
+        "operationId": "live_api_v1_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_LiveOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Process liveness",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "operationId": "ready_api_v1_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_ReadyOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_ReadyOut_"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Dependency readiness",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/households": {
+      "get": {
+        "operationId": "list_households_api_v1_households_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_list_HouseholdSummary__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List my households",
+        "tags": [
+          "households"
+        ]
+      },
+      "post": {
+        "operationId": "create_household_api_v1_households_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HouseholdCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_HouseholdOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create a household atomically (idempotent on client_request_id)",
+        "tags": [
+          "households"
+        ]
+      }
+    },
+    "/api/v1/households/{household_id}": {
+      "delete": {
+        "operationId": "delete_household_api_v1_households__household_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete a household (owner)",
+        "tags": [
+          "households"
+        ]
+      },
+      "get": {
+        "operationId": "get_household_api_v1_households__household_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_HouseholdOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get a household",
+        "tags": [
+          "households"
+        ]
+      },
+      "put": {
+        "operationId": "update_household_api_v1_households__household_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HouseholdUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_HouseholdOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Replace household profile",
+        "tags": [
+          "households"
+        ]
+      }
+    },
+    "/api/v1/locations/search": {
+      "get": {
+        "operationId": "search_locations_api_v1_locations_search_get",
+        "parameters": [
+          {
+            "description": "City or locality name",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "description": "City or locality name",
+              "maxLength": 200,
+              "title": "Q",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_LocationSearchResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Search places through the live geocoding provider",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "me_api_v1_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_MeOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Verified identity of the caller",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/v1/meta/options": {
+      "get": {
+        "operationId": "options_api_v1_meta_options_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_OptionsOut_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Controlled vocabularies",
+        "tags": [
+          "meta"
+        ]
+      }
+    }
+  }
+}

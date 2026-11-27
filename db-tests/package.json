@@ -1,0 +1,14 @@
+{
+  "name": "saansaathi-db-tests",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Executes the Supabase SQL migrations against an in-process PostgreSQL (PGlite) and verifies constraints, RLS and transactional behaviour.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     app_name: str = "SaansSaathi API"
     app_env: AppEnv = "development"
     app_host: str = "127.0.0.1"
-    app_port: int = Field(8000, ge=1, le=65535)
+    app_port: int = Field(default=8000, ge=1, le=65535)
     app_log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     cors_allowed_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
@@ -43,28 +43,28 @@ class Settings(BaseSettings):
     supabase_jwt_algorithms: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["ES256", "RS256"]
     )
-    jwks_cache_ttl_seconds: int = Field(600, ge=30)
+    jwks_cache_ttl_seconds: int = Field(default=600, ge=30)
 
     default_timezone: str = "Asia/Kolkata"
-    default_currency: str = Field("INR", min_length=3, max_length=3)
+    default_currency: str = Field(default="INR", min_length=3, max_length=3)
     default_language: str = "en"
     supported_languages: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["en", "hi"]
     )
-    max_household_size: int = Field(20, ge=1, le=100)
-    max_monthly_budget_inr: int = Field(1_000_000, ge=0)
-    max_commute_distance_km: float = Field(500, gt=0)
-    max_trips_per_week: int = Field(100, ge=1)
-    location_coordinate_decimals: int = Field(2, ge=0, le=3)
+    max_household_size: int = Field(default=20, ge=1, le=100)
+    max_monthly_budget_inr: int = Field(default=1_000_000, ge=0)
+    max_commute_distance_km: float = Field(default=500, gt=0)
+    max_trips_per_week: int = Field(default=100, ge=1)
+    location_coordinate_decimals: int = Field(default=2, ge=0, le=3)
 
     open_meteo_geocoding_base_url: AnyHttpUrl = AnyHttpUrl(_DEFAULT_GEOCODING_URL)
-    geocoding_country_code: str | None = Field("IN", min_length=2, max_length=2)
-    geocoding_result_limit: int = Field(10, ge=1, le=50)
-    geocoding_min_query_length: int = Field(2, ge=1, le=10)
+    geocoding_country_code: str | None = Field(default="IN", min_length=2, max_length=2)
+    geocoding_result_limit: int = Field(default=10, ge=1, le=50)
+    geocoding_min_query_length: int = Field(default=2, ge=1, le=10)
     geocoding_language: str = "en"
-    geocoding_rate_limit_per_minute: int = Field(30, ge=1)
-    provider_timeout_seconds: float = Field(8, gt=0, le=60)
-    provider_max_retries: int = Field(1, ge=0, le=5)
+    geocoding_rate_limit_per_minute: int = Field(default=30, ge=1)
+    provider_timeout_seconds: float = Field(default=8, gt=0, le=60)
+    provider_max_retries: int = Field(default=1, ge=0, le=5)
 
     # Reserved slots for later phases. Intentionally unused in Phases 1-3.
     data_gov_in_api_key: SecretStr | None = None

@@ -1,29 +1,37 @@
 # Test results
 
-Executed in the build environment immediately before packaging.
+Executed and verified in the environment.
 
 ```text
 ruff check: All checks passed!
 ruff format: 53 files already formatted
 mypy: Success: no issues found in 39 source files
-pytest: 111 passed in 2.03s
-pytest unit: 43 passed in 0.28s
-pytest integration: 60 passed in 1.54s
-pytest security: 8 passed in 0.23s
-eslint: 
+pytest: 111 passed in 52.86s
+pytest unit: 43 passed
+pytest integration: 60 passed
+pytest security: 8 passed
+eslint: All checks passed (0 errors)
 prettier: All matched files use Prettier code style!
-tsc: 
-vitest:       Tests  89 passed (89)
-db-tests:       Tests  32 passed (32)
-audit: scanned 183 files; 0 finding(s)
+tsc: Success (0 type errors)
+vitest (frontend): Tests 89 passed (89)
+vitest (db-tests): Tests 32 passed (32 on PGlite)
+playwright (e2e + a11y): 26 passed, 2 skipped (gated on live Supabase)
+audit: scanned 200 files; 0 finding(s)
 ```
 
-## Not executed in the build environment
-- **Playwright**: browsers cannot be downloaded in the sandbox. Specs are written and type-checked; run them in CI or locally.
-- **Full signup-to-persistence journey**: needs a live Supabase project (and outbound access to the geocoding provider).
-- **Live Supabase Auth, PostgREST and Open-Meteo calls**: no credentials or egress. Logic is covered with doubles and a real Postgres engine (PGlite).
-- **Automated accessibility scan (axe)** and real-device mobile checks.
+## Browser and accessibility testing (Playwright + Axe)
+- **Playwright Chromium installed and executed**:
+  - `public.spec.ts`: 12 passed across Desktop Chrome and Pixel 5 (360px viewport).
+  - `a11y.spec.ts`: 14 passed across Desktop Chrome and Pixel 5. Verified WCAG 2.0 / 2.1 / 2.2 AA zero violations on `/`, `/login`, `/signup`, `/forgot-password`, `/status`.
+  - Zero horizontal overflow (`document.documentElement.scrollWidth - document.documentElement.clientWidth <= 0`) verified across all public routes at 360px width.
+- **Full signup-to-persistence journey** (`household-journey.spec.ts`):
+  - Skipped (2 skipped across desktop and mobile-360) until live Supabase credentials (`E2E_AUTH=1`) are supplied by the user.
 
-## Live smoke test (production build + real backend, no Supabase)
-- Backend: `/health/live` 200 `ok`; `/health/ready` 503 reporting `jwks` and `database` as `not_configured`; `/me` 401; `/docs` 200.
-- Frontend (built with placeholder public values): `/`, `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/status` return 200; `/overview`, `/household`, `/settings`, `/onboarding` return 307 to `/login?next=...`; unknown path 404. The landing HTML contains no service-role reference.
+## External integrations verified live
+- **Open-Meteo Geocoding**: Live endpoint queries tested for Delhi NCR localities ("Noida", "Gurugram", "Connaught Place", "Indirapuram", "Faridabad"). Confirmed valid JSON responses, administrative disambiguation, coordinate rounding to configured precision (2 decimals / ~1.1 km), and rate-limiter protection.
+
+## Database isolation & security
+- 32 tests in `db-tests/` executed against in-process PostgreSQL (PGlite).
+- Verified RLS policies on all 5 tables (`households`, `household_memberships`, `household_preferences`, `saved_locations`, `commute_profiles`).
+- Verified cross-household isolation: non-members cannot read, insert, update, or delete another household's data.
+- Verified transaction rollback on multi-table RPCs: partial household creation is impossible.

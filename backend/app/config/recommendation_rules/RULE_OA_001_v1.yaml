@@ -1,0 +1,22 @@
+rule_id: RULE_OA_001_v1
+version: 1.0.0
+title: Outdoor Exercise Rescheduling on High Pollution
+category: outdoor_activity
+priority: 85
+conditions:
+  min_aqi: 201
+  activity_flags:
+    - morning_exercise
+    - evening_exercise
+recommendation:
+  urgency: high
+  headline: Move vigorous outdoor physical activities indoors
+  description: Outdoor air pollution levels (AQI > 200) increase respiratory intake during vigorous exercise by up to 5 times due to mouth breathing and elevated minute ventilation.
+  actionable_steps:
+    - Shift cardio, jogging, or cycling to indoor spaces with air filtration if available.
+    - If indoor exercise is not possible, opt for low-intensity workouts rather than strenuous cardio.
+    - Check the hourly forecast chart to identify late afternoon hours when thermal inversion lifts before evening cooling sets in.
+  evidence_sources:
+    - Central Pollution Control Board (CPCB) Health Breakpoint Guidelines
+    - WHO Global Air Quality Guidelines (2021)
+  limitations: Indoor air quality may also be elevated unless windows are sealed and filtration is active.

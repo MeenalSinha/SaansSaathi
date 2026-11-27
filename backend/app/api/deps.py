@@ -9,10 +9,16 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app.core.config import Settings
 from app.core.exceptions import AuthenticationError
 from app.core.security import AuthenticatedUser, JwksCache, verify_access_token
+from app.integrations.cpcb.client import CPCBClient
 from app.integrations.geocoding import GeocodingClient
+from app.integrations.open_meteo.air_quality import OpenMeteoAirQualityClient
+from app.integrations.open_meteo.weather import OpenMeteoWeatherClient
 from app.integrations.supabase_rest import SupabaseRest
 from app.repositories.households import HouseholdRepository
 from app.services.account import AccountService
+from app.services.decision_engine import DecisionEngine
+from app.services.environmental_cache import EnvironmentalCache
+from app.services.environmental_service import EnvironmentalService
 from app.services.households import HouseholdService
 from app.services.locations import LocationService, SlidingWindowLimiter
 
@@ -78,3 +84,31 @@ def get_location_service(
 ) -> LocationService:
     limiter: SlidingWindowLimiter = request.app.state.geocoding_limiter
     return LocationService(GeocodingClient(settings, client), settings, limiter)
+
+
+def get_environmental_cache(request: Request) -> EnvironmentalCache:
+    cache: EnvironmentalCache = request.app.state.environmental_cache
+    return cache
+
+
+def get_environmental_service(
+    request: Request,
+    settings: SettingsDep,
+    client: HttpClientDep,
+) -> EnvironmentalService:
+    cache = get_environmental_cache(request)
+    cpcb = CPCBClient(settings, client)
+    aq = OpenMeteoAirQualityClient(settings, client)
+    weather = OpenMeteoWeatherClient(settings, client)
+    return EnvironmentalService(settings, cpcb, aq, weather, cache)
+
+
+EnvironmentalServiceDep = Annotated[EnvironmentalService, Depends(get_environmental_service)]
+
+
+def get_decision_engine(request: Request) -> DecisionEngine:
+    engine: DecisionEngine = request.app.state.decision_engine
+    return engine
+
+
+DecisionEngineDep = Annotated[DecisionEngine, Depends(get_decision_engine)]

@@ -1,0 +1,19 @@
+rule_id: RULE_HP_001_v1
+version: 1.0.0
+title: Certified Personal Protection Guidance (Masks)
+category: household_precautions
+priority: 88
+conditions:
+  min_aqi: 201
+recommendation:
+  urgency: high
+  headline: Use certified particulate respirators (N95/FFP2) for transit
+  description: Standard surgical masks and single-layer cloth masks provide virtually zero seal and allow over 80% of toxic sub-micron PM2.5 particulates to bypass filtration.
+  actionable_steps:
+    - Wear a certified N95, KN95, or FFP2 respirator with an adjustable nose clip for any essential outdoor transit exceeding 15 minutes.
+    - Ensure an airtight seal around the nose and chin; facial hair or loose straps significantly reduce filtration efficacy.
+    - Discard disposable respirators when breathing resistance noticeably increases or when the mask becomes soiled or damp.
+  evidence_sources:
+    - Source S06 (CPCB and MoHFW Particulate Filter Guidelines)
+    - NIOSH Standards on Particulate Respirators
+  limitations: Certified respirators increase breathing resistance and may not be suitable for young toddlers, infants, or individuals with severe acute respiratory distress without medical clearance.

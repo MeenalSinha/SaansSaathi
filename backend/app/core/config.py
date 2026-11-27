@@ -66,12 +66,30 @@ class Settings(BaseSettings):
     provider_timeout_seconds: float = Field(default=8, gt=0, le=60)
     provider_max_retries: int = Field(default=1, ge=0, le=5)
 
-    # Reserved slots for later phases. Intentionally unused in Phases 1-3.
+    # Environmental Providers & Caching (Phases 4-6)
     data_gov_in_api_key: SecretStr | None = None
-    data_gov_in_resource_id: str | None = None
-    open_meteo_base_url: str | None = None
-    open_meteo_weather_base_url: str | None = None
-    open_meteo_attribution_text: str | None = None
+    data_gov_in_resource_id: str | None = Field(default="3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69")
+    data_gov_in_base_url: AnyHttpUrl = AnyHttpUrl("https://api.data.gov.in/resource")
+    open_meteo_air_quality_base_url: AnyHttpUrl = AnyHttpUrl(
+        "https://air-quality-api.open-meteo.com/v1/air-quality"
+    )
+    open_meteo_weather_base_url: AnyHttpUrl = AnyHttpUrl("https://api.open-meteo.com/v1/forecast")
+    open_meteo_air_quality_attribution: str = (
+        "Air quality forecasts by Open-Meteo.com (CAMS Global model)."
+    )
+    open_meteo_weather_attribution: str = "Weather data by Open-Meteo.com."
+    cpcb_attribution: str = (
+        "Station observations from Central Pollution Control Board (CPCB) via data.gov.in."
+    )
+
+    cpcb_cache_ttl_seconds: int = Field(default=600, ge=30)
+    forecast_cache_ttl_seconds: int = Field(default=2700, ge=60)
+    weather_cache_ttl_seconds: int = Field(default=2700, ge=60)
+    stale_observation_threshold_minutes: int = Field(default=180, ge=30)
+    stale_forecast_threshold_minutes: int = Field(default=360, ge=60)
+    recommendation_rules_dir: str | None = None
+
+    # Reserved slots for later phases. Intentionally unused in Phases 1-6.
     google_genai_api_key: SecretStr | None = None
     gemini_model_id: str | None = None
 
@@ -89,6 +107,9 @@ class Settings(BaseSettings):
         "supabase_service_role_key",
         "supabase_jwt_issuer",
         "geocoding_country_code",
+        "data_gov_in_api_key",
+        "data_gov_in_resource_id",
+        "recommendation_rules_dir",
         mode="before",
     )
     @classmethod

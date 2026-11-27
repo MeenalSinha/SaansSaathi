@@ -57,7 +57,7 @@ export const NAV_GROUPS: NavGroup[] = [
         labelKey: "nav.airIntelligence",
         href: "/air-intelligence",
         icon: Wind,
-        status: "planned",
+        status: "available",
       },
       {
         id: "plan",

@@ -16,6 +16,8 @@ from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.security import JwksCache
 from app.middleware.request_context import RequestContextMiddleware
+from app.services.decision_engine import DecisionEngine
+from app.services.environmental_cache import EnvironmentalCache
 from app.services.locations import SlidingWindowLimiter
 
 API_PREFIX = "/api/v1"
@@ -55,6 +57,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.http_client = None
     app.state.jwks = None
     app.state.geocoding_limiter = SlidingWindowLimiter(settings.geocoding_rate_limit_per_minute)
+    app.state.environmental_cache = EnvironmentalCache()
+    app.state.decision_engine = DecisionEngine()
 
     app.add_middleware(
         CORSMiddleware,

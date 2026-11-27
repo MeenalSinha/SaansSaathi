@@ -10,7 +10,17 @@ describe("migrations", () => {
     const db = await freshDb();
     const t = await db.query<{ tablename: string }>("select tablename from pg_tables where schemaname='public' order by 1");
     expect(t.rows.map((r) => r.tablename)).toEqual([
-      "commute_profiles", "household_memberships", "household_preferences", "households", "saved_locations"]);
+      "commute_profiles",
+      "environment_measurements",
+      "environment_snapshots",
+      "forecast_points",
+      "forecast_runs",
+      "household_memberships",
+      "household_preferences",
+      "households",
+      "recommendation_evaluations",
+      "saved_locations",
+    ]);
   });
 
   it("fail loudly if applied out of order (RLS before tables)", async () => {
@@ -24,7 +34,7 @@ describe("migrations", () => {
     const db = await freshDb();
     const r = await db.query<{ relname: string; relrowsecurity: boolean; relforcerowsecurity: boolean }>(
       "select relname, relrowsecurity, relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r'");
-    expect(r.rows.length).toBe(5);
+    expect(r.rows.length).toBe(10);
     for (const row of r.rows) {
       expect(row.relrowsecurity, row.relname).toBe(true);
       expect(row.relforcerowsecurity, row.relname).toBe(true);

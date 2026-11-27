@@ -1,5 +1,8 @@
 import type { ApiClient } from "./client";
 import type {
+  CoverageInfo,
+  EnvironmentalSummaryResponse,
+  HourlyForecastPoint,
   HouseholdCreate,
   HouseholdOut,
   HouseholdSummary,
@@ -9,6 +12,9 @@ import type {
   MeOut,
   OptionsOut,
   ReadyOut,
+  RecommendationEvaluationRequest,
+  RecommendationEvaluationResponse,
+  WeatherSummary,
 } from "./types";
 
 export const api = {
@@ -30,4 +36,52 @@ export const api = {
     c.request<void>(`households/${id}`, { method: "DELETE" }),
   deleteAccount: (c: ApiClient) =>
     c.request<void>("account/delete", { method: "POST", body: { confirm: true } }),
+  getEnvironmentalSummary: (
+    c: ApiClient,
+    query?: { latitude?: number; longitude?: number; locality?: string; city?: string },
+    signal?: AbortSignal,
+  ) =>
+    c.request<EnvironmentalSummaryResponse>("environment/summary", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  getCoverage: (
+    c: ApiClient,
+    query: { latitude: number; longitude: number; city?: string },
+    signal?: AbortSignal,
+  ) =>
+    c.request<CoverageInfo>("environment/coverage", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  getForecast: (
+    c: ApiClient,
+    query: { latitude: number; longitude: number },
+    signal?: AbortSignal,
+  ) =>
+    c.request<HourlyForecastPoint[]>("environment/forecast", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  getWeather: (
+    c: ApiClient,
+    query: { latitude: number; longitude: number },
+    signal?: AbortSignal,
+  ) =>
+    c.request<WeatherSummary>("environment/weather", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  evaluateRecommendations: (
+    c: ApiClient,
+    body?: RecommendationEvaluationRequest,
+    signal?: AbortSignal,
+  ) =>
+    c.request<RecommendationEvaluationResponse>("recommendations/evaluate", {
+      method: "POST",
+      body: body ?? {},
+      signal,
+    }),
+  listRecommendationRules: (c: ApiClient, signal?: AbortSignal) =>
+    c.request<Array<Record<string, unknown>>>("recommendations/rules", { signal }),
 };

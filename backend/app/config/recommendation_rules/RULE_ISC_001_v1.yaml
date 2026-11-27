@@ -1,0 +1,20 @@
+rule_id: RULE_ISC_001_v1
+version: 1.0.0
+title: Indoor Emission Source Control
+category: indoor_air
+priority: 90
+conditions:
+  min_aqi: 101
+recommendation:
+  urgency: high
+  headline: Eliminate avoidable indoor combustion and dust resuspension
+  description: When outdoor air is poor, opening windows allows smog in, but burning incense sticks (agarbatti), dhoop, mosquito coils, or candles indoors creates extreme localized fine particle concentrations.
+  actionable_steps:
+    - Avoid burning incense sticks (agarbatti), dhoop, scented candles, or mosquito coils inside living and sleeping spaces.
+    - Switch from dry broom sweeping to damp mopping with plain water to prevent resuspending settled dust into the breathing zone.
+    - Always turn on the kitchen exhaust fan or chimney while cooking, especially when frying or tempering spices (tadka).
+    - Strictly prohibit indoor cigarette or bidi smoking in all rooms.
+  evidence_sources:
+    - WHO Household Air Pollution Guidelines
+    - CPCB Clean Air Strategy Guidelines
+  limitations: Damp mopping reduces dust resuspension but does not eliminate fine airborne PM2.5 already present in the room.

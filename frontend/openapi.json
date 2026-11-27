@@ -1,6 +1,105 @@
 {
   "components": {
     "schemas": {
+      "AQICategory": {
+        "enum": [
+          "good",
+          "satisfactory",
+          "moderate",
+          "poor",
+          "very_poor",
+          "severe"
+        ],
+        "title": "AQICategory",
+        "type": "string"
+      },
+      "AQISummary": {
+        "properties": {
+          "aqi": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aqi"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "category_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Key"
+          },
+          "dominant_pollutant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Pollutant"
+          },
+          "dominant_pollutant_display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Pollutant Display"
+          },
+          "insufficient_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Insufficient Reason"
+          },
+          "is_insufficient_data": {
+            "default": false,
+            "title": "Is Insufficient Data",
+            "type": "boolean"
+          },
+          "methodology_version": {
+            "default": "CPCB National AQI 2014/2026",
+            "title": "Methodology Version",
+            "type": "string"
+          },
+          "source_type": {
+            "default": "unavailable",
+            "title": "Source Type",
+            "type": "string"
+          }
+        },
+        "title": "AQISummary",
+        "type": "object"
+      },
       "AccountDeleteRequest": {
         "properties": {
           "confirm": {
@@ -174,6 +273,123 @@
         "title": "CommuteOut",
         "type": "object"
       },
+      "CoverageInfo": {
+        "properties": {
+          "approximate_distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approximate Distance Km"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "forecast_available": {
+            "default": true,
+            "title": "Forecast Available",
+            "type": "boolean"
+          },
+          "has_nearby_station": {
+            "title": "Has Nearby Station",
+            "type": "boolean"
+          },
+          "nearest_station_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Station Id"
+          },
+          "nearest_station_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Station Name"
+          },
+          "weather_available": {
+            "default": true,
+            "title": "Weather Available",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "city",
+          "has_nearby_station"
+        ],
+        "title": "CoverageInfo",
+        "type": "object"
+      },
+      "DataFreshness": {
+        "properties": {
+          "forecast_fetched_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Fetched At"
+          },
+          "is_forecast_stale": {
+            "default": false,
+            "title": "Is Forecast Stale",
+            "type": "boolean"
+          },
+          "is_observation_stale": {
+            "default": false,
+            "title": "Is Observation Stale",
+            "type": "boolean"
+          },
+          "observation_age_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Age Minutes"
+          },
+          "observation_fetched_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Fetched At"
+          },
+          "status_label": {
+            "default": "Live data",
+            "title": "Status Label",
+            "type": "string"
+          }
+        },
+        "title": "DataFreshness",
+        "type": "object"
+      },
       "DistanceUnit": {
         "enum": [
           "km",
@@ -298,6 +514,117 @@
         "title": "Envelope[list[HouseholdSummary]]",
         "type": "object"
       },
+      "EnvironmentalSummaryResponse": {
+        "properties": {
+          "aqi": {
+            "$ref": "#/components/schemas/AQISummary"
+          },
+          "attributions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Attributions",
+            "type": "array"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "country_code": {
+            "default": "IN",
+            "title": "Country Code",
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/DataFreshness"
+          },
+          "hourly_forecast": {
+            "items": {
+              "$ref": "#/components/schemas/HourlyForecastPoint"
+            },
+            "title": "Hourly Forecast",
+            "type": "array"
+          },
+          "latitude_rounded": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude Rounded"
+          },
+          "locality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locality"
+          },
+          "longitude_rounded": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude Rounded"
+          },
+          "pollutants": {
+            "items": {
+              "$ref": "#/components/schemas/PollutantCard"
+            },
+            "title": "Pollutants",
+            "type": "array"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StationInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weather": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeatherSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "city",
+          "aqi",
+          "freshness"
+        ],
+        "title": "EnvironmentalSummaryResponse",
+        "type": "object"
+      },
       "FuelType": {
         "enum": [
           "petrol",
@@ -333,6 +660,86 @@
           "status"
         ],
         "title": "HealthCheck",
+        "type": "object"
+      },
+      "HourlyForecastPoint": {
+        "properties": {
+          "co": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Co"
+          },
+          "no2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No2"
+          },
+          "o3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "O3"
+          },
+          "pm10": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pm10"
+          },
+          "pm2_5": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pm2 5"
+          },
+          "so2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "So2"
+          },
+          "valid_at": {
+            "format": "date-time",
+            "title": "Valid At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "valid_at"
+        ],
+        "title": "HourlyForecastPoint",
         "type": "object"
       },
       "HouseholdCreate": {
@@ -1173,6 +1580,168 @@
         "title": "OtherActivity",
         "type": "string"
       },
+      "Pollutant": {
+        "enum": [
+          "pm2_5",
+          "pm10",
+          "no2",
+          "so2",
+          "co",
+          "o3",
+          "nh3",
+          "pb"
+        ],
+        "title": "Pollutant",
+        "type": "string"
+      },
+      "PollutantCard": {
+        "properties": {
+          "averaging_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Averaging Period"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "data_kind": {
+            "default": "observation",
+            "title": "Data Kind",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "quality_status": {
+            "default": "valid",
+            "title": "Quality Status",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "sub_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Index"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "display_name",
+          "unit",
+          "source"
+        ],
+        "title": "PollutantCard",
+        "type": "object"
+      },
+      "PollutantMeasurementDomain": {
+        "properties": {
+          "averaging_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Averaging Period"
+          },
+          "pollutant": {
+            "$ref": "#/components/schemas/Pollutant"
+          },
+          "quality_status": {
+            "$ref": "#/components/schemas/QualityStatus",
+            "default": "valid"
+          },
+          "sub_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Index"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "pollutant",
+          "unit"
+        ],
+        "title": "PollutantMeasurementDomain",
+        "type": "object"
+      },
       "PrecisionLevel": {
         "enum": [
           "locality",
@@ -1210,6 +1779,18 @@
         "title": "ProfileCompletion",
         "type": "object"
       },
+      "QualityStatus": {
+        "enum": [
+          "valid",
+          "partial",
+          "stale",
+          "suspect",
+          "invalid",
+          "unavailable"
+        ],
+        "title": "QualityStatus",
+        "type": "string"
+      },
       "ReadyOut": {
         "properties": {
           "checks": {
@@ -1229,6 +1810,463 @@
           "checks"
         ],
         "title": "ReadyOut",
+        "type": "object"
+      },
+      "RecommendationEvaluationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_preferences": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityPreferences"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "aqi": {
+            "anyOf": [
+              {
+                "maximum": 500.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aqi"
+          },
+          "has_commute": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Has Commute"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "member_groups": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MemberGroups"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "monthly_budget_inr": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Budget Inr"
+          },
+          "pm10": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pm10"
+          },
+          "pm2_5": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pm2 5"
+          }
+        },
+        "title": "RecommendationEvaluationRequest",
+        "type": "object"
+      },
+      "RecommendationEvaluationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "aqi_category_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aqi Category Used"
+          },
+          "aqi_used": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aqi Used"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "evaluated_at": {
+            "format": "date-time",
+            "title": "Evaluated At",
+            "type": "string"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "input_context_hash": {
+            "title": "Input Context Hash",
+            "type": "string"
+          },
+          "methodology_version": {
+            "title": "Methodology Version",
+            "type": "string"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendationItem"
+            },
+            "title": "Recommendations",
+            "type": "array"
+          },
+          "rules_evaluated_count": {
+            "title": "Rules Evaluated Count",
+            "type": "integer"
+          },
+          "rules_matched_count": {
+            "title": "Rules Matched Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "evaluated_at",
+          "input_context_hash",
+          "aqi_used",
+          "aqi_category_used",
+          "recommendations",
+          "rules_evaluated_count",
+          "rules_matched_count",
+          "methodology_version",
+          "disclaimer"
+        ],
+        "title": "RecommendationEvaluationResponse",
+        "type": "object"
+      },
+      "RecommendationItem": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable_steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Actionable Steps",
+            "type": "array"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "evidence_sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Sources",
+            "type": "array"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "limitations": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limitations"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "urgency": {
+            "title": "Urgency",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "version",
+          "title",
+          "category",
+          "priority",
+          "urgency",
+          "headline",
+          "description",
+          "actionable_steps",
+          "evidence_sources"
+        ],
+        "title": "RecommendationItem",
+        "type": "object"
+      },
+      "StationInfo": {
+        "properties": {
+          "approximate_distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approximate Distance Km"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "distance_caveat": {
+            "default": "A monitoring station's reading is not necessarily the air quality inside your home or on your exact street.",
+            "title": "Distance Caveat",
+            "type": "string"
+          },
+          "last_observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed At"
+          },
+          "station_id": {
+            "title": "Station Id",
+            "type": "string"
+          },
+          "station_name": {
+            "title": "Station Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station_id",
+          "station_name",
+          "city"
+        ],
+        "title": "StationInfo",
+        "type": "object"
+      },
+      "StationObservationDomain": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "dominant_pollutant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pollutant"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "measurements": {
+            "items": {
+              "$ref": "#/components/schemas/PollutantMeasurementDomain"
+            },
+            "title": "Measurements",
+            "type": "array"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "quality_status": {
+            "$ref": "#/components/schemas/QualityStatus",
+            "default": "valid"
+          },
+          "reported_aqi": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Aqi"
+          },
+          "reported_aqi_category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AQICategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "station_id": {
+            "title": "Station Id",
+            "type": "string"
+          },
+          "station_name": {
+            "title": "Station Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station_id",
+          "station_name",
+          "city",
+          "fetched_at",
+          "attribution"
+        ],
+        "title": "StationObservationDomain",
         "type": "object"
       },
       "SuggestedLocation": {
@@ -1356,6 +2394,84 @@
         ],
         "title": "VehicleType",
         "type": "string"
+      },
+      "WeatherSummary": {
+        "properties": {
+          "attribution": {
+            "default": "Weather data by Open-Meteo.com.",
+            "title": "Attribution",
+            "type": "string"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "precipitation_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precipitation Mm"
+          },
+          "relative_humidity_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Humidity Pct"
+          },
+          "temperature_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature C"
+          },
+          "wind_direction_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Direction Deg"
+          },
+          "wind_speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Speed Kmh"
+          }
+        },
+        "title": "WeatherSummary",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -1409,6 +2525,366 @@
         "summary": "Delete the caller's account (requires server-side admin configuration)",
         "tags": [
           "account"
+        ]
+      }
+    },
+    "/api/v1/environment/coverage": {
+      "get": {
+        "operationId": "get_coverage_api_v1_environment_coverage_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "schema": {
+              "maximum": 90.0,
+              "minimum": -90.0,
+              "title": "Latitude",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "schema": {
+              "maximum": 180.0,
+              "minimum": -180.0,
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "default": "Delhi",
+              "maxLength": 100,
+              "title": "City",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverageInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Coverage",
+        "tags": [
+          "environment"
+        ]
+      }
+    },
+    "/api/v1/environment/forecast": {
+      "get": {
+        "operationId": "get_forecast_api_v1_environment_forecast_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "schema": {
+              "maximum": 90.0,
+              "minimum": -90.0,
+              "title": "Latitude",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "schema": {
+              "maximum": 180.0,
+              "minimum": -180.0,
+              "title": "Longitude",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HourlyForecastPoint"
+                  },
+                  "title": "Response Get Forecast Api V1 Environment Forecast Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Forecast",
+        "tags": [
+          "environment"
+        ]
+      }
+    },
+    "/api/v1/environment/observations": {
+      "get": {
+        "operationId": "get_observations_api_v1_environment_observations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "schema": {
+              "maximum": 90.0,
+              "minimum": -90.0,
+              "title": "Latitude",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "schema": {
+              "maximum": 180.0,
+              "minimum": -180.0,
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationObservationDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Observations",
+        "tags": [
+          "environment"
+        ]
+      }
+    },
+    "/api/v1/environment/summary": {
+      "get": {
+        "operationId": "get_environmental_summary_api_v1_environment_summary_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 90.0,
+                  "minimum": -90.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Latitude"
+            }
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180.0,
+                  "minimum": -180.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longitude"
+            }
+          },
+          {
+            "in": "query",
+            "name": "locality",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 150,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Locality"
+            }
+          },
+          {
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentalSummaryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Environmental Summary",
+        "tags": [
+          "environment"
+        ]
+      }
+    },
+    "/api/v1/environment/weather": {
+      "get": {
+        "operationId": "get_weather_api_v1_environment_weather_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "schema": {
+              "maximum": 90.0,
+              "minimum": -90.0,
+              "title": "Latitude",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "schema": {
+              "maximum": 180.0,
+              "minimum": -180.0,
+              "title": "Longitude",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeatherSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Weather",
+        "tags": [
+          "environment"
         ]
       }
     },
@@ -1771,6 +3247,85 @@
         "summary": "Controlled vocabularies",
         "tags": [
           "meta"
+        ]
+      }
+    },
+    "/api/v1/recommendations/evaluate": {
+      "post": {
+        "operationId": "evaluate_recommendations_api_v1_recommendations_evaluate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RecommendationEvaluationRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationEvaluationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Evaluate Recommendations",
+        "tags": [
+          "recommendations"
+        ]
+      }
+    },
+    "/api/v1/recommendations/rules": {
+      "get": {
+        "operationId": "list_rules_api_v1_recommendations_rules_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Rules Api V1 Recommendations Rules Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Rules",
+        "tags": [
+          "recommendations"
         ]
       }
     }

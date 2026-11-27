@@ -1,0 +1,20 @@
+rule_id: RULE_CM_001_v1
+version: 1.0.0
+title: Commute Exposure Mitigation
+category: commute
+priority: 75
+conditions:
+  min_aqi: 201
+  requires_commute: true
+recommendation:
+  urgency: moderate
+  headline: Minimize roadside pollution exposure during daily travel
+  description: Road intersections, bus stops, and open transit points in Delhi NCR exhibit localized PM2.5 and NO2 spikes up to 3 times higher than ambient background station readings.
+  actionable_steps:
+    - Keep vehicle windows rolled up and switch air ventilation to cabin air recirculation mode.
+    - Wear a certified, well-fitted N95 / FFP2 mask while waiting at bus stops, open metro platforms, or traveling in auto-rickshaws.
+    - Combine trips or stagger departure times by 30-45 minutes to avoid peak stop-and-go congestion.
+  evidence_sources:
+    - CPCB Air Quality Monitoring Protocol
+    - MoHFW National Centre for Disease Control (NCDC) Guidelines
+  limitations: Cabin air recirculation in cars should be briefly opened to fresh air every 20-30 minutes to prevent CO2 buildup if multiple occupants are present.

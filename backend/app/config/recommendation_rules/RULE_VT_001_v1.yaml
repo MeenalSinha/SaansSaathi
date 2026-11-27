@@ -1,0 +1,19 @@
+rule_id: RULE_VT_001_v1
+version: 1.0.0
+title: Dynamic Ventilation Window Support
+category: ventilation
+priority: 80
+conditions:
+  min_aqi: 251
+recommendation:
+  urgency: high
+  headline: Keep external windows and doors sealed during peak inversion hours
+  description: Delhi NCR winter weather produces intense thermal inversions overnight and early morning, trapping toxic pollutants close to ground level until surface solar heating begins.
+  actionable_steps:
+    - Keep street-facing windows and doors tightly shut from 6:00 PM in the evening until 11:00 AM the next morning.
+    - If natural ventilation is required, limit airing to a brief 10-15 minute window in the early afternoon (1:00 PM - 3:00 PM) when ambient temperatures and wind speed are highest.
+    - Place rolled towels or door sweeps along external draft gaps to reduce passive infiltration of outdoor smog.
+  evidence_sources:
+    - Indian Meteorological Department (IMD) Boundary Layer Inversion Studies
+    - CPCB Winter Smog Advisory
+  limitations: Sealing living quarters for prolonged periods without air filtration or brief airing can cause indoor carbon dioxide (CO2) concentrations to rise.

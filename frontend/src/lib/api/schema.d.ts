@@ -21,6 +21,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/environment/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Coverage */
+        get: operations["get_coverage_api_v1_environment_coverage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/environment/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Forecast */
+        get: operations["get_forecast_api_v1_environment_forecast_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/environment/observations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Observations */
+        get: operations["get_observations_api_v1_environment_observations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/environment/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Environmental Summary */
+        get: operations["get_environmental_summary_api_v1_environment_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/environment/weather": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Weather */
+        get: operations["get_weather_api_v1_environment_weather_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health/live": {
         parameters: {
             query?: never;
@@ -143,10 +228,79 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recommendations/evaluate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Evaluate Recommendations */
+        post: operations["evaluate_recommendations_api_v1_recommendations_evaluate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Rules */
+        get: operations["list_rules_api_v1_recommendations_rules_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AQICategory
+         * @enum {string}
+         */
+        AQICategory: "good" | "satisfactory" | "moderate" | "poor" | "very_poor" | "severe";
+        /** AQISummary */
+        AQISummary: {
+            /** Aqi */
+            aqi?: number | null;
+            /** Category */
+            category?: string | null;
+            /** Category Key */
+            category_key?: string | null;
+            /** Dominant Pollutant */
+            dominant_pollutant?: string | null;
+            /** Dominant Pollutant Display */
+            dominant_pollutant_display?: string | null;
+            /** Insufficient Reason */
+            insufficient_reason?: string | null;
+            /**
+             * Is Insufficient Data
+             * @default false
+             */
+            is_insufficient_data: boolean;
+            /**
+             * Methodology Version
+             * @default CPCB National AQI 2014/2026
+             */
+            methodology_version: string;
+            /**
+             * Source Type
+             * @default unavailable
+             */
+            source_type: string;
+        };
         /** AccountDeleteRequest */
         AccountDeleteRequest: {
             /**
@@ -220,6 +374,53 @@ export interface components {
             trips_per_week: number;
             vehicle_type?: components["schemas"]["VehicleType"] | null;
         };
+        /** CoverageInfo */
+        CoverageInfo: {
+            /** Approximate Distance Km */
+            approximate_distance_km?: number | null;
+            /** City */
+            city: string;
+            /**
+             * Forecast Available
+             * @default true
+             */
+            forecast_available: boolean;
+            /** Has Nearby Station */
+            has_nearby_station: boolean;
+            /** Nearest Station Id */
+            nearest_station_id?: string | null;
+            /** Nearest Station Name */
+            nearest_station_name?: string | null;
+            /**
+             * Weather Available
+             * @default true
+             */
+            weather_available: boolean;
+        };
+        /** DataFreshness */
+        DataFreshness: {
+            /** Forecast Fetched At */
+            forecast_fetched_at?: string | null;
+            /**
+             * Is Forecast Stale
+             * @default false
+             */
+            is_forecast_stale: boolean;
+            /**
+             * Is Observation Stale
+             * @default false
+             */
+            is_observation_stale: boolean;
+            /** Observation Age Minutes */
+            observation_age_minutes?: number | null;
+            /** Observation Fetched At */
+            observation_fetched_at?: string | null;
+            /**
+             * Status Label
+             * @default Live data
+             */
+            status_label: string;
+        };
         /**
          * DistanceUnit
          * @enum {string}
@@ -261,6 +462,34 @@ export interface components {
             data: components["schemas"]["HouseholdSummary"][];
             meta: components["schemas"]["Meta"];
         };
+        /** EnvironmentalSummaryResponse */
+        EnvironmentalSummaryResponse: {
+            aqi: components["schemas"]["AQISummary"];
+            /** Attributions */
+            attributions?: string[];
+            /** City */
+            city: string;
+            /**
+             * Country Code
+             * @default IN
+             */
+            country_code: string;
+            freshness: components["schemas"]["DataFreshness"];
+            /** Hourly Forecast */
+            hourly_forecast?: components["schemas"]["HourlyForecastPoint"][];
+            /** Latitude Rounded */
+            latitude_rounded?: number | null;
+            /** Locality */
+            locality?: string | null;
+            /** Longitude Rounded */
+            longitude_rounded?: number | null;
+            /** Pollutants */
+            pollutants?: components["schemas"]["PollutantCard"][];
+            /** Region */
+            region?: string | null;
+            station?: components["schemas"]["StationInfo"] | null;
+            weather?: components["schemas"]["WeatherSummary"] | null;
+        };
         /**
          * FuelType
          * @enum {string}
@@ -275,6 +504,26 @@ export interface components {
         HealthCheck: {
             /** Status */
             status: string;
+        };
+        /** HourlyForecastPoint */
+        HourlyForecastPoint: {
+            /** Co */
+            co?: number | null;
+            /** No2 */
+            no2?: number | null;
+            /** O3 */
+            o3?: number | null;
+            /** Pm10 */
+            pm10?: number | null;
+            /** Pm2 5 */
+            pm2_5?: number | null;
+            /** So2 */
+            so2?: number | null;
+            /**
+             * Valid At
+             * Format: date-time
+             */
+            valid_at: string;
         };
         /** HouseholdCreate */
         HouseholdCreate: {
@@ -533,6 +782,56 @@ export interface components {
          */
         OtherActivity: "outdoor_play" | "walking_for_leisure" | "outdoor_work" | "market_visits" | "community_or_religious_visits";
         /**
+         * Pollutant
+         * @enum {string}
+         */
+        Pollutant: "pm2_5" | "pm10" | "no2" | "so2" | "co" | "o3" | "nh3" | "pb";
+        /** PollutantCard */
+        PollutantCard: {
+            /** Averaging Period */
+            averaging_period?: string | null;
+            /** Category */
+            category?: string | null;
+            /**
+             * Data Kind
+             * @default observation
+             */
+            data_kind: string;
+            /** Display Name */
+            display_name: string;
+            /** Key */
+            key: string;
+            /** Observed At */
+            observed_at?: string | null;
+            /**
+             * Quality Status
+             * @default valid
+             */
+            quality_status: string;
+            /** Source */
+            source: string;
+            /** Sub Index */
+            sub_index?: number | null;
+            /** Unit */
+            unit: string;
+            /** Value */
+            value?: number | null;
+        };
+        /** PollutantMeasurementDomain */
+        PollutantMeasurementDomain: {
+            /** Averaging Period */
+            averaging_period?: string | null;
+            pollutant: components["schemas"]["Pollutant"];
+            /** @default valid */
+            quality_status: components["schemas"]["QualityStatus"];
+            /** Sub Index */
+            sub_index?: number | null;
+            /** Unit */
+            unit: string;
+            /** Value */
+            value?: number | null;
+        };
+        /**
          * PrecisionLevel
          * @enum {string}
          */
@@ -546,6 +845,11 @@ export interface components {
             /** Percent */
             percent: number;
         };
+        /**
+         * QualityStatus
+         * @enum {string}
+         */
+        QualityStatus: "valid" | "partial" | "stale" | "suspect" | "invalid" | "unavailable";
         /** ReadyOut */
         ReadyOut: {
             /** Checks */
@@ -554,6 +858,128 @@ export interface components {
             };
             /** Status */
             status: string;
+        };
+        /** RecommendationEvaluationRequest */
+        RecommendationEvaluationRequest: {
+            activity_preferences?: components["schemas"]["ActivityPreferences"] | null;
+            /** Aqi */
+            aqi?: number | null;
+            /** Has Commute */
+            has_commute?: boolean | null;
+            /** Household Id */
+            household_id?: string | null;
+            /** Latitude */
+            latitude?: number | null;
+            /** Longitude */
+            longitude?: number | null;
+            member_groups?: components["schemas"]["MemberGroups"] | null;
+            /** Monthly Budget Inr */
+            monthly_budget_inr?: number | null;
+            /** Pm10 */
+            pm10?: number | null;
+            /** Pm2 5 */
+            pm2_5?: number | null;
+        };
+        /** RecommendationEvaluationResponse */
+        RecommendationEvaluationResponse: {
+            /** Aqi Category Used */
+            aqi_category_used: string | null;
+            /** Aqi Used */
+            aqi_used: number | null;
+            /** Disclaimer */
+            disclaimer: string;
+            /**
+             * Evaluated At
+             * Format: date-time
+             */
+            evaluated_at: string;
+            /** Household Id */
+            household_id?: string | null;
+            /** Input Context Hash */
+            input_context_hash: string;
+            /** Methodology Version */
+            methodology_version: string;
+            /** Recommendations */
+            recommendations: components["schemas"]["RecommendationItem"][];
+            /** Rules Evaluated Count */
+            rules_evaluated_count: number;
+            /** Rules Matched Count */
+            rules_matched_count: number;
+        };
+        /** RecommendationItem */
+        RecommendationItem: {
+            /** Actionable Steps */
+            actionable_steps: string[];
+            /** Category */
+            category: string;
+            /** Description */
+            description: string;
+            /** Evidence Sources */
+            evidence_sources: string[];
+            /** Headline */
+            headline: string;
+            /** Limitations */
+            limitations?: string | null;
+            /** Priority */
+            priority: number;
+            /** Rule Id */
+            rule_id: string;
+            /** Title */
+            title: string;
+            /** Urgency */
+            urgency: string;
+            /** Version */
+            version: string;
+        };
+        /** StationInfo */
+        StationInfo: {
+            /** Approximate Distance Km */
+            approximate_distance_km?: number | null;
+            /** City */
+            city: string;
+            /**
+             * Distance Caveat
+             * @default A monitoring station's reading is not necessarily the air quality inside your home or on your exact street.
+             */
+            distance_caveat: string;
+            /** Last Observed At */
+            last_observed_at?: string | null;
+            /** Station Id */
+            station_id: string;
+            /** Station Name */
+            station_name: string;
+        };
+        /** StationObservationDomain */
+        StationObservationDomain: {
+            /** Attribution */
+            attribution: string;
+            /** City */
+            city: string;
+            dominant_pollutant?: components["schemas"]["Pollutant"] | null;
+            /**
+             * Fetched At
+             * Format: date-time
+             */
+            fetched_at: string;
+            /** Latitude */
+            latitude?: number | null;
+            /** Longitude */
+            longitude?: number | null;
+            /** Measurements */
+            measurements?: components["schemas"]["PollutantMeasurementDomain"][];
+            /** Observed At */
+            observed_at?: string | null;
+            /** @default valid */
+            quality_status: components["schemas"]["QualityStatus"];
+            /** Reported Aqi */
+            reported_aqi?: number | null;
+            reported_aqi_category?: components["schemas"]["AQICategory"] | null;
+            /** State */
+            state?: string | null;
+            /** Station Id */
+            station_id: string;
+            /** Station Name */
+            station_name: string;
         };
         /** SuggestedLocation */
         SuggestedLocation: {
@@ -600,6 +1026,26 @@ export interface components {
          * @enum {string}
          */
         VehicleType: "hatchback" | "sedan" | "suv" | "scooter" | "motorcycle" | "other";
+        /** WeatherSummary */
+        WeatherSummary: {
+            /**
+             * Attribution
+             * @default Weather data by Open-Meteo.com.
+             */
+            attribution: string;
+            /** Observed At */
+            observed_at?: string | null;
+            /** Precipitation Mm */
+            precipitation_mm?: number | null;
+            /** Relative Humidity Pct */
+            relative_humidity_pct?: number | null;
+            /** Temperature C */
+            temperature_c?: number | null;
+            /** Wind Direction Deg */
+            wind_direction_deg?: number | null;
+            /** Wind Speed Kmh */
+            wind_speed_kmh?: number | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -628,6 +1074,170 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_coverage_api_v1_environment_coverage_get: {
+        parameters: {
+            query: {
+                latitude: number;
+                longitude: number;
+                city?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoverageInfo"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_forecast_api_v1_environment_forecast_get: {
+        parameters: {
+            query: {
+                latitude: number;
+                longitude: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HourlyForecastPoint"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_observations_api_v1_environment_observations_get: {
+        parameters: {
+            query: {
+                latitude: number;
+                longitude: number;
+                city?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StationObservationDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_environmental_summary_api_v1_environment_summary_get: {
+        parameters: {
+            query?: {
+                latitude?: number | null;
+                longitude?: number | null;
+                locality?: string | null;
+                city?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnvironmentalSummaryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weather_api_v1_environment_weather_get: {
+        parameters: {
+            query: {
+                latitude: number;
+                longitude: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeatherSummary"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -905,6 +1515,61 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_OptionsOut_"];
+                };
+            };
+        };
+    };
+    evaluate_recommendations_api_v1_recommendations_evaluate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RecommendationEvaluationRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationEvaluationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_rules_api_v1_recommendations_rules_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
                 };
             };
         };

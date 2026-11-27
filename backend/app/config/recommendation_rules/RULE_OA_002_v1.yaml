@@ -1,0 +1,21 @@
+rule_id: RULE_OA_002_v1
+version: 1.0.0
+title: Vulnerable Groups Protective Advisory
+category: vulnerable_groups
+priority: 95
+conditions:
+  min_aqi: 151
+  requires_vulnerable: true
+recommendation:
+  urgency: critical
+  headline: Restrict prolonged outdoor exposure for children and older adults
+  description: Children have narrower airways and higher respiratory rates per body weight, while older adults face heightened risks of cardiovascular strain and COPD exacerbation at AQI > 150.
+  actionable_steps:
+    - Avoid outdoor sports, recess, and prolonged playtime for children during early morning and late evening peaks.
+    - Keep older family members indoors with windows shut during early morning smog spikes.
+    - Keep regular prescribed respiratory medications (inhalers, spacers) readily accessible at home.
+    - Monitor for symptoms including persistent dry cough, wheezing, throat irritation, or shortness of breath.
+  evidence_sources:
+    - Ministry of Health and Family Welfare (MoHFW) Air Pollution Health Advisory
+    - Indian Academy of Pediatrics (IAP) Guidelines on Air Pollution Exposure
+  limitations: This advisory provides exposure reduction guidance and does not replace medical advice or clinical diagnosis.

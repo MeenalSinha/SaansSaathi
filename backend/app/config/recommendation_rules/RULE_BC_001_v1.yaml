@@ -1,0 +1,20 @@
+rule_id: RULE_BC_001_v1
+version: 1.0.0
+title: Zero-Cost and Budget-Friendly Exposure Reduction
+category: budget_conscious
+priority: 70
+conditions:
+  min_aqi: 101
+recommendation:
+  urgency: low
+  headline: Low-cost household measures to reduce indoor exposure
+  description: High-efficiency indoor protection does not strictly require expensive purifiers; targeted behavioral adjustments and physical sealing significantly reduce indoor particle infiltration.
+  actionable_steps:
+    - Create a designated 'clean room' (usually the smallest bedroom with the fewest external windows) and keep it tightly sealed.
+    - Use damp microfiber cloths for dusting surfaces instead of dry feather dusters or dry rags.
+    - Weatherstrip external doors and window sashes using self-adhesive foam strips or cotton fabric rolls.
+    - Run kitchen exhaust during and for 15 minutes after all frying or boiling to vent combustion byproducts.
+  evidence_sources:
+    - EPA Guide to Air Cleaners in the Home
+    - CPCB Clean Air Action Plan for Delhi NCR
+  limitations: Low-cost measures reduce dust and infiltration but cannot substitute for active HEPA filtration during prolonged Severe (>400) smog episodes.

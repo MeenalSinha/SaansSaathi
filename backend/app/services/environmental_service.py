@@ -69,7 +69,7 @@ class EnvironmentalService:
     ) -> StationObservationDomain:
         key = EnvironmentalCache.make_key("cpcb", latitude, longitude, city or "")
         cached = self._cache.get(key)
-        if cached is not None:
+        if isinstance(cached, StationObservationDomain):
             return cached
 
         obs = await self._cpcb.get_station_observation(latitude, longitude, city)
@@ -81,7 +81,7 @@ class EnvironmentalService:
     ) -> list[HourlyForecastPointDomain]:
         key = EnvironmentalCache.make_key("open_meteo_aq", latitude, longitude)
         cached = self._cache.get(key)
-        if cached is not None:
+        if isinstance(cached, list):
             return cached
 
         try:
@@ -95,7 +95,7 @@ class EnvironmentalService:
     async def get_weather(self, latitude: float, longitude: float) -> tuple[Any, list[Any]]:
         key = EnvironmentalCache.make_key("open_meteo_weather", latitude, longitude)
         cached = self._cache.get(key)
-        if cached is not None:
+        if isinstance(cached, tuple):
             return cached
 
         try:

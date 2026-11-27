@@ -10,7 +10,6 @@ from fastapi.security import HTTPAuthorizationCredentials
 from app.api.deps import (
     DecisionEngineDep,
     EnvironmentalServiceDep,
-    HouseholdService,
     SettingsDep,
     bearer_scheme,
     get_household_service,
@@ -21,6 +20,7 @@ from app.schemas.recommendations import (
     RecommendationEvaluationResponse,
 )
 from app.services.aqi_calculator import get_aqi_category
+from app.services.households import HouseholdService
 
 router = APIRouter(prefix="/recommendations", tags=["recommendations"])
 logger = logging.getLogger("app.api.recommendations")

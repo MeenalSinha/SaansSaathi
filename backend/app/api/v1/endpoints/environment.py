@@ -9,7 +9,6 @@ from fastapi.security import HTTPAuthorizationCredentials
 
 from app.api.deps import (
     EnvironmentalServiceDep,
-    HouseholdService,
     SettingsDep,
     bearer_scheme,
     get_household_service,
@@ -22,6 +21,7 @@ from app.schemas.environment import (
     HourlyForecastPoint,
     WeatherSummary,
 )
+from app.services.households import HouseholdService
 
 router = APIRouter(prefix="/environment", tags=["environment"])
 logger = logging.getLogger("app.api.environment")

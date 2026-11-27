@@ -30,8 +30,7 @@ class OpenMeteoWeatherClient:
     ) -> tuple[CurrentWeatherDomain | None, list[HourlyWeatherPointDomain]]:
         s = self._settings
         vars_list = (
-            "temperature_2m,relative_humidity_2m,precipitation,"
-            "wind_speed_10m,wind_direction_10m"
+            "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m"
         )
         params: dict[str, Any] = {
             "latitude": round(latitude, s.location_coordinate_decimals),

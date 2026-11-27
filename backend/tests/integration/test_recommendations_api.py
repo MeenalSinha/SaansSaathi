@@ -46,4 +46,7 @@ async def test_evaluate_endpoint_explicit_aqi(client: httpx.AsyncClient) -> None
 async def test_evaluate_missing_aqi_and_location(client: httpx.AsyncClient) -> None:
     resp = await client.post("/api/v1/recommendations/evaluate", json={})
     assert resp.status_code == 400
-    assert "Air Quality Index (AQI) or valid coordinates are required" in resp.json()["error"]["message"]
+    assert (
+        "Air Quality Index (AQI) or valid coordinates are required"
+        in resp.json()["error"]["message"]
+    )

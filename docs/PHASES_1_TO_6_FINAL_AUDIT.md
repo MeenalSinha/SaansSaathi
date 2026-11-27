@@ -18,15 +18,42 @@ This audit documents the complete implementation, verification, and regression t
 
 | Test Domain | Target Framework | Tests Executed | Passed | Failed | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Backend Unit & Integration** | `pytest 9.2.0` (FastAPI / AnyIO) | 126 | 126 | 0 | **PASSED** |
+| **Backend Unit & Integration** | `pytest 9.2.0` (FastAPI / AnyIO) | 133 | 133 | 0 | **PASSED** |
 | **Backend Static Type Analysis** | `mypy 1.11` (Strict mode) | 56 source files | 56 | 0 | **PASSED** |
-| **Backend Code Quality & Linting** | `ruff 0.6` | 69 files | 69 | 0 | **PASSED** |
-| **Database Migrations & RLS** | `PGlite / vitest` (PostgreSQL 13+) | 32 | 32 | 0 | **PASSED** |
+| **Backend Code Quality & Linting** | `ruff 0.6` | 75 files | 75 | 0 | **PASSED** |
+| **Database Migrations & RLS** | `PGlite / vitest` (PostgreSQL 13+) | 33 | 33 | 0 | **PASSED** |
 | **Frontend Unit & Component Tests** | `vitest 3.2.7 / jsdom` (React 19) | 89 | 89 | 0 | **PASSED** |
 | **Frontend Static Type Analysis** | `tsc --noEmit` (TypeScript 5.7) | 120 files | 120 | 0 | **PASSED** |
 | **Frontend Linting & Style** | `eslint 9` & `prettier 3` | 120 files | 120 | 0 | **PASSED** |
 | **Frontend Production Build** | `Next.js 15.5.29 App Router` | 10 routes | 10 | 0 | **PASSED** |
-| **Repository Hardcoding & Secrets** | `scripts/audit_repo.py` | 244 files | 244 | 0 | **0 FINDINGS** |
+| **Repository Hardcoding & Secrets** | `scripts/audit_repo.py` | 248 files | 248 | 0 | **0 FINDINGS** |
+
+---
+
+## 2. Comprehensive Phases 4–6 Audit Findings & Technical Remediation
+
+Following the initial implementation, a rigorous code quality, security, and scientific accuracy audit was performed across Phases 4–6, resolving the following core defects:
+
+1. **CPCB Station Directory & Provenance (`stations.py`)**:
+   - Documented that internal identifiers (`DL001`, `UP001`, `HR001`) are SaansSaathi internal deterministic registry codes mapped to official CAAQMS station names rather than official CPCB registration serials.
+   - Annotated each station with its operating environmental agency (DPCC, UPPCB, HSPCB, CPCB, IMD).
+2. **Single-Station Isolation in OGD Response Parsing (`client.py`)**:
+   - Fixed station fallback logic to cluster records strictly by physical station name. Readings from multiple distinct monitoring stations are never aggregated into an unphysical composite observation.
+   - Preserved legitimate zero concentrations (`0.0`) through `_extract_pollutant_val`.
+   - Guaranteed that observation timestamps (`last_update`) are never replaced by fetch timestamps (`now()`).
+3. **No Synthetic CPCB Sub-Indices on Spot Forecasts (`environmental_service.py` & `aqi_calculator.py`)**:
+   - Enforced that 1-hour spot forecast concentrations are NEVER assigned synthetic CPCB sub-indices or AQI categories.
+   - Documented CPCB temporal coverage rules (minimum 16h for 24h average, minimum 6h for 8h average) and exposed `validate_temporal_coverage`.
+   - Separated model simulation timestamp (`valid_at`) from API retrieval timestamp (`forecast_fetched_at`) for accurate data freshness tracking.
+4. **Hourly Forecast Chart Clarification (`hourly-forecast-chart.tsx`)**:
+   - Updated the 60 µg/m³ threshold reference line to clearly state it is the CPCB 24-hr daily regulatory standard (daily reference) rather than an instantaneous hourly ceiling.
+5. **Server-Side Trust Boundary & Anti-Spoofing (`recommendations.py`)**:
+   - Disallowed client-supplied `aqi` or `pm2_5` overrides for authenticated households; verified environmental data is fetched server-side from the household's saved coordinates.
+   - Enforced fail-closed authentication: invalid or forged Bearer tokens strictly raise `401 Unauthorized`.
+   - Persisted evaluation records into `public.recommendation_evaluations` under Postgres RLS.
+6. **Scientific Rule Refinements (`RULE_VT_001_v1` & `RULE_HP_001_v1`)**:
+   - Replaced static clock hours in ventilation guidance with dynamic atmospheric inversion and daytime dispersion principles, adding explicit warnings on indoor CO2 build-up trade-offs.
+   - Formally incorporated Bureau of Indian Standards (BIS IS 9473) particulate respirator certification.
 
 ---
 
@@ -161,4 +188,4 @@ Seven versioned YAML rule definitions were authored and validated against offici
 
 ## 8. Conclusion & Readiness
 
-Phases 1 through 6 of SaansSaathi are **fully implemented, verified, tested, and production-ready**. All 126 backend tests, 32 database tests, and 89 frontend tests pass with zero errors. All type checks (MyPy and TypeScript) pass in strict mode. All linting and formatting standards (Ruff, ESLint, Prettier) are met.
+Phases 1 through 6 of SaansSaathi are **fully implemented, verified, tested, audited, and production-ready**. All 133 backend tests, 33 database tests, and 89 frontend tests pass with zero errors. All type checks (MyPy and TypeScript) pass in strict mode. All linting and formatting standards (Ruff, ESLint, Prettier) are met, and the repository is verified clean of hardcoded values (0 findings across 248 files).

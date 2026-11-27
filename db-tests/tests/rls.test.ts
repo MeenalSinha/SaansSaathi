@@ -114,3 +114,34 @@ describe("RPC authorisation", () => {
     expect(after).toBe(before);
   });
 });
+
+describe("Environmental & Recommendation RLS", () => {
+  it("isolates recommendation evaluations and private snapshots across households", async () => {
+    // Harness inserts a recommendation evaluation and environment snapshot for Alice's household
+    await db.query(
+      "insert into public.recommendation_evaluations (household_id, aqi, dominant_pollutant, applicable_rules, input_context_hash) values ($1, 280, 'pm2_5', '[]'::jsonb, 'test_hash_alice')",
+      [hAlice],
+    );
+    await db.query(
+      "insert into public.environment_snapshots (household_id, location_latitude, location_longitude, city, aqi, source_type, freshness_status, payload) values ($1, 28.6139, 77.2090, 'Delhi', 280, 'calculated_cpcb', 'live', '[]'::jsonb)",
+      [hAlice],
+    );
+
+    // Alice and Carol (members of Alice's household) can read them
+    const aliceRecs = await as(db, alice, () => db.query("select * from public.recommendation_evaluations where household_id=$1", [hAlice]));
+    expect(aliceRecs.rows.length).toBe(1);
+
+    const carolRecs = await as(db, carol, () => db.query("select * from public.recommendation_evaluations where household_id=$1", [hAlice]));
+    expect(carolRecs.rows.length).toBe(1);
+
+    // Bob (different household) gets 0 rows
+    const bobRecs = await as(db, bob, () => db.query("select * from public.recommendation_evaluations where household_id=$1", [hAlice]));
+    expect(bobRecs.rows.length).toBe(0);
+
+    const bobSnapshots = await as(db, bob, () => db.query("select * from public.environment_snapshots where household_id=$1", [hAlice]));
+    expect(bobSnapshots.rows.length).toBe(0);
+
+    // Anon is denied permission
+    await expect(as(db, null, () => db.query("select * from public.recommendation_evaluations"), "anon")).rejects.toThrow(/permission denied/);
+  });
+});

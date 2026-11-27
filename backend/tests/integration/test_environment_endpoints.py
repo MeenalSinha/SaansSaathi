@@ -90,3 +90,22 @@ async def test_summary_endpoint_with_open_meteo_mocks(
     assert len(data["pollutants"]) > 0
     assert len(data["hourly_forecast"]) > 0
     assert len(data["attributions"]) >= 3
+
+    # Ensure 1-hour spot forecast points are NEVER assigned synthetic CPCB sub-indices
+    for p in data["pollutants"]:
+        assert p["sub_index"] is None
+        assert p["category"] is None
+        assert p["data_kind"] == "forecast"
+    assert data["aqi"]["aqi"] is None
+    assert data["aqi"]["is_insufficient_data"] is True
+
+
+async def test_summary_invalid_token_fails_closed(client: httpx.AsyncClient) -> None:
+    headers = {"Authorization": "Bearer bad.token.signature"}
+    resp = await client.get(
+        "/api/v1/environment/summary",
+        params={"latitude": 28.6139, "longitude": 77.2090},
+        headers=headers,
+    )
+    assert resp.status_code == 401
+    assert "Invalid or expired authentication credentials" in resp.json()["error"]["message"]

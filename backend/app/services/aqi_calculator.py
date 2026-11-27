@@ -20,7 +20,22 @@ from typing import Final
 
 from app.domain.environmental.enums import AQICategory, Pollutant
 
+CPCB_NAQI_VERSION: Final[str] = "2014-v1.0"
 AQI_METHODOLOGY_VERSION: Final[str] = "CPCB-NAQI-2014/2026-v1.0"
+
+# CPCB Temporal Coverage Requirements (Source S02/S03):
+# - 24-hour average requires minimum 16 hours of monitored data (>= 66.7%).
+# - 8-hour average (CO, O3) requires minimum 6 hours of monitored data (>= 75%).
+MIN_HOURS_24H_COVERAGE: Final[int] = 16
+MIN_HOURS_8H_COVERAGE: Final[int] = 6
+
+
+def validate_temporal_coverage(pollutant: Pollutant, hours_covered: int) -> bool:
+    """Validates whether temporal data completeness satisfies official CPCB criteria."""
+    if pollutant in (Pollutant.CO, Pollutant.O3):
+        return hours_covered >= MIN_HOURS_8H_COVERAGE
+    return hours_covered >= MIN_HOURS_24H_COVERAGE
+
 
 # (I_lo, I_hi, category, category_display)
 AQI_SCALE: Final[list[tuple[int, int, AQICategory, str]]] = [

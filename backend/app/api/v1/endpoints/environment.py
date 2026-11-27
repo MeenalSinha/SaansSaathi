@@ -13,6 +13,7 @@ from app.api.deps import (
     bearer_scheme,
     get_household_service,
 )
+from app.core.exceptions import AuthenticationError
 from app.core.security import verify_access_token
 from app.domain.environmental.contracts import StationObservationDomain
 from app.schemas.environment import (
@@ -45,32 +46,32 @@ async def get_environmental_summary(
     target_city = city or "Delhi"
     target_region: str | None = None
 
-    if (
-        (target_lat is None or target_lon is None)
-        and credentials
-        and credentials.scheme.lower() == "bearer"
-        and credentials.credentials
-    ):
+    if credentials and credentials.scheme.lower() == "bearer" and credentials.credentials:
+        jwks = request.app.state.jwks
+        if not jwks:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Authentication provider is unavailable.",
+            )
         try:
-            jwks = request.app.state.jwks
-            if jwks:
-                user = await verify_access_token(credentials.credentials, settings, jwks)
-                summaries = await household_service.list_households(user)
-                if summaries:
-                    hh = await household_service.get_household(user, summaries[0].id)
-                    loc = hh.location
-                    if (
-                        loc
-                        and loc.latitude_rounded is not None
-                        and loc.longitude_rounded is not None
-                    ):
-                        target_lat = loc.latitude_rounded
-                        target_lon = loc.longitude_rounded
-                        target_locality = target_locality or loc.locality
-                        target_city = loc.city or target_city
-                        target_region = loc.region
-        except Exception:
-            logger.warning("Failed to resolve user household location", exc_info=True)
+            user = await verify_access_token(credentials.credentials, settings, jwks)
+        except AuthenticationError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or expired authentication credentials.",
+            ) from exc
+
+        if target_lat is None or target_lon is None:
+            summaries = await household_service.list_households(user)
+            if summaries:
+                hh = await household_service.get_household(user, summaries[0].id)
+                loc = hh.location
+                if loc and loc.latitude_rounded is not None and loc.longitude_rounded is not None:
+                    target_lat = loc.latitude_rounded
+                    target_lon = loc.longitude_rounded
+                    target_locality = target_locality or loc.locality
+                    target_city = loc.city or target_city
+                    target_region = loc.region
 
     if target_lat is None or target_lon is None:
         raise HTTPException(
@@ -106,7 +107,7 @@ async def get_forecast(
     latitude: Annotated[float, Query(ge=-90.0, le=90.0)],
     longitude: Annotated[float, Query(ge=-180.0, le=180.0)],
 ) -> list[HourlyForecastPoint]:
-    forecast_points = await env_service.get_forecast(latitude, longitude)
+    forecast_points, _ = await env_service.get_forecast(latitude, longitude)
     time_buckets: dict[datetime, dict[str, float | None]] = {}
     for fp in forecast_points:
         t_dt = fp.valid_at

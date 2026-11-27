@@ -61,8 +61,15 @@ def _require(jwks: JwksCache | None) -> JwksCache:
 CurrentUser = Annotated[AuthenticatedUser, Depends(get_current_user)]
 
 
+def get_supabase_rest(settings: SettingsDep, client: HttpClientDep) -> SupabaseRest:
+    return SupabaseRest(settings, client)
+
+
+SupabaseRestDep = Annotated[SupabaseRest, Depends(get_supabase_rest)]
+
+
 def get_household_repo(settings: SettingsDep, client: HttpClientDep) -> HouseholdRepository:
-    return HouseholdRepository(SupabaseRest(settings, client))
+    return HouseholdRepository(get_supabase_rest(settings, client))
 
 
 def get_household_service(

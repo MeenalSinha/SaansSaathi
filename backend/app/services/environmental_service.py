@@ -78,19 +78,20 @@ class EnvironmentalService:
 
     async def get_forecast(
         self, latitude: float, longitude: float
-    ) -> list[HourlyForecastPointDomain]:
+    ) -> tuple[list[HourlyForecastPointDomain], datetime | None]:
         key = EnvironmentalCache.make_key("open_meteo_aq", latitude, longitude)
-        cached = self._cache.get(key)
-        if isinstance(cached, list):
-            return cached
+        entry = self._cache.get_entry(key)
+        if entry is not None and isinstance(entry.value, list):
+            return entry.value, entry.cached_at_dt
 
         try:
             points = await self._aq.fetch_forecast(latitude, longitude)
+            now = datetime.now(UTC)
             self._cache.set(key, points, self._settings.forecast_cache_ttl_seconds)
-            return points
+            return points, now
         except Exception:
             logger.warning("Failed to fetch air quality forecast", exc_info=True)
-            return []
+            return [], None
 
     async def get_weather(self, latitude: float, longitude: float) -> tuple[Any, list[Any]]:
         key = EnvironmentalCache.make_key("open_meteo_weather", latitude, longitude)
@@ -133,7 +134,7 @@ class EnvironmentalService:
         observation = await self.get_observations(latitude, longitude, city)
 
         # 2. Air Quality Forecasts
-        forecast_points = await self.get_forecast(latitude, longitude)
+        forecast_points, forecast_fetched_at = await self.get_forecast(latitude, longitude)
 
         # 3. Weather
         current_weather, _ = await self.get_weather(latitude, longitude)
@@ -165,18 +166,14 @@ class EnvironmentalService:
                 )
 
         # If observation is not available, populate cards from the latest forecast point
-        # as a distinct forecast card
+        # as a distinct forecast card. Crucial: 1-hour spot forecast concentrations
+        # are NEVER assigned synthetic CPCB sub-indices or AQI categories.
         if not pollutant_cards and forecast_points:
             # Group by pollutant for the earliest forecast valid_at
             first_time = forecast_points[0].valid_at
             for fp in forecast_points:
                 if fp.valid_at == first_time:
                     concentrations[fp.pollutant] = fp.value
-                    sub_res = (
-                        calculate_sub_index(fp.pollutant, fp.value)
-                        if fp.value is not None
-                        else None
-                    )
                     pollutant_cards.append(
                         PollutantCard(
                             key=fp.pollutant.value,
@@ -190,8 +187,8 @@ class EnvironmentalService:
                             source="Open-Meteo CAMS Global",
                             observed_at=fp.valid_at,
                             quality_status=fp.quality_status.value,
-                            sub_index=sub_res.sub_index if sub_res else None,
-                            category=sub_res.category_display if sub_res else None,
+                            sub_index=None,
+                            category=None,
                         )
                     )
 
@@ -216,7 +213,7 @@ class EnvironmentalService:
                 is_insufficient_data=False,
                 insufficient_reason=None,
             )
-        else:
+        elif observation.measurements:
             calc_result = calculate_indian_aqi(concentrations)
             if not calc_result.is_insufficient_data and calc_result.aqi is not None:
                 aqi_summary = AQISummary(
@@ -250,8 +247,24 @@ class EnvironmentalService:
                     methodology_version="CPCB National AQI 2014/2026",
                     is_insufficient_data=True,
                     insufficient_reason=calc_result.insufficient_reason
-                    or "No valid pollutant data available.",
+                    or "Insufficient pollutant measurements for official CPCB AQI.",
                 )
+        else:
+            # When observations are missing, never invent an official CPCB AQI from 1-hour forecasts
+            aqi_summary = AQISummary(
+                aqi=None,
+                category=None,
+                category_key=None,
+                dominant_pollutant=None,
+                dominant_pollutant_display=None,
+                source_type="unavailable",
+                methodology_version="CPCB National AQI 2014/2026",
+                is_insufficient_data=True,
+                insufficient_reason=(
+                    "Official CPCB station observations unavailable. Forecast model provides"
+                    " spot concentrations only, without synthetic CPCB AQI."
+                ),
+            )
 
         # 6. Transform Forecast into Hourly Time Series for UI Charts
         # Pivot by timestamp: list of points with pm2_5, pm10, no2, so2, co, o3
@@ -314,12 +327,19 @@ class EnvironmentalService:
             obs_age is not None and obs_age > self._settings.stale_observation_threshold_minutes
         )
 
+        forecast_age = (
+            int((now - forecast_fetched_at).total_seconds() / 60) if forecast_fetched_at else None
+        )
+        is_forecast_stale = forecast_age is not None and forecast_age > (
+            self._settings.forecast_cache_ttl_seconds // 60
+        )
+
         freshness = DataFreshness(
             observation_fetched_at=observation.fetched_at,
             observation_age_minutes=obs_age,
             is_observation_stale=is_obs_stale,
-            forecast_fetched_at=forecast_points[0].valid_at if forecast_points else None,
-            is_forecast_stale=False,
+            forecast_fetched_at=forecast_fetched_at,
+            is_forecast_stale=is_forecast_stale,
             status_label="Live data" if not is_obs_stale else "Stale observation (cached)",
         )
 

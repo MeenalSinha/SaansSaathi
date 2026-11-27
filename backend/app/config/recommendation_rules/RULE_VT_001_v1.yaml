@@ -7,13 +7,15 @@ conditions:
   min_aqi: 251
 recommendation:
   urgency: high
-  headline: Keep external windows and doors sealed during peak inversion hours
-  description: Delhi NCR winter weather produces intense thermal inversions overnight and early morning, trapping toxic pollutants close to ground level until surface solar heating begins.
+  headline: Adjust ventilation dynamically around thermal inversion and monitor indoor CO2
+  description: Delhi NCR winter atmospheric dynamics produce strong surface temperature inversions overnight and in early mornings, trapping high particulate concentrations near the ground until solar heating raises boundary-layer mixing height.
   actionable_steps:
-    - Keep street-facing windows and doors tightly shut from 6:00 PM in the evening until 11:00 AM the next morning.
-    - If natural ventilation is required, limit airing to a brief 10-15 minute window in the early afternoon (1:00 PM - 3:00 PM) when ambient temperatures and wind speed are highest.
-    - Place rolled towels or door sweeps along external draft gaps to reduce passive infiltration of outdoor smog.
+    - Keep street-facing windows and doors tightly sealed during calm, low-dispersion inversion periods (overnight and early mornings or whenever ambient AQI peaks).
+    - If natural ventilation is required, restrict airing to brief 10-15 minute cross-ventilation pulses during peak daytime solar dispersion (typically early afternoon when wind speed and boundary-layer height reach their daily peak), preferably using inner-courtyard or shaded openings rather than high-traffic road frontages.
+    - If operating indoor HEPA air purifiers, seal rooms during purification cycles, but monitor indoor air stuffiness to prevent excessive metabolic carbon dioxide (CO2) accumulation (>1000 ppm).
+    - Use door sweeps and damp draft guards along external thresholds to minimize passive infiltration of particulate matter.
   evidence_sources:
-    - Indian Meteorological Department (IMD) Boundary Layer Inversion Studies
-    - CPCB Winter Smog Advisory
-  limitations: Sealing living quarters for prolonged periods without air filtration or brief airing can cause indoor carbon dioxide (CO2) concentrations to rise.
+    - Central Pollution Control Board (CPCB) Comprehensive Air Quality Management Guidelines
+    - India Meteorological Department (IMD) Boundary Layer and Inversion Research
+    - World Health Organization (WHO) Guidelines for Indoor Air Quality
+  limitations: Complete airtight sealing of residential spaces for extended periods causes rapid accumulation of indoor metabolic carbon dioxide (CO2) and volatile organic compounds (VOCs). If headaches, drowsiness, or stuffiness occur, perform a controlled brief fresh-air exchange or use mechanical ventilation with particulate pre-filtration.

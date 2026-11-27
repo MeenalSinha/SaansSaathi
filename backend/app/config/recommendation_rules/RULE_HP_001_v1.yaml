@@ -7,13 +7,14 @@ conditions:
   min_aqi: 201
 recommendation:
   urgency: high
-  headline: Use certified particulate respirators (N95/FFP2) for transit
-  description: Standard surgical masks and single-layer cloth masks provide virtually zero seal and allow over 80% of toxic sub-micron PM2.5 particulates to bypass filtration.
+  headline: Use certified particulate respirators (BIS IS 9473 / EN 149 FFP2 / NIOSH N95)
+  description: Standard surgical masks and single-layer cloth masks provide virtually zero facial perimeter seal and allow over 80% of toxic sub-micron PM2.5 particulates to bypass filtration.
   actionable_steps:
-    - Wear a certified N95, KN95, or FFP2 respirator with an adjustable nose clip for any essential outdoor transit exceeding 15 minutes.
-    - Ensure an airtight seal around the nose and chin; facial hair or loose straps significantly reduce filtration efficacy.
-    - Discard disposable respirators when breathing resistance noticeably increases or when the mask becomes soiled or damp.
+    - Wear a certified particulate respirator complying with Bureau of Indian Standards (BIS IS 9473 Class FFP2/FFP3), European EN 149 (FFP2/FFP3), or US NIOSH 42 CFR 84 (N95/N99) for all unavoidable outdoor transit.
+    - Ensure an airtight perimeter seal over the nose bridge and under the chin; facial stubble or unadjusted nose clips significantly compromise actual protective filtration.
+    - Avoid masks with unvalved exhaust vents if source-control protection is needed, and discard disposable respirators when breathing resistance noticeably increases or the filter medium becomes moist or soiled.
   evidence_sources:
-    - Source S06 (CPCB and MoHFW Particulate Filter Guidelines)
-    - NIOSH Standards on Particulate Respirators
-  limitations: Certified respirators increase breathing resistance and may not be suitable for young toddlers, infants, or individuals with severe acute respiratory distress without medical clearance.
+    - "Bureau of Indian Standards: IS 9473:2002 (Respiratory Protective Devices - Filtering Half Masks)"
+    - "Source S06: CPCB & MoHFW Comprehensive Guidelines on Ambient Particulate Protection"
+    - "US NIOSH 42 CFR Part 84 / European EN 149:2001+A1:2009 Standards"
+  limitations: Certified particulate respirators inherently increase respiratory resistance and dead space. They are not recommended for infants, young toddlers, or individuals with severe acute pulmonary obstruction without individual medical consultation.

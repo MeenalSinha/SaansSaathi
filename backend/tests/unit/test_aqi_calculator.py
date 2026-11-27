@@ -113,3 +113,20 @@ def test_dominant_pollutant_max_sub_index() -> None:
 def test_invalid_negative_concentration() -> None:
     res = calculate_sub_index(Pollutant.PM2_5, -10.0)
     assert res is None
+
+
+def test_temporal_coverage_validation() -> None:
+    from app.services.aqi_calculator import CPCB_NAQI_VERSION, validate_temporal_coverage
+
+    assert CPCB_NAQI_VERSION == "2014-v1.0"
+    # 24h pollutants (PM2.5, PM10, etc.) require >= 16 hours
+    assert validate_temporal_coverage(Pollutant.PM2_5, 16) is True
+    assert validate_temporal_coverage(Pollutant.PM2_5, 15) is False
+    assert validate_temporal_coverage(Pollutant.PM10, 16) is True
+    assert validate_temporal_coverage(Pollutant.PM10, 8) is False
+
+    # 8h pollutants (CO, O3) require >= 6 hours
+    assert validate_temporal_coverage(Pollutant.CO, 6) is True
+    assert validate_temporal_coverage(Pollutant.CO, 5) is False
+    assert validate_temporal_coverage(Pollutant.O3, 6) is True
+    assert validate_temporal_coverage(Pollutant.O3, 4) is False

@@ -50,3 +50,26 @@ async def test_evaluate_missing_aqi_and_location(client: httpx.AsyncClient) -> N
         "Air Quality Index (AQI) or valid coordinates are required"
         in resp.json()["error"]["message"]
     )
+
+
+async def test_evaluate_invalid_token_fails_closed(client: httpx.AsyncClient) -> None:
+    # An invalid or forged Bearer token must raise 401, not silently fall back to anonymous
+    headers = {"Authorization": "Bearer invalid.fake.token"}
+    resp = await client.post("/api/v1/recommendations/evaluate", json={"aqi": 300}, headers=headers)
+    assert resp.status_code == 401
+    assert "Invalid or expired authentication credentials" in resp.json()["error"]["message"]
+
+
+async def test_rules_content_updated_guidance(client: httpx.AsyncClient) -> None:
+    resp = await client.get("/api/v1/recommendations/rules")
+    assert resp.status_code == 200
+    rules_by_id = {r["rule_id"]: r for r in resp.json()}
+
+    vt_rule = rules_by_id.get("RULE_VT_001_v1")
+    assert vt_rule is not None
+    assert "CO2" in vt_rule["recommendation"]["limitations"]
+    assert "inversion" in vt_rule["recommendation"]["headline"].lower()
+
+    hp_rule = rules_by_id.get("RULE_HP_001_v1")
+    assert hp_rule is not None
+    assert "BIS IS 9473" in hp_rule["recommendation"]["headline"]

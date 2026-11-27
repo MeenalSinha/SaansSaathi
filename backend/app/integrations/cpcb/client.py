@@ -127,6 +127,18 @@ class CPCBClient:
 
         return self._parse_ogd_response(response, station, now)
 
+    @staticmethod
+    def _extract_pollutant_val(r: dict[str, Any]) -> float | None:
+        """Extracts numeric pollutant concentration, correctly preserving legitimate 0.0 values."""
+        for key in ("pollutant_avg", "pollutant_min", "value"):
+            val_raw = r.get(key)
+            if val_raw is not None and val_raw != "" and val_raw != "NA":
+                try:
+                    return float(val_raw)
+                except (ValueError, TypeError):
+                    pass
+        return None
+
     def _parse_ogd_response(
         self, response: httpx.Response, station: CPCBStation, fetched_at: datetime
     ) -> StationObservationDomain:
@@ -144,8 +156,22 @@ class CPCBClient:
                 if station.station_name.lower() in str(r.get("station", "")).lower()
                 or str(r.get("station_id", "")) == station.station_id
             ]
-            if not station_records:
-                station_records = records  # fallback to city records
+            matched_station_name = station.station_name
+
+            if not station_records and records:
+                # Fallback to city records:
+                # Group records strictly by station identifier so readings from different
+                # physical stations are NEVER aggregated into an unphysical composite observation.
+                records_by_station: dict[str, list[dict[str, Any]]] = {}
+                for r in records:
+                    st_key = str(r.get("station") or r.get("station_id") or "").strip()
+                    if st_key:
+                        records_by_station.setdefault(st_key, []).append(r)
+
+                if records_by_station:
+                    first_st_key, first_records = next(iter(records_by_station.items()))
+                    station_records = first_records
+                    matched_station_name = first_st_key
 
             for r in station_records:
                 param_raw = str(r.get("pollutant_id", "") or r.get("pollutant", "")).strip().lower()
@@ -153,13 +179,8 @@ class CPCBClient:
                 if not p_enum:
                     continue
 
-                val_raw = r.get("pollutant_avg") or r.get("pollutant_min") or r.get("value")
-                if val_raw is None or val_raw == "NA":
-                    continue
-
-                try:
-                    val = float(val_raw)
-                except (ValueError, TypeError):
+                val = self._extract_pollutant_val(r)
+                if val is None:
                     continue
 
                 # Check sanity bounds per S01 data-quality warning
@@ -183,7 +204,7 @@ class CPCBClient:
                     )
                 )
 
-                # Capture latest update timestamp
+                # Capture latest update timestamp (never substitute retrieval time)
                 update_str = r.get("last_update") or r.get("timestamp")
                 if update_str and observed_at is None:
                     with contextlib.suppress(ValueError):
@@ -191,7 +212,12 @@ class CPCBClient:
 
                 # Capture station reported AQI if present
                 aqi_raw = r.get("aqi") or r.get("air_quality_index")
-                if aqi_raw and aqi_raw != "NA" and reported_aqi is None:
+                if (
+                    aqi_raw is not None
+                    and aqi_raw != ""
+                    and aqi_raw != "NA"
+                    and reported_aqi is None
+                ):
                     with contextlib.suppress(ValueError, TypeError):
                         reported_aqi = int(float(aqi_raw))
 
@@ -203,12 +229,12 @@ class CPCBClient:
 
             return StationObservationDomain(
                 station_id=station.station_id,
-                station_name=station.station_name,
+                station_name=matched_station_name,
                 city=station.city,
                 state=station.state,
                 latitude=station.latitude,
                 longitude=station.longitude,
-                observed_at=observed_at or fetched_at,
+                observed_at=observed_at,
                 fetched_at=fetched_at,
                 reported_aqi=reported_aqi,
                 reported_aqi_category=cat,

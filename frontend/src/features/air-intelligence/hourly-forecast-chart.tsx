@@ -59,8 +59,9 @@ export function HourlyForecastChart({ points }: HourlyForecastChartProps) {
             24-Hour PM2.5 Hourly Forecast Trend (CAMS Global Model)
           </h3>
           <p className="text-xs text-muted-foreground">
-            Forecasted hourly concentrations in µg/m³. Red dashed line indicates CPCB 24-hr standard
-            (60 µg/m³).
+            Forecasted 1-hour spot concentrations in µg/m³. Red dashed line indicates CPCB 24-hr
+            standard (60 µg/m³) for daily average reference; hourly spot values naturally fluctuate
+            around daily means.
           </p>
         </div>
         <button
@@ -129,7 +130,7 @@ export function HourlyForecastChart({ points }: HourlyForecastChartProps) {
                   textAnchor="end"
                   className="fill-red-500 text-[10px] font-semibold"
                 >
-                  CPCB Standard: 60 µg/m³
+                  CPCB 24-hr Standard (60 µg/m³ - daily ref)
                 </text>
               </g>
             ) : null}

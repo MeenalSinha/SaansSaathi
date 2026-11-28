@@ -59,7 +59,9 @@ test.describe.serial("Air Intelligence hub", () => {
 
   test("weather data or graceful empty state is shown", async ({ page }) => {
     await page.goto("/air-intelligence");
-    const weatherOrEmpty = page.getByText(/°C|humidity|wind speed|weather|location|configure/i).first();
+    const weatherOrEmpty = page
+      .getByText(/°C|humidity|wind speed|weather|location|configure/i)
+      .first();
     await expect(weatherOrEmpty).toBeVisible({ timeout: 15000 });
   });
 

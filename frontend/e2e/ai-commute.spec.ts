@@ -52,7 +52,9 @@ test.describe("Gemini AI Advisor", () => {
       await input.fill("What is the current AQI in Delhi?");
       await page.keyboard.press("Enter");
       // A reply should appear within 30s
-      await expect(page.getByText(/AQI|air quality|Delhi|recommendation|disclaimer|not medical/i).first()).toBeVisible({
+      await expect(
+        page.getByText(/AQI|air quality|Delhi|recommendation|disclaimer|not medical/i).first(),
+      ).toBeVisible({
         timeout: 30000,
       });
     }

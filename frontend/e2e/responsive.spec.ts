@@ -50,7 +50,9 @@ for (const viewport of VIEWPORTS) {
     test("/ – landing page navigation is usable on this viewport", async ({ page }) => {
       await page.goto("/");
       // CTA link must be visible
-      await expect(page.getByRole("link", { name: /create your household|sign up|get started/i }).first()).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /create your household|sign up|get started/i }).first(),
+      ).toBeVisible();
     });
 
     test.describe("Authenticated responsive tests", () => {
@@ -71,7 +73,10 @@ for (const viewport of VIEWPORTS) {
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
           );
-          expect(overflow, `${path} has ${overflow}px horizontal overflow on ${viewport.name}`).toBeLessThanOrEqual(0);
+          expect(
+            overflow,
+            `${path} has ${overflow}px horizontal overflow on ${viewport.name}`,
+          ).toBeLessThanOrEqual(0);
         });
       }
 

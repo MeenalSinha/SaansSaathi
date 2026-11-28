@@ -112,7 +112,9 @@ test.describe("Family Protection", () => {
 
   test("shows household-specific guidance text or configuration prompt", async ({ page }) => {
     await page.goto("/family-protection");
-    const guidance = page.getByText(/children|elderly|vulnerable|outdoor|recommendation|configure/i).first();
+    const guidance = page
+      .getByText(/children|elderly|vulnerable|outdoor|recommendation|configure/i)
+      .first();
     await expect(guidance).toBeVisible({ timeout: 15000 });
   });
 });

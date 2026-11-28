@@ -79,7 +79,9 @@ export function AccountActions({ email }: { email: string | null }) {
     <div className="space-y-6">
       <div>
         <p className="text-sm text-muted">{t("settings.account.email")}</p>
-        <p className="font-medium break-all text-sm sm:text-base">{email ?? t("common.notProvided")}</p>
+        <p className="font-medium break-all text-sm sm:text-base">
+          {email ?? t("common.notProvided")}
+        </p>
       </div>
       <div className="rounded-lg border border-border bg-surface-subtle/50 p-4">
         <h3 className="font-sans text-sm font-semibold mb-1">{t("settings.language.title")}</h3>
@@ -87,11 +89,21 @@ export function AccountActions({ email }: { email: string | null }) {
         <LanguageSwitcher />
       </div>
       <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-        <Button variant="secondary" onClick={signOut} loading={signingOut} className="w-full sm:w-auto">
+        <Button
+          variant="secondary"
+          onClick={signOut}
+          loading={signingOut}
+          className="w-full sm:w-auto"
+        >
           <LogOut className="size-4" aria-hidden="true" />
           {t("settings.account.signOut")}
         </Button>
-        <Button variant="secondary" onClick={exportData} loading={exporting} className="w-full sm:w-auto">
+        <Button
+          variant="secondary"
+          onClick={exportData}
+          loading={exporting}
+          className="w-full sm:w-auto"
+        >
           <Download className="size-4" aria-hidden="true" />
           Export My Data (DPDP / GDPR)
         </Button>

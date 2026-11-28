@@ -19,8 +19,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const cfg = getPublicConfig();
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <I18nProvider>
           <ToastProvider>
             {!cfg.ok ? (

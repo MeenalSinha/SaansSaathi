@@ -43,7 +43,7 @@ describe("Community Components", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: "Anti-Idling School Gate Campaign" })
+      screen.getByRole("heading", { name: "Anti-Idling School Gate Campaign" }),
     ).toBeInTheDocument();
     expect(screen.getByText("24 Households Pledged")).toBeInTheDocument();
 

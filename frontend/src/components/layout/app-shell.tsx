@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Menu } from "lucide-react";
+import { Bell, LogOut, Menu } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
@@ -68,6 +68,13 @@ export function AppShell({ email, children }: { email: string | null; children: 
             <BrandMark />
           </Link>
           <div className="ml-auto flex items-center gap-3">
+            <Link
+              href="/notifications"
+              className="relative rounded-md p-2 text-muted hover:bg-surface-subtle hover:text-foreground transition-colors"
+              aria-label={t("nav.notifications")}
+            >
+              <Bell className="size-5" aria-hidden="true" />
+            </Link>
             {email ? (
               <span className="hidden max-w-56 truncate text-sm text-muted md:inline" title={email}>
                 {email}

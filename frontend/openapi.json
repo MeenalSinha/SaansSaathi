@@ -3148,6 +3148,16 @@
         "title": "Meta",
         "type": "object"
       },
+      "MinSeverityLevel": {
+        "enum": [
+          "moderate",
+          "poor",
+          "very_poor",
+          "severe"
+        ],
+        "title": "MinSeverityLevel",
+        "type": "string"
+      },
       "ModerateReportRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3174,6 +3184,170 @@
         ],
         "title": "ModerateReportRequest",
         "type": "object"
+      },
+      "NotificationChannel": {
+        "enum": [
+          "in_app",
+          "email",
+          "push"
+        ],
+        "title": "NotificationChannel",
+        "type": "string"
+      },
+      "NotificationEventDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "maxLength": 1000,
+            "minLength": 5,
+            "title": "Body",
+            "type": "string"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/NotificationChannel",
+            "default": "in_app"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/NotificationEventType"
+          },
+          "household_id": {
+            "format": "uuid",
+            "title": "Household Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "read": {
+            "default": false,
+            "title": "Read",
+            "type": "boolean"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/NotificationSeverity",
+            "default": "info"
+          },
+          "title": {
+            "maxLength": 150,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "event_type",
+          "title",
+          "body",
+          "created_at"
+        ],
+        "title": "NotificationEventDomain",
+        "type": "object"
+      },
+      "NotificationEventType": {
+        "enum": [
+          "severe_spike",
+          "morning_briefing",
+          "evening_summary",
+          "ventilation_window",
+          "community_alert",
+          "weekly_digest"
+        ],
+        "title": "NotificationEventType",
+        "type": "string"
+      },
+      "NotificationPreferencesDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_severe_overrides": {
+            "default": true,
+            "title": "Allow Severe Overrides",
+            "type": "boolean"
+          },
+          "email_enabled": {
+            "default": true,
+            "title": "Email Enabled",
+            "type": "boolean"
+          },
+          "evening_briefing_time": {
+            "default": "19:30:00",
+            "format": "time",
+            "title": "Evening Briefing Time",
+            "type": "string"
+          },
+          "household_id": {
+            "format": "uuid",
+            "title": "Household Id",
+            "type": "string"
+          },
+          "in_app_enabled": {
+            "default": true,
+            "title": "In App Enabled",
+            "type": "boolean"
+          },
+          "min_severity_level": {
+            "$ref": "#/components/schemas/MinSeverityLevel",
+            "default": "poor"
+          },
+          "morning_briefing_time": {
+            "default": "07:30:00",
+            "format": "time",
+            "title": "Morning Briefing Time",
+            "type": "string"
+          },
+          "quiet_hours_end": {
+            "default": "07:00:00",
+            "format": "time",
+            "title": "Quiet Hours End",
+            "type": "string"
+          },
+          "quiet_hours_start": {
+            "default": "22:00:00",
+            "format": "time",
+            "title": "Quiet Hours Start",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "household_id",
+          "updated_at"
+        ],
+        "title": "NotificationPreferencesDomain",
+        "type": "object"
+      },
+      "NotificationSeverity": {
+        "enum": [
+          "info",
+          "warning",
+          "critical"
+        ],
+        "title": "NotificationSeverity",
+        "type": "string"
       },
       "OptionsOut": {
         "properties": {
@@ -4421,6 +4595,104 @@
         "title": "UpdateActivityStatusRequest",
         "type": "object"
       },
+      "UpdateNotificationPreferencesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_severe_overrides": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allow Severe Overrides"
+          },
+          "email_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Enabled"
+          },
+          "evening_briefing_time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evening Briefing Time"
+          },
+          "in_app_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In App Enabled"
+          },
+          "min_severity_level": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MinSeverityLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "morning_briefing_time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Morning Briefing Time"
+          },
+          "quiet_hours_end": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours End"
+          },
+          "quiet_hours_start": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours Start"
+          }
+        },
+        "title": "UpdateNotificationPreferencesRequest",
+        "type": "object"
+      },
       "UpdateRoomRequest": {
         "additionalProperties": false,
         "properties": {
@@ -4656,6 +4928,59 @@
           }
         },
         "title": "WeatherSummary",
+        "type": "object"
+      },
+      "WeeklyReportDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "highlights": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Highlights",
+            "type": "array"
+          },
+          "household_id": {
+            "format": "uuid",
+            "title": "Household Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "summary_metrics": {
+            "additionalProperties": true,
+            "title": "Summary Metrics",
+            "type": "object"
+          },
+          "week_end_date": {
+            "format": "date",
+            "title": "Week End Date",
+            "type": "string"
+          },
+          "week_start_date": {
+            "format": "date",
+            "title": "Week Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "week_start_date",
+          "week_end_date",
+          "summary_metrics",
+          "highlights",
+          "created_at"
+        ],
+        "title": "WeeklyReportDomain",
         "type": "object"
       }
     },
@@ -6769,6 +7094,347 @@
         "summary": "Controlled vocabularies",
         "tags": [
           "meta"
+        ]
+      }
+    },
+    "/api/v1/notifications/inbox": {
+      "get": {
+        "description": "List in-app notification events for a household.",
+        "operationId": "list_inbox_api_v1_notifications_inbox_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unread_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Unread Only",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationEventDomain"
+                  },
+                  "title": "Response List Inbox Api V1 Notifications Inbox Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Inbox",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/inbox/mark-all-read": {
+      "post": {
+        "description": "Mark all unread notification events for a household as read.",
+        "operationId": "mark_all_read_api_v1_notifications_inbox_mark_all_read_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Mark All Read Api V1 Notifications Inbox Mark All Read Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Mark All Read",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/inbox/{event_id}/read": {
+      "patch": {
+        "description": "Mark a notification event as read.",
+        "operationId": "mark_as_read_api_v1_notifications_inbox__event_id__read_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationEventDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Mark As Read",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/preferences": {
+      "get": {
+        "description": "Get household notification preferences (quiet hours, briefing times, overrides).",
+        "operationId": "get_preferences_api_v1_notifications_preferences_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferencesDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Preferences",
+        "tags": [
+          "notifications"
+        ]
+      },
+      "patch": {
+        "description": "Update notification preferences for a household.",
+        "operationId": "update_preferences_api_v1_notifications_preferences_patch",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationPreferencesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferencesDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Preferences",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/reports/weekly": {
+      "get": {
+        "description": "Retrieve or deterministically generate a weekly household environmental report.",
+        "operationId": "get_weekly_report_api_v1_notifications_reports_weekly_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Household Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "week_start",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Week Start",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyReportDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Weekly Report",
+        "tags": [
+          "notifications"
         ]
       }
     },

@@ -37,6 +37,8 @@ import type {
   MeOut,
   MessageDomain,
   ModerateReportRequest,
+  NotificationEventDomain,
+  NotificationPreferencesDomain,
   OptionsOut,
   PledgeInitiativeRequest,
   ReadyOut,
@@ -45,8 +47,10 @@ import type {
   RoomProfileDomain,
   SourceControlGuidance,
   UpdateActivityStatusRequest,
+  UpdateNotificationPreferencesRequest,
   UpdateRoomRequest,
   WeatherSummary,
+  WeeklyReportDomain,
 } from "./types";
 
 export const api = {
@@ -240,5 +244,49 @@ export const api = {
     c.request<InitiativeParticipationDomain>("community/initiatives/pledge", {
       method: "POST",
       body,
+    }),
+  getNotificationPreferences: (c: ApiClient, householdId: string, signal?: AbortSignal) =>
+    c.request<NotificationPreferencesDomain>("notifications/preferences", {
+      query: { household_id: householdId },
+      signal,
+    }),
+  updateNotificationPreferences: (
+    c: ApiClient,
+    householdId: string,
+    body: UpdateNotificationPreferencesRequest,
+  ) =>
+    c.request<NotificationPreferencesDomain>("notifications/preferences", {
+      method: "PATCH",
+      query: { household_id: householdId },
+      body,
+    }),
+  listNotificationInbox: (
+    c: ApiClient,
+    householdId: string,
+    unreadOnly?: boolean,
+    limit?: number,
+    signal?: AbortSignal,
+  ) =>
+    c.request<NotificationEventDomain[]>("notifications/inbox", {
+      query: {
+        household_id: householdId,
+        unread_only: unreadOnly ? "true" : undefined,
+        limit,
+      },
+      signal,
+    }),
+  markNotificationRead: (c: ApiClient, eventId: string) =>
+    c.request<NotificationEventDomain>(`notifications/inbox/${eventId}/read`, {
+      method: "PATCH",
+    }),
+  markAllNotificationsRead: (c: ApiClient, householdId: string) =>
+    c.request<{ marked_read_count: number }>("notifications/inbox/mark-all-read", {
+      method: "POST",
+      query: { household_id: householdId },
+    }),
+  getWeeklyReport: (c: ApiClient, householdId: string, weekStart: string, signal?: AbortSignal) =>
+    c.request<WeeklyReportDomain>("notifications/reports/weekly", {
+      query: { household_id: householdId, week_start: weekStart },
+      signal,
     }),
 };

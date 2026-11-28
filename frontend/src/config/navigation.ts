@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Activity,
+  Bell,
   Bot,
   CalendarCheck,
   Home,
@@ -99,6 +100,13 @@ export const NAV_GROUPS: NavGroup[] = [
         labelKey: "nav.aiAdvisor",
         href: "/ai-advisor",
         icon: Bot,
+        status: "available",
+      },
+      {
+        id: "notifications",
+        labelKey: "nav.notifications",
+        href: "/notifications",
+        icon: Bell,
         status: "available",
       },
     ],

@@ -83,3 +83,12 @@ export type CommunityRole = S["CommunityRole"];
 export type InitiativeStatus = S["InitiativeStatus"];
 export type InitiativeActionType = S["InitiativeActionType"];
 export type ParticipationStatus = S["ParticipationStatus"];
+
+export type NotificationChannel = S["NotificationChannel"];
+export type NotificationEventType = S["NotificationEventType"];
+export type NotificationSeverity = S["NotificationSeverity"];
+export type MinSeverityLevel = S["MinSeverityLevel"];
+export type NotificationPreferencesDomain = S["NotificationPreferencesDomain"];
+export type UpdateNotificationPreferencesRequest = S["UpdateNotificationPreferencesRequest"];
+export type NotificationEventDomain = S["NotificationEventDomain"];
+export type WeeklyReportDomain = S["WeeklyReportDomain"];

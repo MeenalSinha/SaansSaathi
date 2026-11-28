@@ -27,6 +27,8 @@ from app.services.households import HouseholdService
 from app.services.impact_service import ImpactService
 from app.services.indoor_service import IndoorService
 from app.services.locations import LocationService, SlidingWindowLimiter
+from app.services.notification_service import NotificationService
+from app.services.weekly_report_service import WeeklyReportService
 
 bearer_scheme = HTTPBearer(auto_error=False, description="Supabase access token (JWT)")
 
@@ -219,3 +221,23 @@ def get_community_service(
 
 
 CommunityServiceDep = Annotated[CommunityService, Depends(get_community_service)]
+
+
+def get_notification_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+) -> NotificationService:
+    return NotificationService(settings, db)
+
+
+NotificationServiceDep = Annotated[NotificationService, Depends(get_notification_service)]
+
+
+def get_weekly_report_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+) -> WeeklyReportService:
+    return WeeklyReportService(settings, db)
+
+
+WeeklyReportServiceDep = Annotated[WeeklyReportService, Depends(get_weekly_report_service)]

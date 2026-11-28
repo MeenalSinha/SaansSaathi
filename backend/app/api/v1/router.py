@@ -14,6 +14,7 @@ from app.api.v1.endpoints import (
     locations,
     me,
     meta,
+    notifications,
     plans,
     recommendations,
 )
@@ -32,3 +33,4 @@ api_router.include_router(assistant.router)
 api_router.include_router(impact.router)
 api_router.include_router(family.router)
 api_router.include_router(community.router)
+api_router.include_router(notifications.router)

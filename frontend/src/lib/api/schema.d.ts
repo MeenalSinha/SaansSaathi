@@ -723,6 +723,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Inbox
+         * @description List in-app notification events for a household.
+         */
+        get: operations["list_inbox_api_v1_notifications_inbox_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/inbox/mark-all-read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark All Read
+         * @description Mark all unread notification events for a household as read.
+         */
+        post: operations["mark_all_read_api_v1_notifications_inbox_mark_all_read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/inbox/{event_id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Mark As Read
+         * @description Mark a notification event as read.
+         */
+        patch: operations["mark_as_read_api_v1_notifications_inbox__event_id__read_patch"];
+        trace?: never;
+    };
+    "/api/v1/notifications/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Preferences
+         * @description Get household notification preferences (quiet hours, briefing times, overrides).
+         */
+        get: operations["get_preferences_api_v1_notifications_preferences_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Preferences
+         * @description Update notification preferences for a household.
+         */
+        patch: operations["update_preferences_api_v1_notifications_preferences_patch"];
+        trace?: never;
+    };
+    "/api/v1/notifications/reports/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Weekly Report
+         * @description Retrieve or deterministically generate a weekly household environmental report.
+         */
+        get: operations["get_weekly_report_api_v1_notifications_reports_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plans/activities/{activity_id}": {
         parameters: {
             query?: never;
@@ -1978,6 +2082,11 @@ export interface components {
             /** Request Id */
             request_id?: string | null;
         };
+        /**
+         * MinSeverityLevel
+         * @enum {string}
+         */
+        MinSeverityLevel: "moderate" | "poor" | "very_poor" | "severe";
         /** ModerateReportRequest */
         ModerateReportRequest: {
             /** Action */
@@ -1985,6 +2094,109 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /**
+         * NotificationChannel
+         * @enum {string}
+         */
+        NotificationChannel: "in_app" | "email" | "push";
+        /** NotificationEventDomain */
+        NotificationEventDomain: {
+            /** Body */
+            body: string;
+            /** @default in_app */
+            channel: components["schemas"]["NotificationChannel"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            event_type: components["schemas"]["NotificationEventType"];
+            /**
+             * Household Id
+             * Format: uuid
+             */
+            household_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Read
+             * @default false
+             */
+            read: boolean;
+            /** @default info */
+            severity: components["schemas"]["NotificationSeverity"];
+            /** Title */
+            title: string;
+            /** User Id */
+            user_id?: string | null;
+        };
+        /**
+         * NotificationEventType
+         * @enum {string}
+         */
+        NotificationEventType: "severe_spike" | "morning_briefing" | "evening_summary" | "ventilation_window" | "community_alert" | "weekly_digest";
+        /** NotificationPreferencesDomain */
+        NotificationPreferencesDomain: {
+            /**
+             * Allow Severe Overrides
+             * @default true
+             */
+            allow_severe_overrides: boolean;
+            /**
+             * Email Enabled
+             * @default true
+             */
+            email_enabled: boolean;
+            /**
+             * Evening Briefing Time
+             * Format: time
+             * @default 19:30:00
+             */
+            evening_briefing_time: string;
+            /**
+             * Household Id
+             * Format: uuid
+             */
+            household_id: string;
+            /**
+             * In App Enabled
+             * @default true
+             */
+            in_app_enabled: boolean;
+            /** @default poor */
+            min_severity_level: components["schemas"]["MinSeverityLevel"];
+            /**
+             * Morning Briefing Time
+             * Format: time
+             * @default 07:30:00
+             */
+            morning_briefing_time: string;
+            /**
+             * Quiet Hours End
+             * Format: time
+             * @default 07:00:00
+             */
+            quiet_hours_end: string;
+            /**
+             * Quiet Hours Start
+             * Format: time
+             * @default 22:00:00
+             */
+            quiet_hours_start: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * NotificationSeverity
+         * @enum {string}
+         */
+        NotificationSeverity: "info" | "warning" | "critical";
         /** OptionsOut */
         OptionsOut: {
             /** Commute Modes */
@@ -2393,6 +2605,24 @@ export interface components {
              */
             suggested_start?: string | null;
         };
+        /** UpdateNotificationPreferencesRequest */
+        UpdateNotificationPreferencesRequest: {
+            /** Allow Severe Overrides */
+            allow_severe_overrides?: boolean | null;
+            /** Email Enabled */
+            email_enabled?: boolean | null;
+            /** Evening Briefing Time */
+            evening_briefing_time?: string | null;
+            /** In App Enabled */
+            in_app_enabled?: boolean | null;
+            min_severity_level?: components["schemas"]["MinSeverityLevel"] | null;
+            /** Morning Briefing Time */
+            morning_briefing_time?: string | null;
+            /** Quiet Hours End */
+            quiet_hours_end?: string | null;
+            /** Quiet Hours Start */
+            quiet_hours_start?: string | null;
+        };
         /** UpdateRoomRequest */
         UpdateRoomRequest: {
             /** Height M */
@@ -2448,6 +2678,40 @@ export interface components {
             wind_direction_deg?: number | null;
             /** Wind Speed Kmh */
             wind_speed_kmh?: number | null;
+        };
+        /** WeeklyReportDomain */
+        WeeklyReportDomain: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Highlights */
+            highlights: string[];
+            /**
+             * Household Id
+             * Format: uuid
+             */
+            household_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Summary Metrics */
+            summary_metrics: {
+                [key: string]: unknown;
+            };
+            /**
+             * Week End Date
+             * Format: date
+             */
+            week_end_date: string;
+            /**
+             * Week Start Date
+             * Format: date
+             */
+            week_start_date: string;
         };
     };
     responses: never;
@@ -3730,6 +3994,201 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_OptionsOut_"];
+                };
+            };
+        };
+    };
+    list_inbox_api_v1_notifications_inbox_get: {
+        parameters: {
+            query: {
+                household_id: string;
+                unread_only?: boolean;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationEventDomain"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_all_read_api_v1_notifications_inbox_mark_all_read_post: {
+        parameters: {
+            query: {
+                household_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_as_read_api_v1_notifications_inbox__event_id__read_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationEventDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_preferences_api_v1_notifications_preferences_get: {
+        parameters: {
+            query: {
+                household_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferencesDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_preferences_api_v1_notifications_preferences_patch: {
+        parameters: {
+            query: {
+                household_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateNotificationPreferencesRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferencesDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weekly_report_api_v1_notifications_reports_weekly_get: {
+        parameters: {
+            query: {
+                household_id: string;
+                week_start: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyReportDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

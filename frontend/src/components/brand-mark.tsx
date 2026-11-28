@@ -2,9 +2,17 @@ import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /** Wordmark with a simple contour-line mark: three stacked arcs suggesting moving air. */
-export function BrandMark({ className, inverted }: { className?: string; inverted?: boolean }) {
+export function BrandMark({
+  className,
+  inverted,
+  hideTextOnMobile = false,
+}: {
+  className?: string;
+  inverted?: boolean;
+  hideTextOnMobile?: boolean;
+}) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-2", className)}>
       <svg
         viewBox="0 0 32 32"
         className="size-8 shrink-0"
@@ -21,6 +29,7 @@ export function BrandMark({ className, inverted }: { className?: string; inverte
       <span
         className={cn(
           "font-serif text-xl font-semibold tracking-tight",
+          hideTextOnMobile ? "hidden sm:inline" : "",
           inverted ? "text-primary-foreground" : "text-primary",
         )}
       >

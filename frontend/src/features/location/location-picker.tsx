@@ -25,13 +25,8 @@ interface Pending {
   value: LocationValue;
 }
 
-export function precisionText(value: LocationValue, decimals: number): string {
-  if (value.precision_level === "coarse_coordinates")
-    return t("location.precision.coarse_coordinates", { decimals });
-  return value.latitude === null
-    ? t("location.precision.locality_manual")
-    : t("location.precision.locality", { decimals });
-}
+export { precisionText } from "./precision";
+import { precisionText } from "./precision";
 
 function describe(v: LocationValue): string {
   return [v.locality, v.city, v.region, v.country_code]

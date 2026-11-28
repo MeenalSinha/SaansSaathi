@@ -77,11 +77,11 @@ export default function IndoorAirPage() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex items-center border-b border-border space-x-1">
+      <div className="flex items-center border-b border-border space-x-1 overflow-x-auto scrollbar-none pb-px">
         <button
           type="button"
           onClick={() => setActiveTab("calculator")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+          className={`shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors ${
             activeTab === "calculator"
               ? "border-primary text-primary font-semibold"
               : "border-transparent text-muted hover:text-foreground"
@@ -93,7 +93,7 @@ export default function IndoorAirPage() {
         <button
           type="button"
           onClick={() => setActiveTab("rooms")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+          className={`shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors ${
             activeTab === "rooms"
               ? "border-primary text-primary font-semibold"
               : "border-transparent text-muted hover:text-foreground"
@@ -105,7 +105,7 @@ export default function IndoorAirPage() {
         <button
           type="button"
           onClick={() => setActiveTab("guidance")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+          className={`shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors ${
             activeTab === "guidance"
               ? "border-primary text-primary font-semibold"
               : "border-transparent text-muted hover:text-foreground"

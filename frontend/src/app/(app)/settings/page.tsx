@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { SectionHeading } from "@/components/ui/section-heading";
 import { AccountActions } from "@/features/settings/account-section";
 import { UnitPreferencesForm } from "@/features/settings/preferences-form";
-import { precisionText } from "@/features/location/location-picker";
+import { precisionText } from "@/features/location/precision";
 import { loadPrimaryHousehold } from "@/lib/api/households";
 import { getServerApi } from "@/lib/api/server";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -33,14 +33,14 @@ export default async function SettingsPage() {
     description: string | undefined,
     body: React.ReactNode,
   ) => (
-    <Card>
-      <CardHeader>
+    <Card className="overflow-hidden">
+      <CardHeader className="p-4 sm:p-6">
         <CardTitle as="h2">
           <span id={id}>{title}</span>
         </CardTitle>
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>
-      <CardContent className="py-5">{body}</CardContent>
+      <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">{body}</CardContent>
     </Card>
   );
 

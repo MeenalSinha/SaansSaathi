@@ -77,15 +77,22 @@ describe("ApiClient", () => {
       requestId: "r1",
     });
   });
-  it("flags invalid responses (non-JSON and missing envelope)", async () => {
+  it("flags invalid responses (non-JSON)", async () => {
     const html = make(
       vi.fn().mockResolvedValue(new Response("<html>", { status: 200 })) as unknown as typeof fetch,
     );
     await expect(html.request("x")).rejects.toMatchObject({ kind: "invalid_response" });
-    const noData = make(
-      vi.fn().mockResolvedValue(jsonResponse({ nope: 1 })) as unknown as typeof fetch,
+  });
+  it("supports both enveloped and direct json payloads", async () => {
+    const enveloped = make(
+      vi.fn().mockResolvedValue(jsonResponse({ data: { count: 42 } })) as unknown as typeof fetch,
     );
-    await expect(noData.request("x")).rejects.toMatchObject({ kind: "invalid_response" });
+    await expect(enveloped.request("x")).resolves.toEqual({ count: 42 });
+
+    const direct = make(
+      vi.fn().mockResolvedValue(jsonResponse({ direct: true })) as unknown as typeof fetch,
+    );
+    await expect(direct.request("x")).resolves.toEqual({ direct: true });
   });
   it("accepts configured non-2xx statuses (readiness 503)", async () => {
     const c = make(

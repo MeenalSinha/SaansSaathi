@@ -142,7 +142,7 @@ class HouseholdUpdate(HouseholdProfileIn):
 
 
 class CommuteOut(CommuteIn):
-    pass
+    model_config = ConfigDict(extra="ignore")
 
 
 class LocationOut(BaseModel):

@@ -71,11 +71,11 @@ export function AppShell({ email, children }: { email: string | null; children: 
       </aside>
 
       <div className="lg:pl-sidebar">
-        <header className="sticky top-0 z-20 flex h-header items-center gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur-none lg:px-8">
+        <header className="sticky top-0 z-20 flex h-header items-center gap-1.5 sm:gap-3 border-b border-border bg-surface/95 px-2.5 sm:px-4 backdrop-blur-none lg:px-8">
           <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
             <Button
               variant="ghost"
-              className="lg:hidden"
+              className="lg:hidden p-1.5"
               aria-label={t("common.openMenu")}
               onClick={() => setMenuOpen(true)}
             >
@@ -87,14 +87,14 @@ export function AppShell({ email, children }: { email: string | null; children: 
               </div>
             </DialogContent>
           </Dialog>
-          <Link href="/overview" className="lg:hidden" aria-label={t("brand.name")}>
-            <BrandMark />
+          <Link href="/overview" className="lg:hidden shrink-0" aria-label={t("brand.name")}>
+            <BrandMark hideTextOnMobile />
           </Link>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-3 min-w-0">
             <LanguageSwitcher />
             <Link
               href="/notifications"
-              className="relative rounded-md p-2 text-muted hover:bg-surface-muted hover:text-foreground transition-colors"
+              className="relative shrink-0 rounded-md p-1.5 sm:p-2 text-muted hover:bg-surface-muted hover:text-foreground transition-colors"
               aria-label={t("nav.notifications")}
             >
               <Bell className="size-4" aria-hidden="true" />
@@ -108,9 +108,18 @@ export function AppShell({ email, children }: { email: string | null; children: 
                 {email}
               </span>
             ) : null}
-            <Button variant="secondary" size="sm" onClick={signOut} loading={signingOut}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={signOut}
+              loading={signingOut}
+              aria-label={t("nav.signOut")}
+              className="shrink-0 px-2 sm:px-3"
+            >
               <LogOut className="size-4" aria-hidden="true" />
-              {signingOut ? t("nav.signingOut") : t("nav.signOut")}
+              <span className="hidden sm:inline">
+                {signingOut ? t("nav.signingOut") : t("nav.signOut")}
+              </span>
             </Button>
           </div>
         </header>

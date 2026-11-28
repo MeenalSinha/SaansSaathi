@@ -20,25 +20,27 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         type="button"
         onClick={() => setLocale("en")}
         aria-pressed={locale === "en"}
-        className={`min-h-[32px] px-2.5 py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+        className={`min-h-[32px] px-2 sm:px-2.5 py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
           locale === "en"
             ? "bg-brand text-white shadow-sm font-semibold"
             : "text-muted hover:text-foreground hover:bg-surface"
         }`}
       >
-        {t("common.english")}
+        <span className="hidden sm:inline">{t("common.english")}</span>
+        <span className="sm:hidden">EN</span>
       </button>
       <button
         type="button"
         onClick={() => setLocale("hi")}
         aria-pressed={locale === "hi"}
-        className={`min-h-[32px] px-2.5 py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+        className={`min-h-[32px] px-2 sm:px-2.5 py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
           locale === "hi"
             ? "bg-brand text-white shadow-sm font-semibold"
             : "text-muted hover:text-foreground hover:bg-surface"
         }`}
       >
-        {t("common.hindi")}
+        <span className="hidden sm:inline">{t("common.hindi")}</span>
+        <span className="sm:hidden">HI</span>
       </button>
     </div>
   );

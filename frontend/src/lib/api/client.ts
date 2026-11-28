@@ -118,16 +118,10 @@ export class ApiClient {
     }
     const obj = (typeof json === "object" && json !== null ? json : {}) as Record<string, unknown>;
     if (response.ok || accept.includes(response.status)) {
-      if (!("data" in obj)) {
-        throw new ApiError(
-          "invalid_response",
-          "The server response was not in the expected format.",
-          {
-            status: response.status,
-          },
-        );
+      if ("data" in obj) {
+        return obj.data as T;
       }
-      return obj.data as T;
+      return json as T;
     }
     const err = (typeof obj.error === "object" && obj.error !== null ? obj.error : {}) as Record<
       string,

@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+// Full authenticated modules test suite against a REAL Supabase project.
+// Enable with E2E_AUTH=1. See e2e/README.md.
+test.skip(process.env.E2E_AUTH !== "1", "Requires live Supabase credentials (E2E_AUTH=1)");
+
 const TEST_EMAIL = "qa.saansaathi.1795890942058@gmail.com";
 const TEST_PASSWORD = "TestPassword123!";
 

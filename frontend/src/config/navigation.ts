@@ -78,7 +78,7 @@ export const NAV_GROUPS: NavGroup[] = [
         labelKey: "nav.familyProtection",
         href: "/family-protection",
         icon: ShieldCheck,
-        status: "planned",
+        status: "available",
       },
       {
         id: "impact",

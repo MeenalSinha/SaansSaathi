@@ -21,6 +21,7 @@ from app.services.daily_planner import DailyPlannerService
 from app.services.decision_engine import DecisionEngine
 from app.services.environmental_cache import EnvironmentalCache
 from app.services.environmental_service import EnvironmentalService
+from app.services.family_service import FamilyProtectionService
 from app.services.households import HouseholdService
 from app.services.impact_service import ImpactService
 from app.services.indoor_service import IndoorService
@@ -186,3 +187,24 @@ def get_impact_service(
 
 
 ImpactServiceDep = Annotated[ImpactService, Depends(get_impact_service)]
+
+
+def get_family_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+    household_service: Annotated[HouseholdService, Depends(get_household_service)],
+    household_repo: Annotated[HouseholdRepository, Depends(get_household_repo)],
+    env_service: EnvironmentalServiceDep,
+    engine: DecisionEngineDep,
+) -> FamilyProtectionService:
+    return FamilyProtectionService(
+        settings,
+        db,
+        household_service,
+        household_repo,
+        env_service,
+        engine,
+    )
+
+
+FamilyProtectionServiceDep = Annotated[FamilyProtectionService, Depends(get_family_service)]

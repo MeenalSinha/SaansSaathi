@@ -1543,6 +1543,237 @@
         "title": "ExposureSegment",
         "type": "object"
       },
+      "FamilyPreferencesUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "conservative_guidance": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conservative Guidance"
+          },
+          "member_groups": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MemberGroups"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "FamilyPreferencesUpdate",
+        "type": "object"
+      },
+      "FamilyPriority": {
+        "enum": [
+          "urgent",
+          "high",
+          "routine"
+        ],
+        "title": "FamilyPriority",
+        "type": "string"
+      },
+      "FamilyProtectionSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "active_member_groups": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Active Member Groups",
+            "type": "object"
+          },
+          "aqi": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aqi"
+          },
+          "aqi_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aqi Category"
+          },
+          "conservative_guidance_active": {
+            "title": "Conservative Guidance Active",
+            "type": "boolean"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "dominant_pollutant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Pollutant"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "group_recommendations": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/FamilyRecommendationCard"
+              },
+              "type": "array"
+            },
+            "title": "Group Recommendations",
+            "type": "object"
+          },
+          "household_id": {
+            "format": "uuid",
+            "title": "Household Id",
+            "type": "string"
+          },
+          "pm25": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pm25"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "today_priorities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Today Priorities",
+            "type": "array"
+          }
+        },
+        "required": [
+          "household_id",
+          "generated_at",
+          "aqi",
+          "aqi_category",
+          "pm25",
+          "dominant_pollutant",
+          "active_member_groups",
+          "conservative_guidance_active",
+          "today_priorities",
+          "group_recommendations",
+          "source_refs",
+          "disclaimer"
+        ],
+        "title": "FamilyProtectionSummary",
+        "type": "object"
+      },
+      "FamilyRecommendationCard": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "current_metric_summary": {
+            "title": "Current Metric Summary",
+            "type": "string"
+          },
+          "forecast_trend": {
+            "title": "Forecast Trend",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "limitations": {
+            "title": "Limitations",
+            "type": "string"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/FamilyPriority"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "source_reference": {
+            "title": "Source Reference",
+            "type": "string"
+          },
+          "target_group": {
+            "$ref": "#/components/schemas/TargetGroup"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "trigger_condition": {
+            "title": "Trigger Condition",
+            "type": "string"
+          },
+          "validity_hours": {
+            "maximum": 48.0,
+            "minimum": 1.0,
+            "title": "Validity Hours",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "target_group",
+          "title",
+          "action",
+          "reason",
+          "trigger_condition",
+          "current_metric_summary",
+          "forecast_trend",
+          "source_reference",
+          "priority",
+          "validity_hours",
+          "limitations",
+          "rule_id",
+          "timestamp"
+        ],
+        "title": "FamilyRecommendationCard",
+        "type": "object"
+      },
       "FuelType": {
         "enum": [
           "petrol",
@@ -1680,6 +1911,11 @@
                 "type": "null"
               }
             ]
+          },
+          "conservative_guidance": {
+            "default": false,
+            "title": "Conservative Guidance",
+            "type": "boolean"
           },
           "display_name": {
             "anyOf": [
@@ -1895,6 +2131,11 @@
                 "type": "null"
               }
             ]
+          },
+          "conservative_guidance": {
+            "default": false,
+            "title": "Conservative Guidance",
+            "type": "boolean"
           },
           "display_name": {
             "anyOf": [
@@ -3489,6 +3730,16 @@
         "title": "SuggestedLocation",
         "type": "object"
       },
+      "TargetGroup": {
+        "enum": [
+          "children",
+          "older_adults",
+          "adults",
+          "general_household"
+        ],
+        "title": "TargetGroup",
+        "type": "string"
+      },
       "TemperatureUnit": {
         "enum": [
           "celsius",
@@ -4429,6 +4680,211 @@
         "summary": "Get Weather",
         "tags": [
           "environment"
+        ]
+      }
+    },
+    "/api/v1/family/preferences": {
+      "patch": {
+        "description": "Update coarse household member group counts (adults, children, older adults) and conservative guidance preferences.",
+        "operationId": "update_family_preferences_api_v1_family_preferences_patch",
+        "parameters": [
+          {
+            "description": "Explicit household ID",
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Explicit household ID",
+              "title": "Household Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyPreferencesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Update Family Preferences Api V1 Family Preferences Patch",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Family Protection Preferences",
+        "tags": [
+          "family"
+        ]
+      }
+    },
+    "/api/v1/family/protection": {
+      "get": {
+        "description": "Retrieve today's family protection summary including environmental context, top priorities, and group-specific recommendation cards.",
+        "operationId": "get_family_protection_api_v1_family_protection_get",
+        "parameters": [
+          {
+            "description": "Explicit household ID",
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Explicit household ID",
+              "title": "Household Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamilyProtectionSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Family Protection Summary",
+        "tags": [
+          "family"
+        ]
+      }
+    },
+    "/api/v1/family/recommendations": {
+      "get": {
+        "description": "Retrieve active family recommendation cards, optionally filtered by target group (children, older_adults, adults, general_household).",
+        "operationId": "list_family_recommendations_api_v1_family_recommendations_get",
+        "parameters": [
+          {
+            "description": "Filter by target group",
+            "in": "query",
+            "name": "target_group",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TargetGroup"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by target group",
+              "title": "Target Group"
+            }
+          },
+          {
+            "description": "Explicit household ID",
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Explicit household ID",
+              "title": "Household Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FamilyRecommendationCard"
+                  },
+                  "title": "Response List Family Recommendations Api V1 Family Recommendations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Family Recommendation Cards",
+        "tags": [
+          "family"
         ]
       }
     },

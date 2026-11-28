@@ -186,6 +186,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/family/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Family Protection Preferences
+         * @description Update coarse household member group counts (adults, children, older adults) and conservative guidance preferences.
+         */
+        patch: operations["update_family_preferences_api_v1_family_preferences_patch"];
+        trace?: never;
+    };
+    "/api/v1/family/protection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Family Protection Summary
+         * @description Retrieve today's family protection summary including environmental context, top priorities, and group-specific recommendation cards.
+         */
+        get: operations["get_family_protection_api_v1_family_protection_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/family/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Family Recommendation Cards
+         * @description Retrieve active family recommendation cards, optionally filtered by target group (children, older_adults, adults, general_household).
+         */
+        get: operations["list_family_recommendations_api_v1_family_recommendations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health/live": {
         parameters: {
             query?: never;
@@ -1126,6 +1186,86 @@ export interface components {
              */
             pm25_ug_m3: number;
         };
+        /** FamilyPreferencesUpdate */
+        FamilyPreferencesUpdate: {
+            /** Conservative Guidance */
+            conservative_guidance?: boolean | null;
+            member_groups?: components["schemas"]["MemberGroups"] | null;
+        };
+        /**
+         * FamilyPriority
+         * @enum {string}
+         */
+        FamilyPriority: "urgent" | "high" | "routine";
+        /** FamilyProtectionSummary */
+        FamilyProtectionSummary: {
+            /** Active Member Groups */
+            active_member_groups: {
+                [key: string]: number;
+            };
+            /** Aqi */
+            aqi: number | null;
+            /** Aqi Category */
+            aqi_category: string | null;
+            /** Conservative Guidance Active */
+            conservative_guidance_active: boolean;
+            /** Disclaimer */
+            disclaimer: string;
+            /** Dominant Pollutant */
+            dominant_pollutant: string | null;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Group Recommendations */
+            group_recommendations: {
+                [key: string]: components["schemas"]["FamilyRecommendationCard"][];
+            };
+            /**
+             * Household Id
+             * Format: uuid
+             */
+            household_id: string;
+            /** Pm25 */
+            pm25: number | null;
+            /** Source Refs */
+            source_refs: string[];
+            /** Today Priorities */
+            today_priorities: string[];
+        };
+        /** FamilyRecommendationCard */
+        FamilyRecommendationCard: {
+            /** Action */
+            action: string;
+            /** Current Metric Summary */
+            current_metric_summary: string;
+            /** Forecast Trend */
+            forecast_trend: string;
+            /** Id */
+            id: string;
+            /** Limitations */
+            limitations: string;
+            priority: components["schemas"]["FamilyPriority"];
+            /** Reason */
+            reason: string;
+            /** Rule Id */
+            rule_id: string;
+            /** Source Reference */
+            source_reference: string;
+            target_group: components["schemas"]["TargetGroup"];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+            /** Title */
+            title: string;
+            /** Trigger Condition */
+            trigger_condition: string;
+            /** Validity Hours */
+            validity_hours: number;
+        };
         /**
          * FuelType
          * @enum {string}
@@ -1170,6 +1310,11 @@ export interface components {
              */
             client_request_id: string;
             commute?: components["schemas"]["CommuteIn"] | null;
+            /**
+             * Conservative Guidance
+             * @default false
+             */
+            conservative_guidance: boolean;
             /** Display Name */
             display_name?: string | null;
             location: components["schemas"]["LocationIn"];
@@ -1235,6 +1380,11 @@ export interface components {
         HouseholdUpdate: {
             activity_preferences?: components["schemas"]["ActivityPreferences"];
             commute?: components["schemas"]["CommuteIn"] | null;
+            /**
+             * Conservative Guidance
+             * @default false
+             */
+            conservative_guidance: boolean;
             /** Display Name */
             display_name?: string | null;
             location?: components["schemas"]["LocationIn"] | null;
@@ -1730,6 +1880,11 @@ export interface components {
             region: string | null;
         };
         /**
+         * TargetGroup
+         * @enum {string}
+         */
+        TargetGroup: "children" | "older_adults" | "adults" | "general_household";
+        /**
          * TemperatureUnit
          * @enum {string}
          */
@@ -2136,6 +2291,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WeatherSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_family_preferences_api_v1_family_preferences_patch: {
+        parameters: {
+            query?: {
+                /** @description Explicit household ID */
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FamilyPreferencesUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_family_protection_api_v1_family_protection_get: {
+        parameters: {
+            query?: {
+                /** @description Explicit household ID */
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FamilyProtectionSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_family_recommendations_api_v1_family_recommendations_get: {
+        parameters: {
+            query?: {
+                /** @description Filter by target group */
+                target_group?: components["schemas"]["TargetGroup"] | null;
+                /** @description Explicit household ID */
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FamilyRecommendationCard"][];
                 };
             };
             /** @description Validation Error */

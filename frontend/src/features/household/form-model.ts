@@ -193,6 +193,7 @@ export function formToProfile(
   const isVehicleMode = options.private_vehicle_modes.includes(v.commute_mode);
   return {
     display_name: v.display_name.trim() || null,
+    conservative_guidance: false,
     member_groups: { adults: v.adults, children: v.children, older_adults: v.older_adults },
     activity_preferences: {
       morning_exercise: v.morning_exercise,

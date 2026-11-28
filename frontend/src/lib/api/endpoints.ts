@@ -16,6 +16,9 @@ import type {
   EstimateCADRResponse,
   ExposureProxyRequest,
   ExposureProxyResponse,
+  FamilyPreferencesUpdate,
+  FamilyProtectionSummary,
+  FamilyRecommendationCard,
   HourlyForecastPoint,
   HouseholdCreate,
   HouseholdOut,
@@ -169,4 +172,31 @@ export const api = {
     c.request<CommuteComparisonResponse>("impact/commute", { method: "POST", body, signal }),
   listEmissionFactors: (c: ApiClient, signal?: AbortSignal) =>
     c.request<EmissionFactorDomain[]>("impact/factors", { signal }),
+  getFamilyProtection: (c: ApiClient, query?: { household_id?: string }, signal?: AbortSignal) =>
+    c.request<FamilyProtectionSummary>("family/protection", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  updateFamilyPreferences: (
+    c: ApiClient,
+    body: FamilyPreferencesUpdate,
+    query?: { household_id?: string },
+  ) =>
+    c.request<{ status: string; household_id: string; updated_fields: string[] }>(
+      "family/preferences",
+      {
+        method: "PATCH",
+        body,
+        query: query as Record<string, string | number | undefined>,
+      },
+    ),
+  listFamilyRecommendations: (
+    c: ApiClient,
+    query?: { target_group?: string; household_id?: string },
+    signal?: AbortSignal,
+  ) =>
+    c.request<FamilyRecommendationCard[]>("family/recommendations", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
 };

@@ -124,6 +124,7 @@ class HouseholdProfileIn(Strict):
     unit_preferences: UnitPreferences = Field(default_factory=UnitPreferences)
     commute: CommuteIn | None = None
     location: LocationIn | None = None
+    conservative_guidance: bool = False
 
     @field_validator("display_name", mode="before")
     @classmethod

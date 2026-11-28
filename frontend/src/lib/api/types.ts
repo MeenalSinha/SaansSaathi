@@ -59,3 +59,9 @@ export type ExposureProxyRequest = S["ExposureProxyRequest"];
 export type ExposureProxyResponse = S["ExposureProxyResponse"];
 export type ExposureSegment = S["ExposureSegment"];
 export type TransportMode = S["TransportMode"];
+
+export type TargetGroup = S["TargetGroup"];
+export type FamilyPriority = S["FamilyPriority"];
+export type FamilyRecommendationCard = S["FamilyRecommendationCard"];
+export type FamilyPreferencesUpdate = S["FamilyPreferencesUpdate"];
+export type FamilyProtectionSummary = S["FamilyProtectionSummary"];

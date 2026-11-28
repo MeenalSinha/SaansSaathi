@@ -1,10 +1,29 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import httpx
 from app.domain.impact.contracts import TransportMode
 
+USER = "8a1c7a0e-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
 
-async def test_calculate_exposure_proxy_endpoint(client: httpx.AsyncClient) -> None:
+
+async def test_impact_endpoints_require_auth(client: httpx.AsyncClient) -> None:
+    resp1 = await client.get("/api/v1/impact/factors")
+    assert resp1.status_code == 401
+
+    resp2 = await client.post("/api/v1/impact/commute", json={})
+    assert resp2.status_code == 401
+
+    resp3 = await client.post("/api/v1/impact/exposure-proxy", json={})
+    assert resp3.status_code == 401
+
+
+async def test_calculate_exposure_proxy_endpoint(
+    client: httpx.AsyncClient, make_token: Callable[..., str]
+) -> None:
+    token = make_token(USER)
+    headers = {"Authorization": f"Bearer {token}"}
     payload = {
         "segments": [
             {"environment": "outdoor", "duration_hours": 3.0, "pm25_ug_m3": 200.0},
@@ -14,7 +33,7 @@ async def test_calculate_exposure_proxy_endpoint(client: httpx.AsyncClient) -> N
             {"environment": "outdoor_baseline", "duration_hours": 12.0, "pm25_ug_m3": 200.0},
         ],
     }
-    resp = await client.post("/api/v1/impact/exposure-proxy", json=payload)
+    resp = await client.post("/api/v1/impact/exposure-proxy", json=payload, headers=headers)
     assert resp.status_code == 200
     data = resp.json()
 
@@ -28,7 +47,11 @@ async def test_calculate_exposure_proxy_endpoint(client: httpx.AsyncClient) -> N
     assert "environmental exposure-time proxy" in data["disclaimer"]
 
 
-async def test_compare_commute_modes_endpoint(client: httpx.AsyncClient) -> None:
+async def test_compare_commute_modes_endpoint(
+    client: httpx.AsyncClient, make_token: Callable[..., str]
+) -> None:
+    token = make_token(USER)
+    headers = {"Authorization": f"Bearer {token}"}
     payload = {
         "distance_km": 20.0,
         "trips_per_week": 10,
@@ -36,7 +59,7 @@ async def test_compare_commute_modes_endpoint(client: httpx.AsyncClient) -> None
         "alternative_mode": "metro_rail",
         "weeks_per_year": 50,
     }
-    resp = await client.post("/api/v1/impact/commute", json=payload)
+    resp = await client.post("/api/v1/impact/commute", json=payload, headers=headers)
     assert resp.status_code == 200
     data = resp.json()
 
@@ -50,11 +73,16 @@ async def test_compare_commute_modes_endpoint(client: httpx.AsyncClient) -> None
     assert data["annual_pm25_avoided_g"] == 445.0
     # Cost: 7.8 - 2.5 = 5.3 * 10000 = 53000 INR
     assert data["annual_cost_savings_inr"] == 53000.0
-    assert data["in_transit_exposure_reduction_pct"] == 75.0
+    assert data["in_transit_exposure_reduction_pct"] is None
+    assert "in_transit_note" in data
 
 
-async def test_list_emission_factors_endpoint(client: httpx.AsyncClient) -> None:
-    resp = await client.get("/api/v1/impact/factors")
+async def test_list_emission_factors_endpoint(
+    client: httpx.AsyncClient, make_token: Callable[..., str]
+) -> None:
+    token = make_token(USER)
+    headers = {"Authorization": f"Bearer {token}"}
+    resp = await client.get("/api/v1/impact/factors", headers=headers)
     assert resp.status_code == 200
     data = resp.json()
     assert isinstance(data, list)

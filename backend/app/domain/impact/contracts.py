@@ -97,7 +97,8 @@ class CommuteComparisonResponse(BaseModel):
     annual_co2_avoided_kg: float
     annual_pm25_avoided_g: float
     annual_cost_savings_inr: float
-    in_transit_exposure_reduction_pct: float
+    in_transit_exposure_reduction_pct: float | None = None
+    in_transit_note: str | None = None
     baseline_annual_cost_inr: float
     alternative_annual_cost_inr: float
     methodology_version: str

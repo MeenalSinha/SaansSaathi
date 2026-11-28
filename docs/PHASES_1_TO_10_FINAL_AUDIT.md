@@ -23,8 +23,8 @@ All modules have been developed following the authoritative Phase 0 baseline spe
 
 | Test Domain | Target Framework | Coverage / Target | Passed | Failed | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Repository Hardcoding & Secrets** | `scripts/audit_repo.py` | 315 files scanned | 315 | 0 | **0 FINDINGS (PASSED)** |
-| **Backend Unit & Integration** | `pytest 9.2.0` (FastAPI / AnyIO) | 161 test cases | 161 | 0 | **PASSED (100%)** |
+| **Repository Hardcoding & Secrets** | `scripts/audit_repo.py` | 316 files scanned | 316 | 0 | **0 FINDINGS (PASSED)** |
+| **Backend Unit & Integration** | `pytest 9.2.0` (FastAPI / AnyIO) | 163 test cases | 163 | 0 | **PASSED (100%)** |
 | **Backend Static Type Analysis** | `mypy 1.11` (Strict mode) | 68 source files | 68 | 0 | **PASSED (0 errors)** |
 | **Backend Linting & Code Style** | `ruff 0.6` | 95 files formatted | 95 | 0 | **PASSED (0 errors)** |
 | **Database Migrations & RLS** | `PGlite / vitest` (PostgreSQL 13+) | 33 test cases (17 tables) | 33 | 0 | **PASSED (100%)** |
@@ -189,9 +189,9 @@ All 10 implemented phases maintain strict alignment with established ADRs:
 - [x] Phase 9 SaansSaathi GenAI Advisor implemented, tested, and documented.
 - [x] Phase 10 Exposure & Sustainability Simulator implemented, tested, and documented.
 - [x] Complete database schema with 17 tables, forced RLS, and migration tests verified.
-- [x] Full backend test suite passing (161/161 tests).
+- [x] Full backend test suite passing (163/163 tests).
 - [x] Full frontend test suite passing (101/101 tests).
-- [x] Zero hardcoding audit verified (`scripts/audit_repo.py`).
+- [x] Zero hardcoding audit verified (`scripts/audit_repo.py`: 316 files, 0 findings).
 - [x] Production build generated with zero warnings or errors.
 - [x] Comprehensive documentation in `docs/` updated and cross-linked.
 

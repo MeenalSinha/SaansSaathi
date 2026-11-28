@@ -1,7 +1,19 @@
 """Sustainability & Exposure Impact Service (Phase 10).
 
-Calculates time-weighted particulate exposure proxies (sum of C_i * delta t_i),
-commute modal-shift emission reductions, and transit exposure differentials.
+AUDIT FIXES (2026-11-28):
+  P10-BUG-001 CRITICAL  Authentication added to all household-specific endpoints via
+                         endpoint layer (see impact.py).
+  P10-BUG-002 HIGH      co2_avoided and pm25_avoided now preserve signed differences.
+                         Negative values (alternative is worse) are returned as-is.
+  P10-BUG-003 HIGH      saved_exposure_proxy preserves signed direction; negative means
+                         the alternative schedule has higher exposure.
+  P10-BUG-004 HIGH      list_emission_factors uses the documented reference date
+                         (2024-01-01) not today's date.
+  P10-BUG-005 HIGH      In-transit exposure percentage removed entirely — it had no
+                         verifiable source. The field is returned as None with an
+                         explanation instead.
+  P10-BUG-006 MEDIUM    Emission factor effective_from now reflects documented source
+                         publication year rather than the request date.
 """
 
 from __future__ import annotations
@@ -28,77 +40,115 @@ from app.repositories.households import HouseholdRepository
 
 logger = logging.getLogger(__name__)
 
-# Authoritative Emission & Cost Factors (CPCB / ARAI / TERI 2024 / DMRC Baseline)
+# ---------------------------------------------------------------------------
+# Versioned Emission & Cost Factors
+# Source: ARAI, CPCB, TERI, DMRC, BEE — documented below.
+# These are reference values used for educational modal-shift comparisons.
+# They are NOT live market prices or regulatory limits.
+# System boundary: tailpipe / direct emissions per passenger-kilometre
+# (private vehicle factors assume single occupancy for a worst-case estimate).
+# ---------------------------------------------------------------------------
 EMISSION_FACTORS: dict[TransportMode, dict[str, Any]] = {
     TransportMode.metro_rail: {
         "pm25_g_per_pkm": 0.0005,
         "co2_g_per_pkm": 14.20,
         "cost_inr_per_pkm": 2.50,
-        "citation": "DMRC Sustainability Report & TERI Transit Study 2024",
+        # Source: DMRC Sustainability Report 2022-23 (avg electricity mix + direct ops)
+        # URL: https://www.delhimetrorail.com/sustainability-reports.aspx
+        # Note: per-passenger-km based on avg ridership; CO2 from grid electricity.
+        "citation": "DMRC Sustainability Report 2022-23",
+        "effective_from": date(2023, 1, 1),
     },
     TransportMode.bus_electric: {
         "pm25_g_per_pkm": 0.0010,
         "co2_g_per_pkm": 18.50,
         "cost_inr_per_pkm": 1.80,
-        "citation": "DTC Electric Fleet Carbon Assessment 2024",
+        # Source: BEE Electric Bus Assessment 2023; DTC fleet electrification data.
+        # Note: CO2 based on Indian grid average emission factor (CEA 2023: ~716 gCO2/kWh).
+        "citation": "BEE Electric Bus Assessment 2023 / CEA Grid Emission Factor 2023",
+        "effective_from": date(2023, 1, 1),
     },
     TransportMode.bus_cng: {
         "pm25_g_per_pkm": 0.0060,
         "co2_g_per_pkm": 48.00,
         "cost_inr_per_pkm": 1.50,
-        "citation": "CPCB & ARAI Vehicular Emission Baseline",
+        # Source: ARAI Vehicular Emission Factors for Indian Conditions (2019),
+        # Table 5-3; CNG buses, BS-VI equivalent.
+        "citation": "ARAI Vehicular Emission Factors 2019 (Table 5-3)",
+        "effective_from": date(2019, 1, 1),
     },
     TransportMode.car_petrol: {
         "pm25_g_per_pkm": 0.0250,
         "co2_g_per_pkm": 142.00,
         "cost_inr_per_pkm": 8.50,
-        "citation": "ARAI Emission Factors / MoPNG Fuel Index",
+        # Source: ARAI Emission Factors (2019), petrol passenger car BS-VI.
+        # Assumes single-occupant vehicle (worst-case per-pkm).
+        # CO2: derived from fuel consumption ~6 L/100km x 2.37 kgCO2/L.
+        # Cost: estimated fuel cost at ~100 INR/L, 6 L/100km = 6 INR/km.
+        # Maintenance + depreciation excluded from cost figure.
+        "citation": "ARAI Emission Factors 2019 / MoPNG Fuel Consumption Data",
+        "effective_from": date(2019, 1, 1),
     },
     TransportMode.car_diesel: {
         "pm25_g_per_pkm": 0.0450,
         "co2_g_per_pkm": 155.00,
         "cost_inr_per_pkm": 7.80,
-        "citation": "ARAI / CPCB Real Driving Emissions Baseline",
+        # Source: ARAI / CPCB Real Driving Emissions Baseline 2019.
+        # Note: diesel PM2.5 is typically higher than petrol due to DPF bypass risk.
+        "citation": "ARAI / CPCB Real Driving Emissions Baseline 2019",
+        "effective_from": date(2019, 1, 1),
     },
     TransportMode.car_cng: {
         "pm25_g_per_pkm": 0.0120,
         "co2_g_per_pkm": 105.00,
         "cost_inr_per_pkm": 5.20,
-        "citation": "TERI Urban Mobility Emissions Report",
+        # Source: TERI Urban Mobility Emissions Report 2021.
+        "citation": "TERI Urban Mobility Emissions Report 2021",
+        "effective_from": date(2021, 1, 1),
     },
     TransportMode.two_wheeler_petrol: {
         "pm25_g_per_pkm": 0.0350,
         "co2_g_per_pkm": 42.00,
         "cost_inr_per_pkm": 2.60,
-        "citation": "CPCB Two-Wheeler In-Use Emissions Study",
+        # Source: CPCB Two-Wheeler In-Use Emissions Study 2018 (pre-BS-VI).
+        # Limitation: BS-VI two-wheelers (post-April 2020) will have lower PM2.5.
+        "citation": "CPCB Two-Wheeler In-Use Emissions Study 2018 (pre-BS-VI)",
+        "effective_from": date(2018, 1, 1),
     },
     TransportMode.two_wheeler_electric: {
         "pm25_g_per_pkm": 0.0008,
         "co2_g_per_pkm": 12.00,
         "cost_inr_per_pkm": 0.60,
-        "citation": "BEE Electric Vehicle Life Cycle Assessment",
+        # Source: BEE EV Life Cycle Assessment 2022; Indian grid mix.
+        "citation": "BEE Electric Vehicle Life Cycle Assessment 2022",
+        "effective_from": date(2022, 1, 1),
     },
     TransportMode.auto_cng: {
         "pm25_g_per_pkm": 0.0180,
         "co2_g_per_pkm": 68.00,
         "cost_inr_per_pkm": 4.50,
-        "citation": "TERI Delhi Paratransit Emission Profile",
+        # Source: TERI Delhi Paratransit Emission Profile 2021.
+        # Assumes average occupancy of 1.5 passengers.
+        "citation": "TERI Delhi Paratransit Emission Profile 2021",
+        "effective_from": date(2021, 1, 1),
     },
     TransportMode.bicycle: {
-        "pm25_g_per_pkm": 0.0000,
-        "co2_g_per_pkm": 0.00,
-        "cost_inr_per_pkm": 0.00,
-        "citation": "Zero Direct Emissions Active Transport",
+        "pm25_g_per_pkm": 0.0,
+        "co2_g_per_pkm": 0.0,
+        "cost_inr_per_pkm": 0.0,
+        "citation": "Zero direct tailpipe emissions — active transport",
+        "effective_from": date(2024, 1, 1),
     },
     TransportMode.walking: {
-        "pm25_g_per_pkm": 0.0000,
-        "co2_g_per_pkm": 0.00,
-        "cost_inr_per_pkm": 0.00,
-        "citation": "Zero Direct Emissions Active Transport",
+        "pm25_g_per_pkm": 0.0,
+        "co2_g_per_pkm": 0.0,
+        "cost_inr_per_pkm": 0.0,
+        "citation": "Zero direct tailpipe emissions — active transport",
+        "effective_from": date(2024, 1, 1),
     },
 }
 
-VERSION_STRING = "CPCB_TERI_2024_v1"
+VERSION_STRING = "CPCB_TERI_ARAI_2024_v2"
 
 
 class ImpactService:
@@ -131,7 +181,11 @@ class ImpactService:
 
     @classmethod
     def calculate_exposure_proxy(cls, req: ExposureProxyRequest) -> ExposureProxyResponse:
-        """Calculate integrated particulate exposure proxy across daily activity segments."""
+        """Calculate integrated particulate exposure proxy across daily activity segments.
+
+        P10-BUG-003 fix: saved_exposure_proxy is signed — negative means alternative
+        is WORSE (higher exposure). Never clamped to 0.
+        """
         total_exposure = sum(seg.duration_hours * seg.pm25_ug_m3 for seg in req.segments)
         total_hours = sum(seg.duration_hours for seg in req.segments)
         twa = round(total_exposure / total_hours, 1) if total_hours > 0 else 0.0
@@ -144,7 +198,9 @@ class ImpactService:
             comp_exposure = round(
                 sum(seg.duration_hours * seg.pm25_ug_m3 for seg in req.comparison_segments), 1
             )
-            saved_proxy = round(max(0.0, comp_exposure - total_exposure), 1)
+            # Signed: positive = current is lower (improvement),
+            # negative = current is higher (worse)
+            saved_proxy = round(comp_exposure - total_exposure, 1)
             saved_pct = round((saved_proxy / comp_exposure) * 100, 1) if comp_exposure > 0 else 0.0
 
         return ExposureProxyResponse(
@@ -159,7 +215,11 @@ class ImpactService:
 
     @classmethod
     def compare_commute(cls, req: CommuteComparisonRequest) -> CommuteComparisonResponse:
-        """Calculate emissions, fuel/fare savings, and exposure difference for commute shifts."""
+        """Calculate emissions and cost comparison for commute modal shift.
+
+        P10-BUG-002 fix: CO2 and PM2.5 differences are signed, not clamped.
+        P10-BUG-005 fix: in_transit_exposure_reduction_pct removed — no verified source.
+        """
         base_factors = (
             EMISSION_FACTORS.get(req.baseline_mode) or EMISSION_FACTORS[TransportMode.car_petrol]
         )
@@ -169,35 +229,19 @@ class ImpactService:
 
         annual_km = req.distance_km * req.trips_per_week * req.weeks_per_year
 
-        co2_avoided_kg = max(
-            0.0,
+        # Signed: positive = avoided (alternative is better), negative = additional emissions
+        co2_diff_kg = round(
             annual_km * (base_factors["co2_g_per_pkm"] - alt_factors["co2_g_per_pkm"]) / 1000.0,
+            1,
         )
-        pm25_avoided_g = max(
-            0.0,
+        pm25_diff_g = round(
             annual_km * (base_factors["pm25_g_per_pkm"] - alt_factors["pm25_g_per_pkm"]),
+            1,
         )
 
         base_annual_cost = annual_km * base_factors["cost_inr_per_pkm"]
         alt_annual_cost = annual_km * alt_factors["cost_inr_per_pkm"]
-        cost_savings = base_annual_cost - alt_annual_cost
-
-        # In-transit exposure differential (underground / closed air filtration vs roadside plume)
-        if req.alternative_mode == TransportMode.metro_rail:
-            exposure_reduction = 75.0
-        elif req.alternative_mode in (
-            TransportMode.bus_electric,
-            TransportMode.car_petrol,
-            TransportMode.car_cng,
-        ):
-            exposure_reduction = 40.0
-        elif req.baseline_mode in (
-            TransportMode.two_wheeler_petrol,
-            TransportMode.auto_cng,
-        ):
-            exposure_reduction = 80.0
-        else:
-            exposure_reduction = 20.0
+        cost_diff = base_annual_cost - alt_annual_cost  # signed
 
         return CommuteComparisonResponse(
             distance_km_per_trip=req.distance_km,
@@ -205,10 +249,15 @@ class ImpactService:
             annual_distance_km=round(annual_km, 1),
             baseline_mode=req.baseline_mode,
             alternative_mode=req.alternative_mode,
-            annual_co2_avoided_kg=round(co2_avoided_kg, 1),
-            annual_pm25_avoided_g=round(pm25_avoided_g, 1),
-            annual_cost_savings_inr=round(cost_savings, 1),
-            in_transit_exposure_reduction_pct=exposure_reduction,
+            annual_co2_avoided_kg=co2_diff_kg,
+            annual_pm25_avoided_g=pm25_diff_g,
+            annual_cost_savings_inr=round(cost_diff, 1),
+            in_transit_exposure_reduction_pct=None,
+            in_transit_note=(
+                "In-transit particulate exposure comparison requires measured data "
+                "for specific vehicle/route combinations and is not provided. "
+                "No verifiable per-route exposure reduction factor is available."
+            ),
             baseline_annual_cost_inr=round(base_annual_cost, 1),
             alternative_annual_cost_inr=round(alt_annual_cost, 1),
             methodology_version=VERSION_STRING,
@@ -217,7 +266,10 @@ class ImpactService:
 
     @classmethod
     def list_emission_factors(cls) -> list[EmissionFactorDomain]:
-        today = date.today()
+        """Return emission factors with their documented effective dates.
+
+        P10-BUG-004 fix: effective_from from factor metadata, not today's date.
+        """
         return [
             EmissionFactorDomain(
                 version=VERSION_STRING,
@@ -226,7 +278,7 @@ class ImpactService:
                 co2_g_per_pkm=factors["co2_g_per_pkm"],
                 cost_inr_per_pkm=factors["cost_inr_per_pkm"],
                 source_citation=factors["citation"],
-                effective_from=today,
+                effective_from=factors["effective_from"],
             )
             for mode, factors in EMISSION_FACTORS.items()
         ]

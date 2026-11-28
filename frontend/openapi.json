@@ -484,8 +484,26 @@
             "type": "number"
           },
           "in_transit_exposure_reduction_pct": {
-            "title": "In Transit Exposure Reduction Pct",
-            "type": "number"
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Transit Exposure Reduction Pct"
+          },
+          "in_transit_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Transit Note"
           },
           "methodology_version": {
             "title": "Methodology Version",
@@ -509,7 +527,6 @@
           "annual_co2_avoided_kg",
           "annual_pm25_avoided_g",
           "annual_cost_savings_inr",
-          "in_transit_exposure_reduction_pct",
           "baseline_annual_cost_inr",
           "alternative_annual_cost_inr",
           "methodology_version",
@@ -4682,7 +4699,7 @@
     },
     "/api/v1/impact/commute": {
       "post": {
-        "description": "Evaluate commute modal shift emissions, fare/fuel savings, and in-transit exposure.",
+        "description": "Evaluate commute modal shift: emissions difference, cost difference, and source citations.\n\nRequires authentication. CO2 and PM2.5 differences are signed:\npositive = baseline is worse (alternative saves emissions),\nnegative = alternative has higher emissions than baseline.",
         "operationId": "compare_commute_modes_api_v1_impact_commute_post",
         "requestBody": {
           "content": {
@@ -4716,6 +4733,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Compare Commute Modes",
         "tags": [
           "impact"
@@ -4724,7 +4746,7 @@
     },
     "/api/v1/impact/exposure-proxy": {
       "post": {
-        "description": "Calculate time-weighted particulate exposure proxy across daily activity segments.",
+        "description": "Calculate time-weighted particulate exposure proxy across daily activity segments.\n\nRequires authentication. The calculation is stateless; values are user-provided\nassumptions labelled as such in the response disclaimer.",
         "operationId": "calculate_exposure_proxy_api_v1_impact_exposure_proxy_post",
         "requestBody": {
           "content": {
@@ -4758,6 +4780,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Calculate Exposure Proxy",
         "tags": [
           "impact"
@@ -4766,7 +4793,7 @@
     },
     "/api/v1/impact/factors": {
       "get": {
-        "description": "Retrieve authoritative versioned transport emission and cost factors.",
+        "description": "Retrieve versioned transport emission and cost reference factors with source citations.",
         "operationId": "list_emission_factors_api_v1_impact_factors_get",
         "responses": {
           "200": {
@@ -4784,6 +4811,11 @@
             "description": "Successful Response"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List Emission Factors",
         "tags": [
           "impact"

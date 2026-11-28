@@ -124,7 +124,7 @@ class DailyPlannerService:
             orig_h = 7
             orig_pm25 = hourly_pm25.get(orig_h, 180.0)
             suggested_h = 11 if hourly_pm25.get(11, orig_pm25) < orig_pm25 else 10
-            sugg_pm25 = hourly_pm25.get(suggested_h, orig_pm25 * 0.6)
+            sugg_pm25 = hourly_pm25.get(suggested_h, orig_pm25)
 
             start_dt = datetime.combine(target_date, time(suggested_h, 0), tzinfo=tz)
             end_dt = start_dt + timedelta(minutes=45)
@@ -363,10 +363,11 @@ class DailyPlannerService:
             if activity_records:
                 await self._db.request("POST", "activity_events", token, json=activity_records)
         except Exception as exc:
-            logger.warning(
-                "Database persistence of daily plan skipped/failed; returning in-memory plan: %s",
+            logger.error(
+                "Database persistence of daily plan failed: %s",
                 exc,
             )
+            raise
 
         return DailyPlanDomain(
             id=plan_id,

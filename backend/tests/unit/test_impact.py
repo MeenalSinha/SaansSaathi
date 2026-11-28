@@ -67,7 +67,22 @@ def test_commute_modal_shift_car_to_metro() -> None:
     assert res.annual_co2_avoided_kg == pytest.approx(958.5, rel=1e-2)
     assert res.annual_pm25_avoided_g == pytest.approx(183.8, rel=1e-2)
     assert res.annual_cost_savings_inr == 45000.0
-    assert res.in_transit_exposure_reduction_pct == 75.0
+    assert res.in_transit_exposure_reduction_pct is None
+    assert res.in_transit_note is not None
+
+
+def test_commute_modal_shift_negative_emissions_savings() -> None:
+    # Shifting from clean mode (metro) to emitting mode (car) produces negative avoided emissions
+    req = CommuteComparisonRequest(
+        distance_km=10.0,
+        trips_per_week=5,
+        baseline_mode=TransportMode.metro_rail,
+        alternative_mode=TransportMode.car_petrol,
+        weeks_per_year=50,
+    )
+    res = ImpactService.compare_commute(req)
+    assert res.annual_co2_avoided_kg < 0
+    assert res.annual_pm25_avoided_g < 0
 
 
 def test_list_emission_factors() -> None:

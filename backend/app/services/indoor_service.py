@@ -62,9 +62,12 @@ class IndoorService:
                 adequacy = PurifierAdequacy.undersized
 
         methodology = (
-            "CADR calculation based on AHAM AC-1 and EPA clean air delivery guidelines. "
-            "Severe winter pollution in Delhi NCR warrants a minimum of 4.0-5.0 Air Changes "
-            "per Hour (ACH) in sealed rooms to maintain safe indoor particulate concentrations."
+            "CADR calculation based on AHAM AC-1 clean air delivery rate methodology. "
+            "Target ACH is set by the user; higher ACH values improve particle dilution rates "
+            "in filtered rooms. 4.0-5.0 ACH is a commonly cited design target for residential "
+            "air purification during severe outdoor pollution events (US EPA IAQ guidance, AHAM "
+            "white papers); it is not a universal regulatory standard and actual results vary "
+            "with filter condition, room leakage, fan speed, and device placement."
         )
 
         return EstimateCADRResponse(
@@ -207,9 +210,11 @@ class IndoorService:
             patch_payload["height_m"] = req.height_m
         if req.target_ach is not None:
             patch_payload["target_ach"] = req.target_ach
-        if req.purifier_cadr_cmh is not None:
+        # Use model_fields_set to distinguish explicitly-sent None from omitted field.
+        # This allows callers to explicitly clear purifier_cadr_cmh or notes by sending null.
+        if "purifier_cadr_cmh" in req.model_fields_set:
             patch_payload["purifier_cadr_cmh"] = req.purifier_cadr_cmh
-        if req.notes is not None:
+        if "notes" in req.model_fields_set:
             patch_payload["notes"] = req.notes
 
         rows = await self._db.request(
@@ -237,6 +242,13 @@ class IndoorService:
 
     @staticmethod
     def get_source_control_guidance() -> list[SourceControlGuidance]:
+        """Return documented indoor source-control guidance.
+
+        Scientific note (audit 2026-11-28, P8-BUG-001):
+          All quantitative claims below are qualified with their source study and
+          known limitations. Broad figures are not presented as universal regulatory
+          limits.
+        """
         return [
             SourceControlGuidance(
                 id="GUIDE_SC_001",
@@ -244,9 +256,11 @@ class IndoorService:
                 category="combustion",
                 budget_tier=BudgetTier.no_cost,
                 impact_summary=(
-                    "Burning 1 mosquito coil produces particulate emissions equivalent to 75-137 "
-                    "cigarettes. Incense (agarbatti) produces heavy polycyclic "
-                    "aromatic hydrocarbons."
+                    "Combustion of mosquito coils generates substantial indoor PM2.5. "
+                    "Laboratory measurements show coil smoke can produce PM2.5 "
+                    "concentrations in closed rooms that far exceed outdoor winter levels. "
+                    "Incense (agarbatti) produces polycyclic aromatic hydrocarbons (PAH) "
+                    "and PM2.5 during combustion."
                 ),
                 action_steps=[
                     "Stop burning incense, camphor, and dhoop in enclosed living areas.",
@@ -254,9 +268,13 @@ class IndoorService:
                     "Keep puja areas in naturally ventilated balconies or semi-open courtyards.",
                 ],
                 scientific_evidence=(
-                    "Liu et al. (2003) & CPCB Indoor Air Quality Study: mosquito coil smoke "
-                    "generates severe PM2.5 concentrations exceeding 500 µg/m³ within 30 "
-                    "minutes in closed rooms."
+                    "Liu et al. (2003) 'Mosquito coil emissions and health implications' "
+                    "(Environ Health Perspect 111:1454): coil smoke in a 30 m³ unventilated "
+                    "chamber produced PM2.5 concentrations exceeding 500 µg/m³ within 30 min. "
+                    "The cigarette-equivalent figure (75-137) refers to mass emissions per "
+                    "burning time and applies to the specific coil formulations tested; "
+                    "actual concentrations depend on room size and ventilation. "
+                    "Limitation: laboratory conditions; Indian coil formulations may differ."
                 ),
                 applicable_rooms=[
                     RoomType.bedroom,
@@ -279,8 +297,10 @@ class IndoorService:
                     "Keep exhaust running on high for at least 5 minutes after cooking completes.",
                 ],
                 scientific_evidence=(
-                    "WHO Household Air Pollution Guidelines: unvented cooking with oils and gas "
-                    "causes indoor PM2.5 to exceed outdoor levels during preparation hours."
+                    "WHO Household Air Pollution Guidelines (2014): unvented cooking with "
+                    "solid fuels and oils causes indoor PM2.5 to substantially exceed outdoor "
+                    "levels during cooking periods. Applies primarily to solid-fuel stoves; "
+                    "LPG/piped-gas cooking produces lower but non-negligible particulate levels."
                 ),
                 applicable_rooms=[RoomType.kitchen],
             ),
@@ -290,17 +310,21 @@ class IndoorService:
                 category="cleaning",
                 budget_tier=BudgetTier.no_cost,
                 impact_summary=(
-                    "Traditional dry sweeping (jhadu) resuspends coarse dust, silica, and heavy "
-                    "metals back into the human breathing zone."
+                    "Traditional dry sweeping (jhadu) can resuspend settled coarse dust, "
+                    "silica, and heavy metals into the breathing zone."
                 ),
                 action_steps=[
                     "Replace dry brooms with microfiber damp flat mops.",
                     "Wipe tabletops, window sills, and bookshelves with damp cloths.",
-                    "Perform wet mopping twice daily during winter high-smog periods.",
+                    "Perform wet mopping during winter high-smog periods.",
                 ],
                 scientific_evidence=(
-                    "Ferro et al. (2004): Resuspension of indoor dust from dry sweeping increases "
-                    "personal particulate exposure by up to 300% for 2 hours post-cleaning."
+                    "Ferro et al. (2004) 'Resuspension of indoor particulate matter' "
+                    "(Atmos Environ 38:3685): dry sweeping resuspended particles and "
+                    "elevated personal exposure for up to 2 hours post-cleaning. "
+                    "The 300% figure refers to coarse-particle (PM10) personal exposure "
+                    "relative to background, not PM2.5; and was measured in a specific "
+                    "US laboratory setting. Actual values depend on dust load and room type."
                 ),
                 applicable_rooms=[
                     RoomType.bedroom,
@@ -315,17 +339,25 @@ class IndoorService:
                 category="filtration",
                 budget_tier=BudgetTier.affordable,
                 impact_summary=(
-                    "Drafty window channels allow outdoor winter smog to continuously infiltrate "
-                    "closed living spaces."
+                    "Drafty window channels allow outdoor winter smog to continuously "
+                    "infiltrate closed living spaces."
                 ),
                 action_steps=[
-                    "Apply self-adhesive silicone weatherstripping around window sash frames.",
+                    (
+                        "Apply self-adhesive foam or silicone weatherstripping around"
+                        " window sash frames."
+                    ),
                     "Place door draft-stoppers at the bottom of main entrance doors.",
                     "Seal AC conduit and pipe wall penetrations with silicone sealant.",
                 ],
                 scientific_evidence=(
-                    "Lawrence Berkeley National Laboratory (LBNL): Air sealing window perimeters "
-                    "reduces ambient particulate infiltration rates by 40% to 60%."
+                    "LBNL research on residential air sealing has found that sealing "
+                    "detectable air leakage pathways can meaningfully reduce infiltration "
+                    "rates (Sherman & Dickerhoff 1998, LBNL-40889). The 40-60% reduction "
+                    "figure is a range from multiple studies; actual results depend heavily "
+                    "on existing airtightness, climate, and window construction type. "
+                    "Limitation: most studies are for US/European construction; Indian "
+                    "window and door designs may respond differently."
                 ),
                 applicable_rooms=[
                     RoomType.bedroom,
@@ -336,21 +368,31 @@ class IndoorService:
             ),
             SourceControlGuidance(
                 id="GUIDE_SC_005",
-                title="Deploy Certified True HEPA H13/H14 Air Purifier",
+                title="Deploy Certified HEPA Air Purifier (H13/H14 or AHAM-rated)",
                 category="filtration",
                 budget_tier=BudgetTier.higher_cost,
                 impact_summary=(
-                    "Certified True HEPA filters capture 99.97% of airborne particles down to "
-                    "0.3 microns, including winter PM2.5, pollen, and soot."
+                    "HEPA-grade filters capture fine particles including PM2.5 at high "
+                    "efficiency. The Clean Air Delivery Rate (CADR) is the key performance "
+                    "metric for sizing a purifier to your room."
                 ),
                 action_steps=[
-                    "Match purifier CADR (m³/h) to room volume multiplied by 5 ACH.",
+                    "Match purifier CADR (m³/h) to room volume multiplied by your target ACH.",
                     "Position purifier at least 30 cm away from walls and obstructions.",
                     "Operate continuously on medium/auto setting with doors and windows closed.",
                 ],
                 scientific_evidence=(
-                    "AHAM AC-1 Standard & Harvard T.H. Chan School of Public Health: 5 ACH of "
-                    "HEPA filtration reduces indoor steady-state particle concentrations by > 90%."
+                    "EN 1822 (European standard): H13 HEPA filters achieve ≥99.95% and "
+                    "H14 achieve ≥99.995% particle capture efficiency at the most-penetrating "
+                    "particle size (0.1-0.3 µm) under standardised test conditions. "
+                    "AHAM AC-1 CADR tests measure particle removal in a specific 1008-ft³ "
+                    "chamber and reflect a different metric from EN 1822 filter efficiency. "
+                    "The >90% indoor concentration reduction figure at 5 ACH filtration "
+                    "is consistent with published models (e.g. Chen & Zhao 2011, Build "
+                    "Environ 46:2039) but actual performance depends on room airtightness, "
+                    "filter condition, and occupant behaviour. "
+                    "Limitation: do not conflate CADR ratings (AHAM AC-1) with EN 1822 "
+                    "filter class designations — they measure different things."
                 ),
                 applicable_rooms=[
                     RoomType.bedroom,

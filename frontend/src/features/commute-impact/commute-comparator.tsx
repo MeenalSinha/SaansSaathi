@@ -41,27 +41,19 @@ export function CommuteComparator() {
     const base = EMISSION_FACTORS[baselineMode] || EMISSION_FACTORS.car_petrol;
     const alt = EMISSION_FACTORS[altMode] || EMISSION_FACTORS.metro_rail;
 
-    const co2AvoidedKg = Math.max(0, (annualKm * (base.co2 - alt.co2)) / 1000);
-    const pm25AvoidedG = Math.max(0, annualKm * (base.pm25_g_per_pkm - alt.pm25_g_per_pkm));
+    const co2AvoidedKg = (annualKm * (base.co2 - alt.co2)) / 1000;
+    const pm25AvoidedG = annualKm * (base.pm25_g_per_pkm - alt.pm25_g_per_pkm);
     const baseCost = annualKm * base.cost;
     const altCost = annualKm * alt.cost;
     const costSavings = baseCost - altCost;
-
-    let inTransitReduction = 20;
-    if (altMode === "metro_rail") {
-      inTransitReduction = 75;
-    } else if (altMode === "bus_electric" || altMode === "car_petrol") {
-      inTransitReduction = 40;
-    } else if (baselineMode === "two_wheeler_petrol" || baselineMode === "auto_cng") {
-      inTransitReduction = 80;
-    }
+    const co2ReductionPct = base.co2 > 0 ? Math.round(((base.co2 - alt.co2) / base.co2) * 100) : 0;
 
     return {
       annualKm: Math.round(annualKm),
       co2AvoidedKg: Math.round(co2AvoidedKg * 10) / 10,
       pm25AvoidedG: Math.round(pm25AvoidedG * 10) / 10,
       costSavings: Math.round(costSavings),
-      inTransitReduction,
+      co2ReductionPct,
       baseCost: Math.round(baseCost),
       altCost: Math.round(altCost),
     };
@@ -163,9 +155,17 @@ export function CommuteComparator() {
             <div className="flex items-center justify-center text-success mb-1">
               <Leaf className="w-5 h-5 mr-1" />
             </div>
-            <div className="text-xs text-muted">Annual CO₂ Avoided</div>
-            <div className="text-xl font-bold text-foreground mt-1">
-              {results.co2AvoidedKg.toLocaleString()} kg
+            <div className="text-xs text-muted">
+              {results.co2AvoidedKg >= 0 ? "Annual CO₂ Avoided" : "Annual CO₂ Added"}
+            </div>
+            <div
+              className={`text-xl font-bold mt-1 ${
+                results.co2AvoidedKg >= 0 ? "text-foreground" : "text-warning"
+              }`}
+            >
+              {results.co2AvoidedKg >= 0
+                ? `${results.co2AvoidedKg.toLocaleString()} kg`
+                : `+${Math.abs(results.co2AvoidedKg).toLocaleString()} kg`}
             </div>
             <div className="text-[10px] text-muted mt-0.5">TERI GHG Factor</div>
           </div>
@@ -174,9 +174,17 @@ export function CommuteComparator() {
             <div className="flex items-center justify-center text-primary mb-1">
               <Wind className="w-5 h-5 mr-1" />
             </div>
-            <div className="text-xs text-muted">PM2.5 Avoided</div>
-            <div className="text-xl font-bold text-primary mt-1">
-              {results.pm25AvoidedG.toLocaleString()} g
+            <div className="text-xs text-muted">
+              {results.pm25AvoidedG >= 0 ? "PM2.5 Avoided" : "PM2.5 Added"}
+            </div>
+            <div
+              className={`text-xl font-bold mt-1 ${
+                results.pm25AvoidedG >= 0 ? "text-primary" : "text-warning"
+              }`}
+            >
+              {results.pm25AvoidedG >= 0
+                ? `${results.pm25AvoidedG.toLocaleString()} g`
+                : `+${Math.abs(results.pm25AvoidedG).toLocaleString()} g`}
             </div>
             <div className="text-[10px] text-muted mt-0.5">Tailpipe Particulates</div>
           </div>
@@ -198,11 +206,17 @@ export function CommuteComparator() {
             <div className="flex items-center justify-center text-info mb-1">
               <ShieldCheck className="w-5 h-5 mr-1" />
             </div>
-            <div className="text-xs text-muted">In-Transit Protection</div>
-            <div className="text-xl font-bold text-success mt-1">
-              +{results.inTransitReduction}%
+            <div className="text-xs text-muted">Carbon Intensity Shift</div>
+            <div
+              className={`text-xl font-bold mt-1 ${
+                results.co2ReductionPct >= 0 ? "text-success" : "text-warning"
+              }`}
+            >
+              {results.co2ReductionPct >= 0
+                ? `-${results.co2ReductionPct}%`
+                : `+${Math.abs(results.co2ReductionPct)}%`}
             </div>
-            <div className="text-[10px] text-muted mt-0.5">Filtered vs Roadside Plume</div>
+            <div className="text-[10px] text-muted mt-0.5">Per-Passenger-km Basis</div>
           </div>
         </div>
 

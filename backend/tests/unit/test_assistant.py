@@ -49,14 +49,14 @@ def test_tool_estimate_room_cadr(mock_service: AssistantService) -> None:
 
 
 def test_tool_compare_exposure_scenarios(mock_service: AssistantService) -> None:
-    # 4 hours outdoor at 200 ug/m3 vs indoor filtered
+    # 4 hours outdoor at 200 ug/m3 vs indoor at 40 ug/m3
     res = mock_service.tool_compare_exposure_scenarios(
-        duration_hours=4.0, ambient_pm25=200.0, has_purifier=True
+        duration_hours=4.0, ambient_pm25=200.0, indoor_pm25=40.0
     )
-    assert res["outdoor_exposure_proxy"] == 800.0
-    assert res["indoor_exposure_proxy"] == 160.0
-    assert res["saved_exposure_proxy"] == 640.0
-    assert res["protection_pct"] == 80.0
+    assert res["outdoor_exposure_proxy_ug_h_m3"] == 800.0
+    assert res["indoor_exposure_proxy_ug_h_m3"] == 160.0
+    assert res["exposure_difference_ug_h_m3"] == 640.0
+    assert res["direction"] == "indoor_lower"
 
 
 def test_payload_schema_compliance() -> None:

@@ -268,7 +268,11 @@ export interface paths {
         put?: never;
         /**
          * Compare Commute Modes
-         * @description Evaluate commute modal shift emissions, fare/fuel savings, and in-transit exposure.
+         * @description Evaluate commute modal shift: emissions difference, cost difference, and source citations.
+         *
+         *     Requires authentication. CO2 and PM2.5 differences are signed:
+         *     positive = baseline is worse (alternative saves emissions),
+         *     negative = alternative has higher emissions than baseline.
          */
         post: operations["compare_commute_modes_api_v1_impact_commute_post"];
         delete?: never;
@@ -289,6 +293,9 @@ export interface paths {
         /**
          * Calculate Exposure Proxy
          * @description Calculate time-weighted particulate exposure proxy across daily activity segments.
+         *
+         *     Requires authentication. The calculation is stateless; values are user-provided
+         *     assumptions labelled as such in the response disclaimer.
          */
         post: operations["calculate_exposure_proxy_api_v1_impact_exposure_proxy_post"];
         delete?: never;
@@ -306,7 +313,7 @@ export interface paths {
         };
         /**
          * List Emission Factors
-         * @description Retrieve authoritative versioned transport emission and cost factors.
+         * @description Retrieve versioned transport emission and cost reference factors with source citations.
          */
         get: operations["list_emission_factors_api_v1_impact_factors_get"];
         put?: never;
@@ -751,7 +758,9 @@ export interface components {
             /** Distance Km Per Trip */
             distance_km_per_trip: number;
             /** In Transit Exposure Reduction Pct */
-            in_transit_exposure_reduction_pct: number;
+            in_transit_exposure_reduction_pct?: number | null;
+            /** In Transit Note */
+            in_transit_note?: string | null;
             /** Methodology Version */
             methodology_version: string;
             /** Source Citation */

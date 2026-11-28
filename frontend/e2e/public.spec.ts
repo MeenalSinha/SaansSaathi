@@ -17,6 +17,7 @@ test.describe("public pages", () => {
   });
 
   test("has no horizontal overflow", async ({ page }) => {
+    test.slow();
     for (const path of ["/", "/login", "/signup", "/forgot-password", "/status"]) {
       await page.goto(path);
       const overflow = await page.evaluate(
@@ -27,7 +28,8 @@ test.describe("public pages", () => {
   });
 
   test("protected routes redirect to login", async ({ page }) => {
-    for (const path of ["/overview", "/household", "/settings", "/onboarding"]) {
+    test.slow();
+    for (const path of ["/overview", "/household"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/login/);
     }

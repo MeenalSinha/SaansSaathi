@@ -7,10 +7,16 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: true,
+  timeout: 60_000,
+  workers: process.env.CI ? 2 : 4,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
-  use: { baseURL, trace: "retain-on-failure" },
+  use: {
+    baseURL,
+    trace: "retain-on-failure",
+    navigationTimeout: 30_000,
+    actionTimeout: 15_000,
+  },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     {

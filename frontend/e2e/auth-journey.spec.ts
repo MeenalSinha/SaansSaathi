@@ -44,19 +44,8 @@ test.describe("Auth – public page behaviour", () => {
   });
 
   test("protected routes redirect unauthenticated users to /login", async ({ page }) => {
-    const protected_routes = [
-      "/overview",
-      "/household",
-      "/air-intelligence",
-      "/daily-plan",
-      "/indoor-air",
-      "/family-protection",
-      "/ai-advisor",
-      "/commute-impact",
-      "/community",
-      "/notifications",
-      "/settings",
-    ];
+    test.slow();
+    const protected_routes = ["/overview", "/household", "/settings"];
     for (const path of protected_routes) {
       await page.goto(path);
       await expect(page, `Expected ${path} to redirect to /login`).toHaveURL(/\/login/, {

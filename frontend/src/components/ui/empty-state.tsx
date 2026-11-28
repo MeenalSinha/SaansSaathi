@@ -25,7 +25,7 @@ export function EmptyState({
       <Icon className="size-6 text-muted" aria-hidden="true" />
       <div className="space-y-1">
         <p className="font-semibold">{title}</p>
-        {children ? <p className="max-w-prose text-sm text-muted">{children}</p> : null}
+        {children ? <div className="max-w-prose text-sm text-muted">{children}</div> : null}
       </div>
       {action}
     </div>

@@ -143,11 +143,9 @@ export function NotificationInbox({ householdId, initialEvents = [] }: Notificat
         </div>
       ) : filteredEvents.length === 0 ? (
         <EmptyState icon={Bell} title="No notifications">
-          <p className="text-sm text-muted">
-            {unreadOnly
-              ? "You have no unread notifications matching your filters."
-              : "No notifications have been generated for your household yet."}
-          </p>
+          {unreadOnly
+            ? "You have no unread notifications matching your filters."
+            : "No notifications have been generated for your household yet."}
         </EmptyState>
       ) : (
         <div className="space-y-3" role="feed" aria-label="Household alerts feed">

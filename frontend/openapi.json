@@ -988,6 +988,86 @@
         "title": "CommuteOut",
         "type": "object"
       },
+      "ConsentRecordDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "consent_type": {
+            "$ref": "#/components/schemas/ConsentType"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "ip_coarse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip Coarse"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Agent"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "consent_type",
+          "granted",
+          "created_at"
+        ],
+        "title": "ConsentRecordDomain",
+        "type": "object"
+      },
+      "ConsentType": {
+        "enum": [
+          "terms_of_service",
+          "privacy_policy",
+          "environmental_research",
+          "community_visibility"
+        ],
+        "title": "ConsentType",
+        "type": "string"
+      },
       "ConversationDomain": {
         "properties": {
           "created_at": {
@@ -3693,6 +3773,83 @@
         "title": "PrecisionLevel",
         "type": "string"
       },
+      "PrivacyRequestDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "data_payload": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Payload"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "request_type": {
+            "$ref": "#/components/schemas/PrivacyRequestType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PrivacyRequestStatus"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "request_type",
+          "status",
+          "created_at"
+        ],
+        "title": "PrivacyRequestDomain",
+        "type": "object"
+      },
+      "PrivacyRequestStatus": {
+        "enum": [
+          "pending",
+          "processing",
+          "completed",
+          "rejected"
+        ],
+        "title": "PrivacyRequestStatus",
+        "type": "string"
+      },
+      "PrivacyRequestType": {
+        "enum": [
+          "export",
+          "erasure"
+        ],
+        "title": "PrivacyRequestType",
+        "type": "string"
+      },
       "ProfileCompletion": {
         "properties": {
           "completed": {
@@ -4048,6 +4205,48 @@
           "evidence_sources"
         ],
         "title": "RecommendationItem",
+        "type": "object"
+      },
+      "RecordConsentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "consent_type": {
+            "$ref": "#/components/schemas/ConsentType"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          },
+          "ip_coarse": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip Coarse"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "maxLength": 250,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Agent"
+          }
+        },
+        "required": [
+          "consent_type",
+          "granted"
+        ],
+        "title": "RecordConsentRequest",
         "type": "object"
       },
       "ReportCategory": {
@@ -4798,6 +4997,72 @@
           }
         },
         "title": "UpdateRoomRequest",
+        "type": "object"
+      },
+      "UserDataExportDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "consents": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Consents",
+            "type": "array"
+          },
+          "daily_plans": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Daily Plans",
+            "type": "array"
+          },
+          "exported_at": {
+            "format": "date-time",
+            "title": "Exported At",
+            "type": "string"
+          },
+          "households": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Households",
+            "type": "array"
+          },
+          "memberships": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Memberships",
+            "type": "array"
+          },
+          "notification_preferences": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Notification Preferences",
+            "type": "array"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "exported_at",
+          "households",
+          "memberships",
+          "daily_plans",
+          "notification_preferences",
+          "consents"
+        ],
+        "title": "UserDataExportDomain",
         "type": "object"
       },
       "ValidationError": {
@@ -7621,6 +7886,132 @@
         "summary": "Generate Daily Plan",
         "tags": [
           "daily-planner"
+        ]
+      }
+    },
+    "/api/v1/privacy/consents": {
+      "get": {
+        "operationId": "list_consents_api_v1_privacy_consents_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConsentRecordDomain"
+                  },
+                  "title": "Response List Consents Api V1 Privacy Consents Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Consents",
+        "tags": [
+          "privacy"
+        ]
+      },
+      "post": {
+        "operationId": "record_consent_api_v1_privacy_consents_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordConsentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentRecordDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record Consent",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
+    "/api/v1/privacy/erasure": {
+      "post": {
+        "operationId": "request_data_erasure_api_v1_privacy_erasure_post",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyRequestDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Request Data Erasure",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
+    "/api/v1/privacy/export": {
+      "post": {
+        "operationId": "export_user_data_api_v1_privacy_export_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDataExportDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Export User Data",
+        "tags": [
+          "privacy"
         ]
       }
     },

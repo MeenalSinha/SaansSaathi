@@ -92,3 +92,11 @@ export type NotificationPreferencesDomain = S["NotificationPreferencesDomain"];
 export type UpdateNotificationPreferencesRequest = S["UpdateNotificationPreferencesRequest"];
 export type NotificationEventDomain = S["NotificationEventDomain"];
 export type WeeklyReportDomain = S["WeeklyReportDomain"];
+
+export type ConsentType = S["ConsentType"];
+export type ConsentRecordDomain = S["ConsentRecordDomain"];
+export type RecordConsentRequest = S["RecordConsentRequest"];
+export type PrivacyRequestType = S["PrivacyRequestType"];
+export type PrivacyRequestStatus = S["PrivacyRequestStatus"];
+export type PrivacyRequestDomain = S["PrivacyRequestDomain"];
+export type UserDataExportDomain = S["UserDataExportDomain"];

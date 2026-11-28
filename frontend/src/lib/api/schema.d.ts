@@ -871,6 +871,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/privacy/consents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Consents */
+        get: operations["list_consents_api_v1_privacy_consents_get"];
+        put?: never;
+        /** Record Consent */
+        post: operations["record_consent_api_v1_privacy_consents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy/erasure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Data Erasure */
+        post: operations["request_data_erasure_api_v1_privacy_erasure_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Export User Data */
+        post: operations["export_user_data_api_v1_privacy_export_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/recommendations/evaluate": {
         parameters: {
             query?: never;
@@ -1331,6 +1383,38 @@ export interface components {
             trips_per_week: number;
             vehicle_type?: components["schemas"]["VehicleType"] | null;
         };
+        /** ConsentRecordDomain */
+        ConsentRecordDomain: {
+            consent_type: components["schemas"]["ConsentType"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Granted */
+            granted: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Ip Coarse */
+            ip_coarse?: string | null;
+            /** Revoked At */
+            revoked_at?: string | null;
+            /** User Agent */
+            user_agent?: string | null;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /**
+         * ConsentType
+         * @enum {string}
+         */
+        ConsentType: "terms_of_service" | "privacy_policy" | "environmental_research" | "community_visibility";
         /** ConversationDomain */
         ConversationDomain: {
             /**
@@ -2314,6 +2398,42 @@ export interface components {
          * @enum {string}
          */
         PrecisionLevel: "locality" | "coarse_coordinates";
+        /** PrivacyRequestDomain */
+        PrivacyRequestDomain: {
+            /** Completed At */
+            completed_at?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Data Payload */
+            data_payload?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            request_type: components["schemas"]["PrivacyRequestType"];
+            status: components["schemas"]["PrivacyRequestStatus"];
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /**
+         * PrivacyRequestStatus
+         * @enum {string}
+         */
+        PrivacyRequestStatus: "pending" | "processing" | "completed" | "rejected";
+        /**
+         * PrivacyRequestType
+         * @enum {string}
+         */
+        PrivacyRequestType: "export" | "erasure";
         /** ProfileCompletion */
         ProfileCompletion: {
             /** Completed */
@@ -2413,6 +2533,16 @@ export interface components {
             urgency: string;
             /** Version */
             version: string;
+        };
+        /** RecordConsentRequest */
+        RecordConsentRequest: {
+            consent_type: components["schemas"]["ConsentType"];
+            /** Granted */
+            granted: boolean;
+            /** Ip Coarse */
+            ip_coarse?: string | null;
+            /** User Agent */
+            user_agent?: string | null;
         };
         /**
          * ReportCategory
@@ -2640,6 +2770,39 @@ export interface components {
             target_ach?: number | null;
             /** Width M */
             width_m?: number | null;
+        };
+        /** UserDataExportDomain */
+        UserDataExportDomain: {
+            /** Consents */
+            consents: {
+                [key: string]: unknown;
+            }[];
+            /** Daily Plans */
+            daily_plans: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Exported At
+             * Format: date-time
+             */
+            exported_at: string;
+            /** Households */
+            households: {
+                [key: string]: unknown;
+            }[];
+            /** Memberships */
+            memberships: {
+                [key: string]: unknown;
+            }[];
+            /** Notification Preferences */
+            notification_preferences: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -4291,6 +4454,99 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_consents_api_v1_privacy_consents_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentRecordDomain"][];
+                };
+            };
+        };
+    };
+    record_consent_api_v1_privacy_consents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordConsentRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentRecordDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_data_erasure_api_v1_privacy_erasure_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyRequestDomain"];
+                };
+            };
+        };
+    };
+    export_user_data_api_v1_privacy_export_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserDataExportDomain"];
                 };
             };
         };

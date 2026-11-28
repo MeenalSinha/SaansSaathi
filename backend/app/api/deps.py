@@ -28,6 +28,7 @@ from app.services.impact_service import ImpactService
 from app.services.indoor_service import IndoorService
 from app.services.locations import LocationService, SlidingWindowLimiter
 from app.services.notification_service import NotificationService
+from app.services.privacy_service import PrivacyService
 from app.services.weekly_report_service import WeeklyReportService
 
 bearer_scheme = HTTPBearer(auto_error=False, description="Supabase access token (JWT)")
@@ -241,3 +242,13 @@ def get_weekly_report_service(
 
 
 WeeklyReportServiceDep = Annotated[WeeklyReportService, Depends(get_weekly_report_service)]
+
+
+def get_privacy_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+) -> PrivacyService:
+    return PrivacyService(settings, db)
+
+
+PrivacyServiceDep = Annotated[PrivacyService, Depends(get_privacy_service)]

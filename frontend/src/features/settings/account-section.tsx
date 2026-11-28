@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Trash2 } from "lucide-react";
+import { Download, LogOut, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
@@ -22,8 +22,30 @@ export function AccountActions({ email }: { email: string | null }) {
   const [open, setOpen] = React.useState(false);
   const [word, setWord] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  const [exporting, setExporting] = React.useState(false);
   const [signingOut, setSigningOut] = React.useState(false);
   const confirmWord = t("household.danger.confirmWord");
+
+  async function exportData() {
+    setExporting(true);
+    try {
+      const data = await api.exportUserData(client);
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `saanssaathi-export-${new Date().toISOString().substring(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      notify("Your data export is ready and downloading.", "success");
+    } catch (e) {
+      notify(`Export failed: ${describeApiError(e)}`, "danger");
+    } finally {
+      setExporting(false);
+    }
+  }
 
   async function signOut() {
     setSigningOut(true);
@@ -58,10 +80,16 @@ export function AccountActions({ email }: { email: string | null }) {
         <p className="text-sm text-muted">{t("settings.account.email")}</p>
         <p className="font-medium">{email ?? t("common.notProvided")}</p>
       </div>
-      <Button variant="secondary" onClick={signOut} loading={signingOut}>
-        <LogOut className="size-4" aria-hidden="true" />
-        {t("settings.account.signOut")}
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="secondary" onClick={signOut} loading={signingOut}>
+          <LogOut className="size-4" aria-hidden="true" />
+          {t("settings.account.signOut")}
+        </Button>
+        <Button variant="secondary" onClick={exportData} loading={exporting}>
+          <Download className="size-4" aria-hidden="true" />
+          Export My Data (DPDP / GDPR)
+        </Button>
+      </div>
       <div className="border-t border-border pt-5">
         <h3 className="font-sans text-base font-semibold">{t("settings.account.deleteTitle")}</h3>
         <p className="mb-3 mt-1 max-w-prose text-sm text-muted">

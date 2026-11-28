@@ -9,6 +9,7 @@ import type {
   CommunityInitiativeDomain,
   CommunityMembershipDomain,
   CommunityReportDomain,
+  ConsentRecordDomain,
   ConversationDomain,
   CoverageInfo,
   CreateInitiativeRequest,
@@ -41,14 +42,17 @@ import type {
   NotificationPreferencesDomain,
   OptionsOut,
   PledgeInitiativeRequest,
+  PrivacyRequestDomain,
   ReadyOut,
   RecommendationEvaluationRequest,
   RecommendationEvaluationResponse,
+  RecordConsentRequest,
   RoomProfileDomain,
   SourceControlGuidance,
   UpdateActivityStatusRequest,
   UpdateNotificationPreferencesRequest,
   UpdateRoomRequest,
+  UserDataExportDomain,
   WeatherSummary,
   WeeklyReportDomain,
 } from "./types";
@@ -289,4 +293,12 @@ export const api = {
       query: { household_id: householdId, week_start: weekStart },
       signal,
     }),
+  listConsents: (c: ApiClient, signal?: AbortSignal) =>
+    c.request<ConsentRecordDomain[]>("privacy/consents", { signal }),
+  recordConsent: (c: ApiClient, body: RecordConsentRequest) =>
+    c.request<ConsentRecordDomain>("privacy/consents", { method: "POST", body }),
+  exportUserData: (c: ApiClient) =>
+    c.request<UserDataExportDomain>("privacy/export", { method: "POST" }),
+  requestDataErasure: (c: ApiClient) =>
+    c.request<PrivacyRequestDomain>("privacy/erasure", { method: "POST" }),
 };

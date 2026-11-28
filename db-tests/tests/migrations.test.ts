@@ -11,11 +11,13 @@ describe("migrations", () => {
     const t = await db.query<{ tablename: string }>("select tablename from pg_tables where schemaname='public' order by 1");
     expect(t.rows.map((r) => r.tablename)).toEqual([
       "activity_events",
+      "audit_events",
       "community_groups",
       "community_initiatives",
       "community_memberships",
       "community_reports",
       "commute_profiles",
+      "consent_records",
       "conversations",
       "daily_plans",
       "emission_factor_versions",
@@ -31,6 +33,7 @@ describe("migrations", () => {
       "messages",
       "notification_events",
       "notification_preferences",
+      "privacy_requests",
       "recommendation_evaluations",
       "report_moderation_events",
       "room_profiles",
@@ -50,7 +53,7 @@ describe("migrations", () => {
     const db = await freshDb();
     const r = await db.query<{ relname: string; relrowsecurity: boolean; relforcerowsecurity: boolean }>(
       "select relname, relrowsecurity, relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r'");
-    expect(r.rows.length).toBe(26);
+    expect(r.rows.length).toBe(29);
     for (const row of r.rows) {
       expect(row.relrowsecurity, row.relname).toBe(true);
       expect(row.relforcerowsecurity, row.relname).toBe(true);

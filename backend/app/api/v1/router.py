@@ -16,6 +16,7 @@ from app.api.v1.endpoints import (
     meta,
     notifications,
     plans,
+    privacy,
     recommendations,
 )
 
@@ -34,3 +35,4 @@ api_router.include_router(impact.router)
 api_router.include_router(family.router)
 api_router.include_router(community.router)
 api_router.include_router(notifications.router)
+api_router.include_router(privacy.router)

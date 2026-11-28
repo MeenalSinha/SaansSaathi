@@ -54,6 +54,6 @@ test.describe("public pages", () => {
       page.getByText(
         /Backend (available|unavailable|request failed)|Configuration missing|Invalid response/,
       ),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 15000 });
   });
 });

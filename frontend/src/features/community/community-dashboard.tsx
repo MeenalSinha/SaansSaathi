@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type {
   CommunityDashboardSummary,
@@ -31,7 +31,7 @@ export function CommunityDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const loadData = useCallback(async () => {
     try {

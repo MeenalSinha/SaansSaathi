@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Metric } from "@/components/ui/metric";
 import { Spinner } from "@/components/ui/spinner";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type { WeeklyReportDomain } from "@/lib/api/types";
 import { Calendar, CheckCircle2, FileText, ShieldAlert } from "lucide-react";
@@ -33,7 +33,7 @@ export function WeeklyReportView({ householdId, initialReport }: WeeklyReportVie
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const handleFetchReport = useCallback(async () => {
     try {

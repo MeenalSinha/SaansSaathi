@@ -1,0 +1,41 @@
+{
+  "testedAt": "2026-11-28T18:44:36.118Z",
+  "pagesTested": 14,
+  "screenshotsCaptured": 18,
+  "consoleErrors": [
+    {
+      "url": "http://localhost:3000/indoor-air",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "url": "http://localhost:3000/family-protection",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "url": "http://localhost:3000/ai-advisor",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "url": "http://localhost:3000/community",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "networkErrors": [
+    {
+      "url": "http://localhost:8000/api/v1/indoor/rooms",
+      "status": 404
+    },
+    {
+      "url": "http://localhost:8000/api/v1/family/protection",
+      "status": 404
+    },
+    {
+      "url": "http://localhost:8000/api/v1/assistant/conversations",
+      "status": 404
+    },
+    {
+      "url": "http://localhost:8000/api/v1/community/groups",
+      "status": 503
+    }
+  ]
+}

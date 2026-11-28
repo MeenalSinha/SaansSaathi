@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type { NotificationEventDomain, NotificationSeverity } from "@/lib/api/types";
 import { Bell, CheckCheck, ShieldAlert } from "lucide-react";
@@ -29,7 +29,7 @@ export function NotificationInbox({ householdId, initialEvents = [] }: Notificat
   const [selectedSeverity, setSelectedSeverity] = useState<string>("all");
   const [unreadOnly, setUnreadOnly] = useState(false);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const fetchInbox = useCallback(async () => {
     try {

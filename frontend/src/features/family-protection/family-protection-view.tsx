@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type {
   FamilyPreferencesUpdate,
@@ -25,7 +25,7 @@ export function FamilyProtectionView() {
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
   const [isPrefModalOpen, setIsPrefModalOpen] = useState(false);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const loadData = useCallback(async () => {
     try {

@@ -54,7 +54,13 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-5">
+    <form
+      action="#"
+      method="post"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+      className="space-y-5"
+    >
       {notice ? <Alert tone={notice.tone}>{t(notice.key)}</Alert> : null}
       {callbackFailed ? <Alert tone="danger">{t("auth.errors.callbackFailed")}</Alert> : null}
       {formError ? <Alert tone="danger">{formError}</Alert> : null}

@@ -6,7 +6,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { CADRCalculator } from "@/features/indoor-air/cadr-calculator";
 import { SavedRooms } from "@/features/indoor-air/saved-rooms";
 import { SourceControlList } from "@/features/indoor-air/source-control-list";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type { CreateRoomRequest, RoomProfileDomain, SourceControlGuidance } from "@/lib/api/types";
 import { Activity, BookOpen, Calculator, Home } from "lucide-react";
@@ -20,7 +20,7 @@ export default function IndoorAirPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const loadData = useCallback(async () => {
     try {

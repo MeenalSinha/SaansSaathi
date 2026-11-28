@@ -5,7 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { AdvisorChat } from "@/features/ai-advisor/advisor-chat";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type { ConversationDomain, MessageDomain } from "@/lib/api/types";
 import { Bot, MessageSquare, Plus, Trash2 } from "lucide-react";
@@ -18,7 +18,7 @@ export default function AIAdvisorPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const loadConversations = useCallback(async () => {
     try {

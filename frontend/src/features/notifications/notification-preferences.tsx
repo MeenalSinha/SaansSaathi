@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { getBrowserApi } from "@/lib/api/browser";
+import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
 import type {
   MinSeverityLevel,
@@ -27,7 +27,7 @@ export function NotificationPreferences({
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const client = getBrowserApi();
+  const client = useApi();
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();

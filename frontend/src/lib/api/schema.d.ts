@@ -2773,12 +2773,24 @@ export interface components {
         };
         /** UserDataExportDomain */
         UserDataExportDomain: {
+            /** Activity Events */
+            activity_events?: {
+                [key: string]: unknown;
+            }[];
+            /** Community Reports */
+            community_reports?: {
+                [key: string]: unknown;
+            }[];
+            /** Commute Profiles */
+            commute_profiles?: {
+                [key: string]: unknown;
+            }[];
             /** Consents */
-            consents: {
+            consents?: {
                 [key: string]: unknown;
             }[];
             /** Daily Plans */
-            daily_plans: {
+            daily_plans?: {
                 [key: string]: unknown;
             }[];
             /**
@@ -2787,15 +2799,39 @@ export interface components {
              */
             exported_at: string;
             /** Households */
-            households: {
+            households?: {
+                [key: string]: unknown;
+            }[];
+            /** Impact Estimates */
+            impact_estimates?: {
+                [key: string]: unknown;
+            }[];
+            /** Initiative Participations */
+            initiative_participations?: {
                 [key: string]: unknown;
             }[];
             /** Memberships */
-            memberships: {
+            memberships?: {
                 [key: string]: unknown;
             }[];
             /** Notification Preferences */
-            notification_preferences: {
+            notification_preferences?: {
+                [key: string]: unknown;
+            }[];
+            /** Notifications */
+            notifications?: {
+                [key: string]: unknown;
+            }[];
+            /** Privacy Requests */
+            privacy_requests?: {
+                [key: string]: unknown;
+            }[];
+            /** Room Profiles */
+            room_profiles?: {
+                [key: string]: unknown;
+            }[];
+            /** Saved Locations */
+            saved_locations?: {
                 [key: string]: unknown;
             }[];
             /**

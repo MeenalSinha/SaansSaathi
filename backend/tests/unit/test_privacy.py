@@ -62,17 +62,21 @@ async def test_export_user_data(
     settings: Settings, mock_db: AsyncMock, test_user: AuthenticatedUser
 ):
     hh_id = str(uuid4())
-    mock_db.request = AsyncMock(
-        side_effect=[
-            [{"household_id": hh_id, "user_id": str(test_user.id)}],  # memberships
-            [{"id": hh_id, "name": "Delhi Household"}],  # households
-            [{"id": str(uuid4()), "plan_date": "2026-11-28"}],  # daily_plans
-            [{"household_id": hh_id, "email_enabled": True}],  # notification_prefs
-            [{"consent_type": "terms_of_service", "granted": True}],  # consents
-            [{"id": str(uuid4())}],  # privacy_requests insert
-            [{"id": str(uuid4())}],  # audit_events insert
-        ]
-    )
+
+    async def mock_request(method, table, token, **kwargs):
+        if table == "household_memberships":
+            return [{"household_id": hh_id, "user_id": str(test_user.id)}]
+        if table == "households":
+            return [{"id": hh_id, "name": "Delhi Household"}]
+        if table == "daily_plans":
+            return [{"id": str(uuid4()), "plan_date": "2026-11-28"}]
+        if table == "notification_preferences":
+            return [{"household_id": hh_id, "email_enabled": True}]
+        if table == "consent_records":
+            return [{"consent_type": "terms_of_service", "granted": True}]
+        return [{"id": str(uuid4())}]
+
+    mock_db.request = AsyncMock(side_effect=mock_request)
 
     service = PrivacyService(settings, mock_db)
     export = await service.export_user_data(test_user, "test-token")
@@ -81,16 +85,27 @@ async def test_export_user_data(
     assert len(export.households) == 1
     assert export.households[0]["name"] == "Delhi Household"
     assert len(export.consents) == 1
+    assert len(export.daily_plans) == 1
 
 
 @pytest.mark.asyncio
 async def test_request_erasure(
     settings: Settings, mock_db: AsyncMock, test_user: AuthenticatedUser
 ):
+    hh_id = str(uuid4())
+
+    async def mock_request(method, table, token, **kwargs):
+        if table == "household_memberships" and method == "GET":
+            return [{"household_id": hh_id, "user_id": str(test_user.id)}]
+        return [{"id": str(uuid4())}]
+
+    mock_db.request = AsyncMock(side_effect=mock_request)
+
     service = PrivacyService(settings, mock_db)
     req = await service.request_erasure(test_user, "test-token")
 
     assert req.user_id == test_user.id
     assert req.request_type == PrivacyRequestType.ERASURE
-    assert req.status == PrivacyRequestStatus.PENDING
-    assert req.completed_at is None
+    assert req.status == PrivacyRequestStatus.COMPLETED
+    assert req.completed_at is not None
+    assert req.data_payload["erasure_status"] == "completed"

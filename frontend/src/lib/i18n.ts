@@ -4,10 +4,6 @@ import hi from "@messages/hi/common.json";
 export type Locale = "en" | "hi";
 export let ACTIVE_LOCALE: Locale = "en";
 
-export function setLocale(locale: Locale) {
-  ACTIVE_LOCALE = locale;
-}
-
 type Dict = Record<string, unknown>;
 const catalogs: Record<Locale, Dict> = { en: en as unknown as Dict, hi: hi as unknown as Dict };
 
@@ -50,4 +46,19 @@ export function tList<T = string>(key: string, locale: Locale = ACTIVE_LOCALE): 
     }
   }
   return Array.isArray(node) ? (node as T[]) : [];
+}
+
+export const listeners = new Set<(loc: Locale) => void>();
+
+export function setLocale(locale: Locale) {
+  ACTIVE_LOCALE = locale;
+  if (typeof window !== "undefined") {
+    try {
+      document.cookie = `saansaathi_locale=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.lang = locale;
+    } catch {
+      // Storage unavailable in private browsing
+    }
+  }
+  listeners.forEach((fn) => fn(locale));
 }

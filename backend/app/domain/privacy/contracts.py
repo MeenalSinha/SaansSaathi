@@ -74,8 +74,17 @@ class UserDataExportDomain(BaseModel):
 
     user_id: UUID
     exported_at: datetime
-    households: list[dict[str, Any]]
-    memberships: list[dict[str, Any]]
-    daily_plans: list[dict[str, Any]]
-    notification_preferences: list[dict[str, Any]]
-    consents: list[dict[str, Any]]
+    households: list[dict[str, Any]] = Field(default_factory=list)
+    memberships: list[dict[str, Any]] = Field(default_factory=list)
+    saved_locations: list[dict[str, Any]] = Field(default_factory=list)
+    commute_profiles: list[dict[str, Any]] = Field(default_factory=list)
+    room_profiles: list[dict[str, Any]] = Field(default_factory=list)
+    daily_plans: list[dict[str, Any]] = Field(default_factory=list)
+    activity_events: list[dict[str, Any]] = Field(default_factory=list)
+    impact_estimates: list[dict[str, Any]] = Field(default_factory=list)
+    community_reports: list[dict[str, Any]] = Field(default_factory=list)
+    initiative_participations: list[dict[str, Any]] = Field(default_factory=list)
+    notification_preferences: list[dict[str, Any]] = Field(default_factory=list)
+    notifications: list[dict[str, Any]] = Field(default_factory=list)
+    consents: list[dict[str, Any]] = Field(default_factory=list)
+    privacy_requests: list[dict[str, Any]] = Field(default_factory=list)

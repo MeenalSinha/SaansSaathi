@@ -176,12 +176,41 @@ class NotificationService:
         )
         if prefs_rows:
             r = prefs_rows[0]
+
+            # 1. Check if in-app notifications are enabled in preferences
+            if not bool(r.get("in_app_enabled", True)):
+                logger.info(
+                    "In-app notifications disabled by user preferences for household %s.",
+                    household_id,
+                )
+                return None
+
+            # 2. Check minimum severity threshold
+            pref_min_sev = str(r.get("min_severity_level", "moderate")).lower()
+            severity_order = {
+                NotificationSeverity.INFO: 0,
+                NotificationSeverity.WARNING: 1,
+                NotificationSeverity.CRITICAL: 2,
+            }
+            min_order = {
+                "moderate": 0,
+                "poor": 1,
+                "severe": 2,
+            }.get(pref_min_sev, 0)
+            if severity_order.get(severity, 0) < min_order:
+                logger.info(
+                    "Notification %s suppressed by min_severity_level (%s) threshold.",
+                    event_type,
+                    pref_min_sev,
+                )
+                return None
+
+            # 3. Check quiet hours suppression
             start = time.fromisoformat(r["quiet_hours_start"])
             end = time.fromisoformat(r["quiet_hours_end"])
-            allow_override = r["allow_severe_overrides"]
+            allow_override = bool(r.get("allow_severe_overrides", True))
             in_quiet = self.is_in_quiet_hours(now.time(), start, end)
 
-            # Check quiet hours suppression
             if in_quiet and not (severity == NotificationSeverity.CRITICAL and allow_override):
                 logger.info(
                     "Notification %s for household %s suppressed by quiet hours.",
@@ -190,8 +219,9 @@ class NotificationService:
                 )
                 return None
 
-        # Anti-fatigue 4-hour deduplication
-        cooldown_cutoff = (now - timedelta(hours=4)).isoformat()
+        # Anti-fatigue cooldown (default 4 hours, configurable)
+        cooldown_hours = getattr(self._settings, "notification_cooldown_hours", 4)
+        cooldown_cutoff = (now - timedelta(hours=cooldown_hours)).isoformat()
         recent = await self._db.request(
             "GET",
             "notification_events",

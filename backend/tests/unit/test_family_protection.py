@@ -1,15 +1,36 @@
 from __future__ import annotations
 
 from datetime import datetime
+from unittest.mock import AsyncMock, MagicMock
+from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+import pytest
+from app.core.config import Settings
+from app.core.security import AuthenticatedUser
 from app.domain.family.contracts import (
     FamilyPriority,
     FamilyProtectionSummary,
     FamilyRecommendationCard,
     TargetGroup,
 )
-from app.schemas.household import MemberGroups
+from app.domain.vocab import DistanceUnit, MemberRole, PrecisionLevel, TemperatureUnit
+from app.schemas.environment import (
+    AQISummary,
+    DataFreshness,
+    EnvironmentalSummaryResponse,
+    PollutantCard,
+)
+from app.schemas.household import (
+    ActivityPreferences,
+    HouseholdOut,
+    LocationOut,
+    MemberGroups,
+    ProfileCompletion,
+    UnitPreferences,
+)
+from app.services.decision_engine import DecisionEngine
+from app.services.family_service import FamilyProtectionService
 
 
 def test_family_recommendation_card_schema() -> None:
@@ -71,3 +92,167 @@ def test_family_protection_summary_contract() -> None:
     assert summary.aqi == 220
     assert summary.conservative_guidance_active is True
     assert len(summary.today_priorities) == 3
+
+
+@pytest.mark.anyio
+async def test_missing_pm25_does_not_substitute_fabricated_value() -> None:
+    """Verify that when real-time PM2.5 is unavailable (None), no fabricated 50.0 is used."""
+    settings = Settings()
+    db = MagicMock()
+    hh_service = MagicMock()
+    hh_repo = MagicMock()
+    env_service = MagicMock()
+    decision_engine = DecisionEngine()
+
+    hid = uuid4()
+    user = AuthenticatedUser(id=uuid4(), email="family@test.com", access_token="token")
+
+    hh_mock = HouseholdOut(
+        id=hid,
+        display_name="Test Household",
+        timezone="Asia/Kolkata",
+        role=MemberRole.OWNER,
+        created_at=datetime.now(ZoneInfo("Asia/Kolkata")),
+        updated_at=datetime.now(ZoneInfo("Asia/Kolkata")),
+        member_groups=MemberGroups(adults=2, children=1, older_adults=1),
+        activity_preferences=ActivityPreferences(),
+        monthly_budget_inr=5000,
+        preferred_language="en",
+        unit_preferences=UnitPreferences(
+            temperature=TemperatureUnit.CELSIUS, distance=DistanceUnit.KM
+        ),
+        commute=None,
+        location=LocationOut(
+            id=uuid4(),
+            label="Home",
+            locality="Sector 62",
+            city="Noida",
+            region="Uttar Pradesh",
+            country_code="IN",
+            latitude_rounded=28.62,
+            longitude_rounded=77.36,
+            precision_level=PrecisionLevel.LOCALITY,
+            is_primary=True,
+            updated_at=datetime.now(ZoneInfo("Asia/Kolkata")),
+        ),
+        completion=ProfileCompletion(percent=100, completed=[], missing=[]),
+    )
+
+    hh_service.get_household = AsyncMock(return_value=hh_mock)
+    db.request = AsyncMock(return_value=[{"conservative_guidance": False}])
+
+    summary_mock = EnvironmentalSummaryResponse(
+        city="Noida",
+        aqi=AQISummary(aqi=150, category="Moderate", dominant_pollutant="PM10"),
+        pollutants=[
+            PollutantCard(
+                key="pm10",
+                display_name="PM10",
+                value=150.0,
+                unit="µg/m³",
+                category="Moderate",
+                source="cpcb",
+                sub_index=150,
+            )
+        ],
+        weather=None,
+        freshness=DataFreshness(),
+    )
+    env_service.get_summary = AsyncMock(return_value=summary_mock)
+    env_service.get_forecast = AsyncMock(return_value=([], None))
+
+    service = FamilyProtectionService(
+        settings, db, hh_service, hh_repo, env_service, decision_engine
+    )
+    result = await service.get_family_protection(user, "token", str(hid))
+
+    # PM2.5 MUST be None, not 50.0!
+    assert result.pm25 is None
+    # Prioritizes honest insufficient data message
+    assert any("temporarily unavailable" in p for p in result.today_priorities)
+    # Children and older adult outdoor exertion recommendations requiring PM2.5 are suppressed
+    assert len(result.group_recommendations[TargetGroup.children.value]) == 0
+    assert len(result.group_recommendations[TargetGroup.older_adults.value]) == 0
+    # Core baseline indoor source control is preserved
+    gen_cards = result.group_recommendations[TargetGroup.general_household.value]
+    assert len(gen_cards) == 1
+    assert "Indoor Source Control" in gen_cards[0].title
+    assert "unavailable" in gen_cards[0].current_metric_summary
+
+
+@pytest.mark.anyio
+async def test_zero_pm25_preserved_as_valid_measurement() -> None:
+    """Verify that a valid zero reading (0.0) is not treated as missing and recommends natural ventilation."""
+    settings = Settings()
+    db = MagicMock()
+    hh_service = MagicMock()
+    hh_repo = MagicMock()
+    env_service = MagicMock()
+    decision_engine = DecisionEngine()
+
+    hid = uuid4()
+    user = AuthenticatedUser(id=uuid4(), email="clean@test.com", access_token="token")
+
+    hh_mock = HouseholdOut(
+        id=hid,
+        display_name="Clean Air Household",
+        timezone="Asia/Kolkata",
+        role=MemberRole.OWNER,
+        created_at=datetime.now(ZoneInfo("Asia/Kolkata")),
+        updated_at=datetime.now(ZoneInfo("Asia/Kolkata")),
+        member_groups=MemberGroups(adults=2, children=1, older_adults=1),
+        activity_preferences=ActivityPreferences(),
+        monthly_budget_inr=5000,
+        preferred_language="en",
+        unit_preferences=UnitPreferences(
+            temperature=TemperatureUnit.CELSIUS, distance=DistanceUnit.KM
+        ),
+        commute=None,
+        location=LocationOut(
+            id=uuid4(),
+            label="Home",
+            locality="Sector 62",
+            city="Noida",
+            region="Uttar Pradesh",
+            country_code="IN",
+            latitude_rounded=28.62,
+            longitude_rounded=77.36,
+            precision_level=PrecisionLevel.LOCALITY,
+            is_primary=True,
+            updated_at=datetime.now(ZoneInfo("Asia/Kolkata")),
+        ),
+        completion=ProfileCompletion(percent=100, completed=[], missing=[]),
+    )
+
+    hh_service.get_household = AsyncMock(return_value=hh_mock)
+    db.request = AsyncMock(return_value=[{"conservative_guidance": False}])
+
+    summary_mock = EnvironmentalSummaryResponse(
+        city="Noida",
+        aqi=AQISummary(aqi=10, category="Good", dominant_pollutant="PM2.5"),
+        pollutants=[
+            PollutantCard(
+                key="pm2_5",
+                display_name="PM2.5",
+                value=0.0,
+                unit="µg/m³",
+                category="Good",
+                source="cpcb",
+                sub_index=10,
+            )
+        ],
+        weather=None,
+        freshness=DataFreshness(),
+    )
+    env_service.get_summary = AsyncMock(return_value=summary_mock)
+    env_service.get_forecast = AsyncMock(return_value=([], None))
+
+    service = FamilyProtectionService(
+        settings, db, hh_service, hh_repo, env_service, decision_engine
+    )
+    result = await service.get_family_protection(user, "token", str(hid))
+
+    assert result.pm25 == 0.0
+    gen_cards = result.group_recommendations[TargetGroup.general_household.value]
+    # In clean air (<= 60 µg/m³), natural ventilation flush is recommended
+    assert any("Natural Cross-Ventilation Flush" in c.title for c in gen_cards)

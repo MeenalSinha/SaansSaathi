@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ApiError } from "@/lib/api/client";
 import { useApi } from "@/lib/api/browser";
 import { api } from "@/lib/api/endpoints";
@@ -79,6 +80,11 @@ export function AccountActions({ email }: { email: string | null }) {
       <div>
         <p className="text-sm text-muted">{t("settings.account.email")}</p>
         <p className="font-medium">{email ?? t("common.notProvided")}</p>
+      </div>
+      <div className="rounded-lg border border-border bg-surface-subtle/50 p-4">
+        <h3 className="font-sans text-sm font-semibold mb-1">{t("settings.language.title")}</h3>
+        <p className="text-xs text-muted mb-3">{t("common.selectLanguage")}</p>
+        <LanguageSwitcher />
       </div>
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary" onClick={signOut} loading={signingOut}>

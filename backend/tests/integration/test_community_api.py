@@ -200,6 +200,22 @@ async def test_pledge_initiative_success(
     token = make_token(USER)
     headers = {"Authorization": f"Bearer {token}"}
 
+    # Mock initiative lookup and membership verification
+    mock_api.get(url__startswith=f"{REST}/community_initiatives").respond(
+        200, json=[{"id": INITIATIVE_ID, "group_id": GROUP_ID}]
+    )
+    membership_row = {
+        "id": str(uuid.uuid4()),
+        "group_id": GROUP_ID,
+        "user_id": USER,
+        "household_id": None,
+        "role": "member",
+        "joined_at": "2026-11-28T06:00:00+00:00",
+    }
+    mock_api.get(url__startswith=f"{REST}/community_memberships").respond(
+        200, json=[membership_row]
+    )
+
     participation_row = {
         "id": str(uuid.uuid4()),
         "initiative_id": INITIATIVE_ID,
@@ -216,3 +232,45 @@ async def test_pledge_initiative_success(
     data = resp.json()
     assert data["status"] == "pledged"
     assert data["initiative_id"] == INITIATIVE_ID
+
+
+async def test_create_report_rate_limiting_enforced(
+    client: httpx.AsyncClient, make_token: Callable[..., str], mock_api: respx.MockRouter
+) -> None:
+    token = make_token(USER)
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Simulate 3 existing reports in the last 15 minutes
+    mock_api.get(url__startswith=f"{REST}/community_reports").respond(
+        200, json=[{"id": str(uuid.uuid4())}, {"id": str(uuid.uuid4())}, {"id": str(uuid.uuid4())}]
+    )
+
+    payload = {
+        "group_id": GROUP_ID,
+        "category": "waste_burning",
+        "coarse_locality": "Near Community Center, Mayur Vihar",
+        "description": "Visible smoke near park boundary.",
+        "severity": "medium",
+    }
+    resp = await client.post("/api/v1/community/reports", json=payload, headers=headers)
+    assert resp.status_code == 422
+    assert "Submission limit reached" in resp.json()["error"]["message"]
+
+
+async def test_create_report_rejects_contact_details_for_privacy(
+    client: httpx.AsyncClient, make_token: Callable[..., str]
+) -> None:
+    token = make_token(USER)
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Payload with phone number
+    payload = {
+        "group_id": GROUP_ID,
+        "category": "waste_burning",
+        "coarse_locality": "Anand Vihar ISBT",
+        "description": "Call me at 9876543210 for details.",
+        "severity": "high",
+    }
+    resp = await client.post("/api/v1/community/reports", json=payload, headers=headers)
+    assert resp.status_code == 422
+    assert "Personal contact details" in resp.json()["error"]["message"]

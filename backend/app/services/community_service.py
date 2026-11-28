@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
@@ -47,11 +47,16 @@ from app.integrations.supabase_rest import SupabaseRest
 
 logger = logging.getLogger("app.community_service")
 
-# Regex to detect precise house/door/flat numbers in coarse locality
+# Regex to detect precise house/door/flat/plot numbers in coarse locality or description
 PRECISE_ADDRESS_PATTERN = re.compile(
-    r"\b(flat\s*(?:no|num|#)?\s*\d+[a-z]?|house\s*(?:no|num|#)?\s*\d+[a-z]?|door\s*(?:no|num|#)?\s*\d+[a-z]?|apt\s*(?:no|num|#)?\s*\d+[a-z]?|h\.?\s*no\.?\s*\d+[a-z]?)\b",
+    r"\b(flat\s*(?:no|num|#)?\s*[-/A-Za-z0-9]+|house\s*(?:no|num|#)?\s*[-/A-Za-z0-9]+|"
+    r"door\s*(?:no|num|#)?\s*[-/A-Za-z0-9]+|apt\s*(?:no|num|#)?\s*[-/A-Za-z0-9]+|"
+    r"plot\s*(?:no|num|#)?\s*[-/A-Za-z0-9]+|tower\s*[a-z0-9]+|block\s*[a-z0-9]+|"
+    r"h\.?\s*no\.?\s*[-/A-Za-z0-9]+)\b",
     re.IGNORECASE,
 )
+PHONE_NUMBER_PATTERN = re.compile(r"\b(?:\+91[\-\s]?)?[6-9]\d{9}\b")
+EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b")
 
 
 class CommunityService:
@@ -62,6 +67,24 @@ class CommunityService:
     def _now_iso(self) -> str:
         tz = ZoneInfo(self._settings.default_timezone)
         return datetime.now(tz).isoformat()
+
+    async def _verify_household_membership(
+        self, user: AuthenticatedUser, token: str, household_id: UUID
+    ) -> None:
+        """Verifies that the user actually belongs to the claimed household."""
+        rows = await self._db.request(
+            "GET",
+            "household_memberships",
+            token,
+            params={
+                "household_id": f"eq.{household_id}",
+                "user_id": f"eq.{user.id}",
+                "select": "role",
+                "limit": "1",
+            },
+        )
+        if not rows:
+            raise AuthorizationError("You are not a verified member of this household.")
 
     # -------------------------------------------------------------------------
     # Groups
@@ -140,6 +163,9 @@ class CommunityService:
         group_id: UUID,
         household_id: UUID | None = None,
     ) -> CommunityMembershipDomain:
+        if household_id:
+            await self._verify_household_membership(user, token, household_id)
+
         now_iso = self._now_iso()
         payload = {
             "group_id": str(group_id),
@@ -195,23 +221,41 @@ class CommunityService:
     async def create_report(
         self, user: AuthenticatedUser, token: str, req: CreateReportRequest
     ) -> CommunityReportDomain:
-        # 1. Privacy preservation: check for exact house/door numbers
-        if PRECISE_ADDRESS_PATTERN.search(req.coarse_locality):
+        if req.household_id:
+            await self._verify_household_membership(user, token, req.household_id)
+
+        # 1. Privacy preservation: check for exact door numbers, phones, or emails
+        content_to_check = f"{req.coarse_locality} {req.description}"
+        if (
+            PRECISE_ADDRESS_PATTERN.search(content_to_check)
+            or PHONE_NUMBER_PATTERN.search(content_to_check)
+            or EMAIL_PATTERN.search(content_to_check)
+        ):
             raise ValidationFailedError(
                 "Precise street or house numbers are prohibited to protect resident privacy. "
+                "Personal contact details (phone, email) and door-level numbers are not permitted. "
                 "Please describe the general neighbourhood, landmark, or intersection instead."
             )
 
-        # 2. Anti-abuse rate limiting: check recent reports by user
+        # 2. Anti-abuse rate limiting: check recent reports by user within last 15 minutes
+        tz = ZoneInfo(self._settings.default_timezone)
+        fifteen_mins_ago = (datetime.now(tz) - timedelta(minutes=15)).isoformat()
         recent_rows = await self._db.request(
             "GET",
             "community_reports",
             token,
-            params={"user_id": f"eq.{user.id}", "select": "id", "limit": "6"},
+            params={
+                "user_id": f"eq.{user.id}",
+                "created_at": f"gte.{fifteen_mins_ago}",
+                "select": "id",
+                "limit": "4",
+            },
         )
-        if recent_rows and len(recent_rows) >= 5:
-            # Check timestamp of 5th recent
-            pass  # Rate limit safety gate
+        if recent_rows and len(recent_rows) >= 3:
+            raise ValidationFailedError(
+                "Submission limit reached. To prevent abuse and false alarms, "
+                "users are limited to 3 reports per 15 minutes."
+            )
 
         # 3. Create report with status defaulting to pending_review
         now_iso = self._now_iso()
@@ -307,6 +351,13 @@ class CommunityService:
         membership = await self.get_membership(user, token, group_id)
         if not membership or membership.role not in (CommunityRole.MODERATOR, CommunityRole.ADMIN):
             raise AuthorizationError("Moderator or administrator privileges required to moderate.")
+
+        # Validate status transition
+        current_status = r.get("status")
+        if current_status not in (ReportStatus.PENDING_REVIEW.value, ReportStatus.FLAGGED.value):
+            raise ValidationFailedError(
+                f"Report cannot be moderated from its current status '{current_status}'."
+            )
 
         new_status = {
             "approve": ReportStatus.APPROVED.value,
@@ -444,6 +495,25 @@ class CommunityService:
     async def pledge_initiative(
         self, user: AuthenticatedUser, token: str, req: PledgeInitiativeRequest
     ) -> InitiativeParticipationDomain:
+        if req.household_id:
+            await self._verify_household_membership(user, token, req.household_id)
+
+        # Verify initiative exists and belongs to a community the user has joined
+        init_rows = await self._db.request(
+            "GET",
+            "community_initiatives",
+            token,
+            params={"id": f"eq.{req.initiative_id}", "select": "id,group_id", "limit": "1"},
+        )
+        if not init_rows:
+            raise NotFoundError(f"Initiative {req.initiative_id} not found.")
+        group_id = UUID(init_rows[0]["group_id"])
+        membership = await self.get_membership(user, token, group_id)
+        if not membership:
+            raise AuthorizationError(
+                "You must join this community collective before pledging to its initiatives."
+            )
+
         now_iso = self._now_iso()
         payload = {
             "initiative_id": str(req.initiative_id),

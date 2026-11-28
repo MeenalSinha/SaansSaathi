@@ -32,7 +32,11 @@
     "showPassword": "पासवर्ड दिखाएं",
     "hidePassword": "पासवर्ड छुपाएं",
     "increase": "{label} बढ़ाएं",
-    "decrease": "{label} घटाएं"
+    "decrease": "{label} घटाएं",
+    "selectLanguage": "भाषा चुनें",
+    "language": "भाषा",
+    "english": "English",
+    "hindi": "हिन्दी"
   },
   "nav": {
     "groups": {

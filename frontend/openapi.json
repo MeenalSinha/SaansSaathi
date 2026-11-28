@@ -5002,6 +5002,30 @@
       "UserDataExportDomain": {
         "additionalProperties": false,
         "properties": {
+          "activity_events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Activity Events",
+            "type": "array"
+          },
+          "community_reports": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Community Reports",
+            "type": "array"
+          },
+          "commute_profiles": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Commute Profiles",
+            "type": "array"
+          },
           "consents": {
             "items": {
               "additionalProperties": true,
@@ -5031,6 +5055,22 @@
             "title": "Households",
             "type": "array"
           },
+          "impact_estimates": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Impact Estimates",
+            "type": "array"
+          },
+          "initiative_participations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Initiative Participations",
+            "type": "array"
+          },
           "memberships": {
             "items": {
               "additionalProperties": true,
@@ -5047,6 +5087,38 @@
             "title": "Notification Preferences",
             "type": "array"
           },
+          "notifications": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Notifications",
+            "type": "array"
+          },
+          "privacy_requests": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Privacy Requests",
+            "type": "array"
+          },
+          "room_profiles": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Room Profiles",
+            "type": "array"
+          },
+          "saved_locations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Saved Locations",
+            "type": "array"
+          },
           "user_id": {
             "format": "uuid",
             "title": "User Id",
@@ -5055,12 +5127,7 @@
         },
         "required": [
           "user_id",
-          "exported_at",
-          "households",
-          "memberships",
-          "daily_plans",
-          "notification_preferences",
-          "consents"
+          "exported_at"
         ],
         "title": "UserDataExportDomain",
         "type": "object"

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { t } from "@/lib/i18n";
+import { LanguageSwitcher } from "./language-switcher";
 import { NavList } from "./nav-list";
 
 export function AppShell({ email, children }: { email: string | null; children: React.ReactNode }) {
@@ -68,6 +69,7 @@ export function AppShell({ email, children }: { email: string | null; children: 
             <BrandMark />
           </Link>
           <div className="ml-auto flex items-center gap-3">
+            <LanguageSwitcher />
             <Link
               href="/notifications"
               className="relative rounded-md p-2 text-muted hover:bg-surface-subtle hover:text-foreground transition-colors"

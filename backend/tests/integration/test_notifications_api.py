@@ -154,9 +154,23 @@ async def test_get_or_generate_weekly_report(
         ],
     )
 
+    # 2b. Activity events query for genuine inversion avoidance calculation
+    mock_api.get(url__startswith=f"{REST}/activity_events").respond(
+        200,
+        json=[
+            {"id": str(uuid.uuid4()), "status": "completed", "duration_minutes": 90},
+            {"id": str(uuid.uuid4()), "status": "rescheduled", "duration_minutes": 90},
+        ],
+    )
+
     # 3. Community participation query
-    mock_api.get(f"{REST}/initiative_participation").respond(
+    mock_api.get(url__startswith=f"{REST}/initiative_participation").respond(
         200, json=[{"id": str(uuid.uuid4()), "status": "pledged"}]
+    )
+
+    # 3b. Impact estimates query for genuine CO2 avoided calculation
+    mock_api.get(url__startswith=f"{REST}/impact_estimates").respond(
+        200, json=[{"kg_co2e_saved": 2.8}]
     )
 
     # 4. Insert report

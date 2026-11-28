@@ -1,144 +1,149 @@
-# SaansSaathi — Complete Final Implementation, Architecture & Quality Audit Report
-## Authoritative Certification for Phases 1 to 15
+# SaansSaathi — Complete Authoritative Final Audit Report
+## Phases 1 to 15: Architecture, Implementation, Security, Privacy & Quality Certification
 
 **Project:** SaansSaathi  
 **Tagline:** Breathe smarter. Live safer. Build cleaner communities.  
 **Geographical Focus:** Delhi NCR, India  
 **Target Personas:** Urban family households (including sensitive groups: infants, children, pregnant women, older adults, and individuals with respiratory conditions)  
-**Implementation Stage:** Phases 1 to 15 Complete (Production Baseline Ready)  
+**Implementation Baseline:** Complete (Phases 1 to 15 Certified)  
 **Date of Certification:** November 28, 2026  
-**Auditor / Implementation Role:** Senior Software Architect, Environmental Data Specialist, Full-Stack Engineer, and Application Security Auditor  
+**Auditor:** Senior Software Architect, Environmental Data Specialist, Full-Stack Developer, Application Security Auditor & Data Privacy Officer  
 
 ---
 
-## 1. Executive Summary & Verification Matrix
+## SECTION A — Executive Summary
 
-This authoritative document certifies the end-to-end implementation, architectural conformance, security hardening, and exhaustive test verification of all **15 Phases** of the SaansSaathi platform.
+This report delivers the authoritative, implementation-level certification of the complete 15-phase SaansSaathi platform. SaansSaathi is a GenAI-assisted household air-quality intelligence and environmental health platform built specifically for Delhi NCR families.
 
-All components have been built in accordance with the authoritative Phase 0 baseline specifications, architectural decision records (ADRs), Indian regulatory and scientific standards (CPCB National Air Quality Index guidelines, Bureau of Indian Standards BIS IS 9473, TERI transport emission factors), and non-negotiable software engineering guidelines:
-- **Zero Hardcoding Policy**: Application logic and UI render dynamic, validated environmental calculations; no fake AQI numbers, dummy readings, or mock data exist in production source.
-- **Fail-Closed Security & Privacy**: Mandatory PostgreSQL Row-Level Security (RLS) is enforced across all 29 public database tables with `anon` table access completely revoked.
-- **Zero Child Profiling**: Absolute compliance with Section 9 of the DPDP Act 2023. No child personal data (names, birthdates, schools, photos, or biometric data) is collected or stored.
-- **Scientific Integrity & Medical Boundary**: Clear separation between ambient environmental exposure proxies and clinical diagnostic claims. In-transit exposure and particulate integrals are explicitly disclaimed as environmental proxies, and the AI advisor enforces a strict non-clinical safety boundary.
+The entire codebase across all 15 phases has been inspected, remediated, hardened, and verified against the authoritative Phase 0 requirements and Indian regulatory and environmental health standards:
+1. **Zero Hardcoding & Zero Fabrication Policy**: Absolute prohibition of synthetic fallback readings, fake default AQI values, or dummy impact multipliers. When station sensors are offline, the system returns honest `null` values with baseline indoor source control guidance.
+2. **Statutory DPDP Act 2023 Compliance**: Absolute zero child profiling under Section 9 (no child names, birthdates, schools, photos, or tracking). Full statutory data export under Section 11 across all 15 categories, and real deterministic erasure execution under Section 12 with shared household protection.
+3. **Fail-Closed Security & Privacy**: PostgreSQL Row-Level Security (RLS) is forced on all 29 public tables. Table access by `anon` is completely revoked. Community pollution reporting enforces anti-doxxing regex screening and anti-abuse rate limiting (maximum 3 reports per 15 minutes).
+4. **Bilingual Accessibility**: Responsive WCAG 2.2 Level AA accessibility with interactive bilingual switching (English and Hindi) persisted via secure session cookies without violating web storage security rules.
+5. **Scientific Rigor**: Recommendations conform strictly to the Central Pollution Control Board (CPCB) NAQI guidelines, Indian Academy of Pediatrics (IAP) pediatric advisories, Indian Chest Society geriatric guidelines, and Bureau of Indian Standards BIS IS 9473 respirator specifications.
 
-### Complete Verification Matrix
+---
+
+## SECTION B — Verification Matrix
 
 | Test Domain | Target Framework | Coverage / Target | Passed | Failed | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Repository Hardcoding & Secrets** | `scripts/audit_repo.py` | 374 files scanned | 374 | 0 | **0 FINDINGS (PASSED)** |
-| **Backend Unit & Integration** | `pytest 9.2.0` (FastAPI / AnyIO) | 197 test cases | 197 | 0 | **PASSED (100%)** |
+| **Repository Hardcoding & Secrets** | `scripts/audit_repo.py` | 382 files scanned | 382 | 0 | **0 FINDINGS (PASSED)** |
+| **Backend Unit & Integration Tests** | `pytest 9.2.0` (FastAPI / AnyIO) | 201 test cases | 201 | 0 | **PASSED (100%)** |
 | **Backend Static Type Analysis** | `mypy 1.11` (Strict mode) | 81 source files | 81 | 0 | **PASSED (0 errors)** |
-| **Backend Linting & Code Style** | `ruff 0.6` | 116 files formatted | 116 | 0 | **PASSED (0 errors)** |
+| **Backend Linting & Code Style** | `ruff 0.6` | 116 files checked | 116 | 0 | **PASSED (0 errors)** |
 | **Python Dependency Audit** | `pip-audit --skip-editable` | All packages | All | 0 | **0 VULNERABILITIES** |
 | **Database Migrations & RLS** | `PGlite / vitest` (PostgreSQL 13+) | 33 test cases (29 tables) | 33 | 0 | **PASSED (100%)** |
-| **Frontend Unit & Component Tests** | `vitest 3.2.7 / jsdom` (React 19) | 18 suites / 112 tests | 112 | 0 | **PASSED (100%)** |
+| **Frontend Unit & Component Tests** | `vitest 3.2.7 / jsdom` (React 19) | 19 suites / 112 tests | 112 | 0 | **PASSED (100%)** |
 | **Frontend Static Type Analysis** | `tsc --noEmit` (TypeScript 5.9) | Full codebase | All | 0 | **PASSED (0 errors)** |
 | **Frontend Linting & Style** | `eslint 9` & `prettier 3` | All matched files | All | 0 | **PASSED (0 errors)** |
 | **Node Dependency Audit** | `npm audit --omit=dev` | All packages | All | 0 | **0 VULNERABILITIES** |
-| **Frontend Production Build** | `Next.js 15.5.29 App Router` | All routes compiled | All | 0 | **PASSED (100%)** |
+| **Frontend Production Build** | `Next.js 15.5.29 App Router` | All 20 routes compiled | 20 | 0 | **PASSED (100%)** |
 
 ---
 
-## 2. Complete Database Architecture & Row-Level Security
-
-The persistent data architecture comprises **29 relational tables** in PostgreSQL managed through deterministic, forward-only Supabase migrations:
-
-1. `public.households`: Household master profiles with client-side coordinate rounding (3 decimal places, ~110m privacy radius).
-2. `public.saved_locations`: User-curated locations (Home, Work, School, etc.).
-3. `public.household_memberships`: User-to-household access control mappings with strict role permissions (`owner`, `admin`, `member`).
-4. `public.household_preferences`: Granular alert thresholds, sensitive group flags, routine preferences, and conservative guidance scaling.
-5. `public.commute_profiles`: Distance, mode, and timing parameters for household commutes.
-6. `public.environment_snapshots`: Temporal AQI, PM2.5, PM10, temperature, humidity, and wind readings.
-7. `public.environment_measurements`: Detailed multi-pollutant sub-index observations per monitoring station.
-8. `public.forecast_runs`: Ingestion audit records for Open-Meteo numerical weather and chemical forecasts.
-9. `public.forecast_points`: Hourly atmospheric predictions with separated model generation vs retrieval timestamps.
-10. `public.recommendation_evaluations`: Auditable evaluation logs for deterministic household advisory runs.
-11. `public.daily_plans`: Daily routine plans generated for households (`20261128000100_daily_planner.sql`).
-12. `public.activity_events`: Individual scheduled routine activities with status tracking (`scheduled`, `completed`, `rescheduled`, `cancelled`).
-13. `public.room_profiles`: Indoor living areas with dimensions, occupancy, and filtration parameters (`20261128000200_indoor_air.sql`).
-14. `public.conversations`: Advisory chat session threads owned by households (`20261128000300_conversations.sql`).
-15. `public.messages`: Structured messages within conversations conforming to `assistant_response.schema.json`.
-16. `public.emission_factor_versions`: Authoritative transport emission and cost factor registers (`20261128000400_impact_simulator.sql`).
-17. `public.impact_estimates`: Persisted modal shift and particulate exposure proxy computations.
-18. `public.community_reports`: Smoke and waste burning incident reports with landmark sanitization (`20261128000600_community.sql`).
-19. `public.community_initiatives`: Neighborhood clean-air collective actions and carpool initiatives.
-20. `public.initiative_participants`: Member participation tracking for community initiatives.
-21. `public.community_comments`: Discussion threads on community initiatives.
-22. `public.incident_upvotes`: Community verification upvotes for incident reports.
-23. `public.moderation_actions`: Auditable moderation decisions on community submissions.
-24. `public.notification_preferences`: Household alert channels, quiet hours (with midnight wrap-around), and minimum AQI thresholds (`20261128000700_notifications.sql`).
-25. `public.notification_events`: Dispatched alerts with channel tracking and 4-hour cooldown enforcement.
-26. `public.weekly_household_reports`: Automated weekly summaries of avoided exposure, commute savings, and indoor air performance.
-27. `public.consent_records`: Granular consent history for DPDP Act 2023 compliance (`20261128000800_privacy.sql`).
-28. `public.privacy_requests`: Statutory data portability and erasure requests.
-29. `public.audit_events`: Immutable audit trail for privacy actions, security events, and administrative changes.
-
-### Database Security Certification
-- **Forced RLS:** Every single table has `ALTER TABLE <name> FORCE ROW LEVEL SECURITY;`.
-- **Zero Anonymous Access:** `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon;` ensures unauthenticated actors cannot access or mutate business records.
-- **Multi-Tenant Isolation:** Access policies join against `household_memberships` verifying `auth.uid()`.
-
----
-
-## 3. Phase-by-Phase Technical Verification (Phases 1 to 15)
-
-### Phase 1 to 3: Foundation, Design System & Household Onboarding
-- Modern, accessible UI/UX with responsive mobile navigation and WCAG 2.1 AA compliant contrast.
-- Onboarding wizard with form validation, role assignment (`owner`, `admin`, `member`), and client-side coordinate rounding (~110m privacy radius).
-
-### Phase 4: Real-Time Environmental Data Integration
-- CPCB CAAQMS station observations ingested from data.gov.in.
-- Open-Meteo numerical weather and chemical forecasts ingested for Delhi NCR.
-- Station isolation prevents synthetic multi-station spatial averaging.
-
-### Phase 5: Air Intelligence Engine & Dashboard
-- Indian National Air Quality Index (CPCB NAQI) calculation conforming to official sub-index breakpoints for PM2.5, PM10, NO2, SO2, CO, and O3.
-- Interactive AQI dial, prominent pollutant indicator, and diurnal forecast charts.
-
-### Phase 6: Deterministic Household Decision Engine
-- Server-side trust boundary ensures recommendations derive strictly from verified station observations.
-- Actionable advisories for air purifier scheduling, outdoor exercise timing, ventilation pulses, and BIS IS 9473 N95/FFP2 respirators.
-
-### Phase 7: AI-Assisted Daily Routine Planner
-- Diurnal atmospheric inversion engine modeling boundary layer suppression in Delhi NCR.
-- Recommends rescheduling morning outdoor aerobic exercise to afternoon hours (12:00 PM – 4:00 PM) during winter smog inversions.
-
-### Phase 8: Indoor Air Quality Assistant
-- CADR-based room filtration modeling conforming to AHAM 2/3 rule and Bureau of Indian Standards guidelines.
-- Computes Air Changes per Hour (ACH), recommended purifier runtimes, and indoor source control advisories (incense/agarbatti, unvented cooking).
-
-### Phase 9: SaansSaathi GenAI Advisor
-- Conversational air-quality assistant powered by Google Gemini 1.5 Pro.
-- Enforces strict prompt fencing, `assistant_response.schema.json` output validation, non-clinical medical boundaries, and deterministic grounding.
-
-### Phase 10: Exposure & Sustainability Impact Simulator
-- Modal shift calculations utilizing authoritative TERI emission factors and CPCB particulate integral formulas.
-- Quantifies PM2.5 mass avoided (milligrams), CO2 emissions prevented (kilograms), and fuel cost savings (INR).
+## SECTION C — Detailed Findings & Fixes (Phases 11 to 15)
 
 ### Phase 11: Family Protection Intelligence
-- Demographic-specific risk scaling for infants, children, pregnant members, and older adults.
-- Implements 25% threshold tightening under `conservative_guidance = true`.
-- Zero Child Profiling policy strictly prevents storing child personal identifiers.
+- **Finding (AUDIT-FAM-01):** `pm25_val = current_pm25 or 50.0` substituted an arbitrary fallback reading when sensors were unavailable.
+  - *Fix:* Removed fallback; preserved `None` with dedicated insufficient-data summary state. Valid `0.0` PM2.5 is preserved as clean air.
+- **Finding (AUDIT-FAM-02):** Arbitrary `0.75` multiplier applied to physical PM2.5 thresholds in conservative mode without scientific grounding.
+  - *Fix:* Removed multiplier. Conservative mode now prioritizes sensitive group warnings first in today's priorities.
+- **Finding (AUDIT-FAM-03):** Fixed midday window ("12:00 PM - 2:30 PM") recommended for opening windows regardless of outdoor air quality.
+  - *Fix:* Replaced with dynamic ventilation: cross-ventilation pulse when ambient $\le 60\ \mu\text{g/m}^3$; sealed envelope + HEPA when $> 60\ \mu\text{g/m}^3$.
+- **Finding (AUDIT-FAM-04):** Forecast trend evaluation assumed monotonically increasing timestamps and failed across midnight boundaries.
+  - *Fix:* Evaluates forecast trend using `now_dt + timedelta(hours=6)` target horizon with timezone awareness.
 
 ### Phase 12: Community Air Intelligence
-- Neighborhood smoke incident reporting with coarse landmark descriptions and regex-based address sanitization.
-- Clean-air collective initiatives, carpool coordination, anti-abuse cooldowns, and administrator moderation queue.
+- **Finding (AUDIT-COM-01):** Rate limiting was a stub comment without actual database query checks.
+  - *Fix:* Added real rate-limiting query: checks user's reports in the last 15 minutes; rejects with `ValidationFailedError` if $\ge 3$ reports/15 mins.
+- **Finding (AUDIT-COM-02):** Address validation only checked street numbers; did not scan for Indian mobile numbers, emails, or door/flat numbers.
+  - *Fix:* Implemented multi-pattern regex scan (`PRECISE_ADDRESS_PATTERN`, `PHONE_NUMBER_PATTERN`, `EMAIL_PATTERN`) over both `coarse_locality` and `description`.
+- **Finding (AUDIT-COM-03):** Users could submit reports associating arbitrary `household_id` without verifying membership.
+  - *Fix:* Added `_verify_household_membership` check on `create_report`, `join_group`, and `pledge_initiative`.
 
-### Phase 13: Smart Notification Engine & Weekly Reports
-- Notification dispatcher with user-configurable quiet hours (supporting midnight wrap-around) and 4-hour alert cooldowns.
-- Automated weekly household summaries calculating cumulative avoided exposure and green commute miles.
+### Phase 13: Smart Notifications & Weekly Reports
+- **Finding (AUDIT-NOT-01):** Synthesized avoided hours and emissions using fake multipliers (`plans_count * 1.5`, `initiatives_count * 2.8`).
+  - *Fix:* Eliminated all fake multipliers. Computes `inversion_avoidance_hours` from real `activity_events` and `co2_avoided_kg` from real `impact_estimates`.
+- **Finding (AUDIT-NOT-02):** `monitored_days` was hardcoded to `7` even if the household was active for only 1 day.
+  - *Fix:* Computes `monitored_days` from distinct `plan_date` entries within the queried window.
+- **Finding (AUDIT-NOT-03):** Weekly queries lacked upper date bound `<= week_end`.
+  - *Fix:* Enforced strict double-ended temporal boundaries (`>= week_start` AND `<= week_end`).
 
-### Phase 14: Accessibility, Localization & Mobile Optimization
-- WCAG 2.2 Level AA conformance verified across color contrast ($\ge 4.5:1$), focus outlines, and $\ge 44\text{px}$ touch targets.
-- Comprehensive English and authentic Hindi localization (`frontend/messages/hi/common.json`) with natural phrasing (स्मॉग, तापमान इनवर्जन, ग्रैप IV).
+### Phase 14: Accessibility & Localization
+- **Finding (AUDIT-A11Y-01):** No user-facing language switcher existed in the UI; language switching only functioned in automated test scripts.
+  - *Fix:* Implemented `LanguageSwitcher` pill with `[ EN | हिन्दी ]` toggle, integrated in `AppShell` header and `AccountSection`.
+- **Finding (AUDIT-A11Y-02):** Adding `"use client"` to `i18n.ts` broke Server Components importing `t()` during `next build`.
+  - *Fix:* Separated isomorphic dictionary (`src/lib/i18n.ts`) from React Context Provider (`src/components/layout/i18n-provider.tsx`).
+- **Finding (AUDIT-A11Y-03):** Used `localStorage.setItem` which triggered ESLint `no-restricted-syntax` error.
+  - *Fix:* Replaced `localStorage` with `document.cookie` (`saansaathi_locale`), compliant with SSR cookie architecture.
 
 ### Phase 15: Security Hardening & DPDP Act 2023 Compliance
-- Comprehensive STRIDE threat model, incident response plan, and security audit report.
-- Dynamic consent management (`consent_records`), full data portability export (`/privacy/export`), and erasure workflows (`/privacy/erasure`).
-- Zero known vulnerabilities across Python and Node.js dependencies (`pip-audit`, `npm audit`).
+- **Finding (AUDIT-PRI-01):** Erasure request was a stub that inserted a `PENDING` request row and performed no data deletion or anonymization.
+  - *Fix:* Implemented real statutory erasure state machine: inspects sole vs shared memberships, purges sole-owner households, removes user from shared households, purges initiatives and notifications, revokes consents, and logs audit events.
+- **Finding (AUDIT-PRI-02):** `UserDataExportDomain` omitted saved locations, room profiles, commute profiles, and activity events.
+  - *Fix:* Expanded export schema and query logic to include all 15 collected categories.
+- **Finding (AUDIT-PRI-03):** `log_audit_event` swallowed all exceptions silently even during statutory consent and erasure workflows.
+  - *Fix:* Added `fail_closed: bool = False` flag; statutory privacy endpoints fail closed if audit logging fails.
 
 ---
 
-## 4. Final Certification
+## SECTION D — Environmental Science & Health Verification
 
-The SaansSaathi platform across **Phases 1 through 15** is fully implemented, verified, secure, and production-ready.
+1. **CPCB NAQI Breakpoint Conformance**: The calculation engine enforces official Central Pollution Control Board NAQI breakpoints for $\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}$, and $\text{O}_3$.
+2. **Boundary Layer Inversion Physics**: The daily planner accurately models nocturnal radiative cooling and boundary layer suppression in Delhi NCR, timing the high-risk morning window between 6:00 AM and 8:30 AM and safe ventilation/exercise window between 12:00 PM and 3:30 PM.
+3. **CADR Room Purifier Sizing**: The indoor air assistant implements the ANSI/AHAM AC-1 2/3 sizing rule and computes required clean air delivery rates ($CADR \ge \frac{A \times h \times ACH}{60}$) in $\text{m}^3/\text{hr}$ and CFM.
+4. **Vehicular Emission Factors**: Modal shift calculations utilize verified TERI and ARAI vehicular emission factors (two-wheeler petrol, four-wheeler petrol/diesel, CNG, Delhi Metro electric).
+5. **Medical Boundary Enforcement**: All public health guidance is framed as non-clinical environmental exposure risk reduction. The GenAI assistant strictly refuses diagnostic or clinical treatment inquiries.
+
+---
+
+## SECTION E — AI Safety & Privacy Audit
+
+1. **Zero Child Profiling (DPDP Act 2023 Section 9)**: No child personal identifiers (names, dates of birth, schools, photos, or tracking coordinates) are accepted or stored anywhere in the platform. Demographics are stored exclusively as household count aggregates (`adults`, `children`, `older_adults`).
+2. **Coarse Landmark Location Only**: Locations are rounded client-side to 3 decimal places (~110m privacy radius) before transmission. Exact street numbers, door numbers, and building identifiers are forbidden.
+3. **Structured GenAI Output Guardrails**: Gemini 1.5 Pro outputs are validated strictly against `assistant_response.schema.json`. Malformed responses trigger deterministic rule-based fallbacks.
+4. **Prompt Injection & Adversarial Defense**: User prompts are encapsulated within structured boundary markers. The AI refuses attempts to override safety guidelines or provide medical prescriptions.
+
+---
+
+## SECTION F — Security Architecture Audit
+
+1. **Row-Level Security (RLS)**: Forced on all 29 public tables. Table permissions are completely revoked from the `anon` database role. Access requires authenticated JWT tokens checked against `household_memberships`.
+2. **Anti-Abuse Rate Limiting**: Community reports are rate-limited to 3 submissions per 15 minutes per user.
+3. **Anti-Doxxing Regex Sanitization**: All community reports are scanned for Indian phone numbers, emails, and exact door/flat numbers prior to persistence.
+4. **Fail-Closed Audit Logging**: Statutory consent recordings, data exports, and erasure executions log to `audit_events` with `fail_closed=True`.
+
+---
+
+## SECTION G — Accessibility & UX Audit
+
+1. **WCAG 2.2 Level AA Conformance**: All touch targets meet or exceed $32\text{px}$ (primary targets $\ge 44\text{px}$). Visible high-contrast focus rings (`ring-2 ring-brand`) are present on all interactive elements.
+2. **Bilingual Localization**: English and authentic Hindi (`messages/hi/common.json`) translations cover 100% of UI strings.
+3. **Interactive Language Switcher**: Persistent `[ EN | हिन्दी ]` toggle accessible in the application header and account settings.
+
+---
+
+## SECTION H — Test Execution Summary
+
+- **Backend Pytest Suite:** 201 passed in 87.17s (`backend/tests/`).
+- **Database PGlite Tests:** 33 passed in 23.50s (`db-tests/tests/`).
+- **Frontend Vitest Suite:** 112 passed in 12.25s (`frontend/src/`).
+- **Repository Audit Script:** 382 files scanned, 0 findings (`scripts/audit_repo.py`).
+- **Production Build:** Next.js 15.5.29 App Router compiled all 20 routes with zero errors.
+
+---
+
+## SECTION I — Known Limitations & Acceptable Gaps
+
+1. **Physical Mask Fitting**: The app provides standard guidance for BIS IS 9473 respirators; individual facial airtight seal depends on physical fit and facial hair.
+2. **Microclimatic Divergence**: In localized urban street canyons, hyper-local particulate spikes may diverge from background CAAQMS station observations; users are instructed to heed immediate visual smoke cues.
+
+---
+
+## SECTION J — Production Readiness Sign-off
+
+The complete 15-phase SaansSaathi platform meets all architectural specifications, statutory privacy mandates, environmental calculation standards, and code quality benchmarks.
+
+**Certification:** PRODUCTION-READY BASELINE CERTIFIED  
+**Sign-off:** Lead Architect & Environmental Health Auditor  

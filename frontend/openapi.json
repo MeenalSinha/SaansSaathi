@@ -114,6 +114,127 @@
         "title": "AccountDeleteRequest",
         "type": "object"
       },
+      "ActionStatus": {
+        "enum": [
+          "recommended",
+          "accepted",
+          "dismissed",
+          "completed",
+          "rescheduled"
+        ],
+        "title": "ActionStatus",
+        "type": "string"
+      },
+      "ActivityItemDomain": {
+        "properties": {
+          "action_status": {
+            "$ref": "#/components/schemas/ActionStatus",
+            "default": "recommended"
+          },
+          "activity_type": {
+            "$ref": "#/components/schemas/ActivityType"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "daily_plan_id": {
+            "title": "Daily Plan Id",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "forecast_aqi_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Aqi Category"
+          },
+          "forecast_pm25": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Pm25"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "original_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Time"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          },
+          "suggested_end": {
+            "format": "date-time",
+            "title": "Suggested End",
+            "type": "string"
+          },
+          "suggested_start": {
+            "format": "date-time",
+            "title": "Suggested Start",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "daily_plan_id",
+          "activity_type",
+          "title",
+          "description",
+          "suggested_start",
+          "suggested_end",
+          "reason",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ActivityItemDomain",
+        "type": "object"
+      },
       "ActivityPreferences": {
         "additionalProperties": false,
         "properties": {
@@ -152,6 +273,249 @@
           }
         },
         "title": "ActivityPreferences",
+        "type": "object"
+      },
+      "ActivityType": {
+        "enum": [
+          "morning_exercise",
+          "evening_exercise",
+          "work_commute",
+          "school_commute",
+          "grocery_trips",
+          "ventilation",
+          "outdoor_activity",
+          "other"
+        ],
+        "title": "ActivityType",
+        "type": "string"
+      },
+      "AssistantMessagePayload": {
+        "description": "Payload strictly conforming to assistant_response.schema.json with rich extensions.",
+        "properties": {
+          "answer": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "follow_up_needed": {
+            "default": false,
+            "title": "Follow Up Needed",
+            "type": "boolean"
+          },
+          "follow_up_question": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up Question"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "medical_disclaimer": {
+            "default": "SaansSaathi provides environmental air quality intelligence and general exposure reduction guidance, not medical diagnosis, treatment, or prescription. Consult a qualified healthcare professional for respiratory health symptoms or medical advice.",
+            "title": "Medical Disclaimer",
+            "type": "string"
+          },
+          "safety_category": {
+            "$ref": "#/components/schemas/SafetyCategory",
+            "default": "general_environmental_guidance"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "tool_calls_executed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tool Calls Executed",
+            "type": "array"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "AssistantMessagePayload",
+        "type": "object"
+      },
+      "AssistantMessageResponse": {
+        "properties": {
+          "assistant_message": {
+            "$ref": "#/components/schemas/MessageDomain"
+          },
+          "conversation": {
+            "$ref": "#/components/schemas/ConversationDomain"
+          },
+          "structured_payload": {
+            "$ref": "#/components/schemas/AssistantMessagePayload"
+          },
+          "user_message": {
+            "$ref": "#/components/schemas/MessageDomain"
+          }
+        },
+        "required": [
+          "conversation",
+          "user_message",
+          "assistant_message",
+          "structured_payload"
+        ],
+        "title": "AssistantMessageResponse",
+        "type": "object"
+      },
+      "BudgetTier": {
+        "enum": [
+          "no_cost",
+          "affordable",
+          "higher_cost"
+        ],
+        "title": "BudgetTier",
+        "type": "string"
+      },
+      "CommuteComparisonRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative_mode": {
+            "$ref": "#/components/schemas/TransportMode",
+            "default": "metro_rail"
+          },
+          "baseline_mode": {
+            "$ref": "#/components/schemas/TransportMode",
+            "default": "car_petrol"
+          },
+          "distance_km": {
+            "description": "One-way commute distance in km",
+            "exclusiveMinimum": 0.0,
+            "maximum": 500.0,
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "trips_per_week": {
+            "default": 10,
+            "description": "One-way trips per week",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Trips Per Week",
+            "type": "integer"
+          },
+          "weeks_per_year": {
+            "default": 50,
+            "maximum": 52.0,
+            "minimum": 1.0,
+            "title": "Weeks Per Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distance_km"
+        ],
+        "title": "CommuteComparisonRequest",
+        "type": "object"
+      },
+      "CommuteComparisonResponse": {
+        "properties": {
+          "alternative_annual_cost_inr": {
+            "title": "Alternative Annual Cost Inr",
+            "type": "number"
+          },
+          "alternative_mode": {
+            "$ref": "#/components/schemas/TransportMode"
+          },
+          "annual_co2_avoided_kg": {
+            "title": "Annual Co2 Avoided Kg",
+            "type": "number"
+          },
+          "annual_cost_savings_inr": {
+            "title": "Annual Cost Savings Inr",
+            "type": "number"
+          },
+          "annual_distance_km": {
+            "title": "Annual Distance Km",
+            "type": "number"
+          },
+          "annual_pm25_avoided_g": {
+            "title": "Annual Pm25 Avoided G",
+            "type": "number"
+          },
+          "baseline_annual_cost_inr": {
+            "title": "Baseline Annual Cost Inr",
+            "type": "number"
+          },
+          "baseline_mode": {
+            "$ref": "#/components/schemas/TransportMode"
+          },
+          "distance_km_per_trip": {
+            "title": "Distance Km Per Trip",
+            "type": "number"
+          },
+          "in_transit_exposure_reduction_pct": {
+            "title": "In Transit Exposure Reduction Pct",
+            "type": "number"
+          },
+          "methodology_version": {
+            "title": "Methodology Version",
+            "type": "string"
+          },
+          "source_citation": {
+            "title": "Source Citation",
+            "type": "string"
+          },
+          "trips_per_week": {
+            "title": "Trips Per Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distance_km_per_trip",
+          "trips_per_week",
+          "annual_distance_km",
+          "baseline_mode",
+          "alternative_mode",
+          "annual_co2_avoided_kg",
+          "annual_pm25_avoided_g",
+          "annual_cost_savings_inr",
+          "in_transit_exposure_reduction_pct",
+          "baseline_annual_cost_inr",
+          "alternative_annual_cost_inr",
+          "methodology_version",
+          "source_citation"
+        ],
+        "title": "CommuteComparisonResponse",
         "type": "object"
       },
       "CommuteIn": {
@@ -273,6 +637,41 @@
         "title": "CommuteOut",
         "type": "object"
       },
+      "ConversationDomain": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "household_id": {
+            "title": "Household Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "title",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ConversationDomain",
+        "type": "object"
+      },
       "CoverageInfo": {
         "properties": {
           "approximate_distance_km": {
@@ -332,6 +731,218 @@
           "has_nearby_station"
         ],
         "title": "CoverageInfo",
+        "type": "object"
+      },
+      "CreateMessageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "prompt": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "CreateMessageRequest",
+        "type": "object"
+      },
+      "CreatePlanRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "household_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional explicit household ID (must match caller membership).",
+            "title": "Household Id"
+          },
+          "plan_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Plan date (YYYY-MM-DD). Defaults to today in Asia/Kolkata.",
+            "title": "Plan Date"
+          }
+        },
+        "title": "CreatePlanRequest",
+        "type": "object"
+      },
+      "CreateRoomRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "height_m": {
+            "description": "Room ceiling height in meters",
+            "exclusiveMinimum": 0.0,
+            "maximum": 15.0,
+            "title": "Height M",
+            "type": "number"
+          },
+          "length_m": {
+            "description": "Room length in meters",
+            "exclusiveMinimum": 0.0,
+            "maximum": 50.0,
+            "title": "Length M",
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "purifier_cadr_cmh": {
+            "anyOf": [
+              {
+                "maximum": 5000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Rated CADR in m\u00b3/h",
+            "title": "Purifier Cadr Cmh"
+          },
+          "room_type": {
+            "$ref": "#/components/schemas/RoomType",
+            "default": "bedroom"
+          },
+          "target_ach": {
+            "default": 5.0,
+            "description": "Target air changes/hour",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Target Ach",
+            "type": "number"
+          },
+          "width_m": {
+            "description": "Room width in meters",
+            "exclusiveMinimum": 0.0,
+            "maximum": 50.0,
+            "title": "Width M",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "length_m",
+          "width_m",
+          "height_m"
+        ],
+        "title": "CreateRoomRequest",
+        "type": "object"
+      },
+      "DailyPlanDomain": {
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityItemDomain"
+            },
+            "title": "Activities",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "forecast_snapshot": {
+            "additionalProperties": true,
+            "title": "Forecast Snapshot",
+            "type": "object"
+          },
+          "household_id": {
+            "title": "Household Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "input_context_hash": {
+            "title": "Input Context Hash",
+            "type": "string"
+          },
+          "plan_date": {
+            "format": "date",
+            "title": "Plan Date",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PlanStatus"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "plan_date",
+          "status",
+          "summary",
+          "activities",
+          "forecast_snapshot",
+          "input_context_hash",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "DailyPlanDomain",
         "type": "object"
       },
       "DataFreshness": {
@@ -397,6 +1008,49 @@
         ],
         "title": "DistanceUnit",
         "type": "string"
+      },
+      "EmissionFactorDomain": {
+        "properties": {
+          "co2_g_per_pkm": {
+            "title": "Co2 G Per Pkm",
+            "type": "number"
+          },
+          "cost_inr_per_pkm": {
+            "title": "Cost Inr Per Pkm",
+            "type": "number"
+          },
+          "effective_from": {
+            "format": "date",
+            "title": "Effective From",
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/TransportMode"
+          },
+          "pm25_g_per_pkm": {
+            "title": "Pm25 G Per Pkm",
+            "type": "number"
+          },
+          "source_citation": {
+            "title": "Source Citation",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "mode",
+          "pm25_g_per_pkm",
+          "co2_g_per_pkm",
+          "cost_inr_per_pkm",
+          "source_citation",
+          "effective_from"
+        ],
+        "title": "EmissionFactorDomain",
+        "type": "object"
       },
       "Envelope_HouseholdOut_": {
         "properties": {
@@ -623,6 +1277,253 @@
           "freshness"
         ],
         "title": "EnvironmentalSummaryResponse",
+        "type": "object"
+      },
+      "EstimateCADRRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "height_m": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 15.0,
+            "title": "Height M",
+            "type": "number"
+          },
+          "length_m": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 50.0,
+            "title": "Length M",
+            "type": "number"
+          },
+          "purifier_cadr_cmh": {
+            "anyOf": [
+              {
+                "maximum": 5000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purifier Cadr Cmh"
+          },
+          "target_ach": {
+            "default": 5.0,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Target Ach",
+            "type": "number"
+          },
+          "width_m": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 50.0,
+            "title": "Width M",
+            "type": "number"
+          }
+        },
+        "required": [
+          "length_m",
+          "width_m",
+          "height_m"
+        ],
+        "title": "EstimateCADRRequest",
+        "type": "object"
+      },
+      "EstimateCADRResponse": {
+        "properties": {
+          "adequacy": {
+            "$ref": "#/components/schemas/PurifierAdequacy",
+            "default": "not_specified"
+          },
+          "effective_ach": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Ach"
+          },
+          "methodology": {
+            "title": "Methodology",
+            "type": "string"
+          },
+          "recommended_cadr_cfm": {
+            "title": "Recommended Cadr Cfm",
+            "type": "number"
+          },
+          "recommended_cadr_cmh": {
+            "title": "Recommended Cadr Cmh",
+            "type": "number"
+          },
+          "target_ach": {
+            "title": "Target Ach",
+            "type": "number"
+          },
+          "volume_m3": {
+            "title": "Volume M3",
+            "type": "number"
+          }
+        },
+        "required": [
+          "volume_m3",
+          "target_ach",
+          "recommended_cadr_cmh",
+          "recommended_cadr_cfm",
+          "methodology"
+        ],
+        "title": "EstimateCADRResponse",
+        "type": "object"
+      },
+      "ExposureProxyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "comparison_segments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ExposureSegment"
+                },
+                "maxItems": 24,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison Segments"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/ExposureSegment"
+            },
+            "maxItems": 24,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "segments"
+        ],
+        "title": "ExposureProxyRequest",
+        "type": "object"
+      },
+      "ExposureProxyResponse": {
+        "properties": {
+          "comparison_exposure_proxy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison Exposure Proxy"
+          },
+          "disclaimer": {
+            "default": "This calculation provides an environmental exposure-time proxy (sum of ambient concentration C_i multiplied by time delta t_i), not an individual internal clinical dose or lung deposition measurement.",
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "saved_exposure_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saved Exposure Pct"
+          },
+          "saved_exposure_proxy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saved Exposure Proxy"
+          },
+          "time_weighted_average_pm25": {
+            "title": "Time Weighted Average Pm25",
+            "type": "number"
+          },
+          "total_exposure_proxy": {
+            "title": "Total Exposure Proxy",
+            "type": "number"
+          },
+          "total_hours": {
+            "title": "Total Hours",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total_exposure_proxy",
+          "total_hours",
+          "time_weighted_average_pm25"
+        ],
+        "title": "ExposureProxyResponse",
+        "type": "object"
+      },
+      "ExposureSegment": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "duration_hours": {
+            "description": "Duration in hours",
+            "exclusiveMinimum": 0.0,
+            "maximum": 24.0,
+            "title": "Duration Hours",
+            "type": "number"
+          },
+          "environment": {
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Environment",
+            "type": "string"
+          },
+          "pm25_ug_m3": {
+            "description": "Ambient PM2.5 in \u00b5g/m\u00b3",
+            "minimum": 0.0,
+            "title": "Pm25 Ug M3",
+            "type": "number"
+          }
+        },
+        "required": [
+          "environment",
+          "duration_hours",
+          "pm25_ug_m3"
+        ],
+        "title": "ExposureSegment",
         "type": "object"
       },
       "FuelType": {
@@ -1435,6 +2336,50 @@
         "title": "MemberRole",
         "type": "string"
       },
+      "MessageDomain": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "structured_payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistantMessagePayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "conversation_id",
+          "role",
+          "content",
+          "created_at"
+        ],
+        "title": "MessageDomain",
+        "type": "object"
+      },
       "Meta": {
         "properties": {
           "request_id": {
@@ -1578,6 +2523,16 @@
           "community_or_religious_visits"
         ],
         "title": "OtherActivity",
+        "type": "string"
+      },
+      "PlanStatus": {
+        "enum": [
+          "draft",
+          "active",
+          "superseded",
+          "expired"
+        ],
+        "title": "PlanStatus",
         "type": "string"
       },
       "Pollutant": {
@@ -1778,6 +2733,16 @@
         ],
         "title": "ProfileCompletion",
         "type": "object"
+      },
+      "PurifierAdequacy": {
+        "enum": [
+          "adequate",
+          "marginal",
+          "undersized",
+          "not_specified"
+        ],
+        "title": "PurifierAdequacy",
+        "type": "string"
       },
       "QualityStatus": {
         "enum": [
@@ -2097,6 +3062,193 @@
         "title": "RecommendationItem",
         "type": "object"
       },
+      "RoomProfileDomain": {
+        "properties": {
+          "adequacy": {
+            "$ref": "#/components/schemas/PurifierAdequacy",
+            "default": "not_specified"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "effective_ach": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Ach"
+          },
+          "height_m": {
+            "title": "Height M",
+            "type": "number"
+          },
+          "household_id": {
+            "title": "Household Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "length_m": {
+            "title": "Length M",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "purifier_cadr_cmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purifier Cadr Cmh"
+          },
+          "recommended_cadr_cfm": {
+            "title": "Recommended Cadr Cfm",
+            "type": "number"
+          },
+          "recommended_cadr_cmh": {
+            "title": "Recommended Cadr Cmh",
+            "type": "number"
+          },
+          "room_type": {
+            "$ref": "#/components/schemas/RoomType"
+          },
+          "target_ach": {
+            "title": "Target Ach",
+            "type": "number"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "volume_m3": {
+            "title": "Volume M3",
+            "type": "number"
+          },
+          "width_m": {
+            "title": "Width M",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "household_id",
+          "name",
+          "room_type",
+          "length_m",
+          "width_m",
+          "height_m",
+          "target_ach",
+          "volume_m3",
+          "recommended_cadr_cmh",
+          "recommended_cadr_cfm",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RoomProfileDomain",
+        "type": "object"
+      },
+      "RoomType": {
+        "enum": [
+          "bedroom",
+          "living_room",
+          "children_room",
+          "kitchen",
+          "home_office",
+          "other"
+        ],
+        "title": "RoomType",
+        "type": "string"
+      },
+      "SafetyCategory": {
+        "enum": [
+          "general_environmental_guidance",
+          "needs_more_context",
+          "medical_boundary",
+          "unsupported_request",
+          "service_unavailable"
+        ],
+        "title": "SafetyCategory",
+        "type": "string"
+      },
+      "SourceControlGuidance": {
+        "properties": {
+          "action_steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Action Steps",
+            "type": "array"
+          },
+          "applicable_rooms": {
+            "items": {
+              "$ref": "#/components/schemas/RoomType"
+            },
+            "title": "Applicable Rooms",
+            "type": "array"
+          },
+          "budget_tier": {
+            "$ref": "#/components/schemas/BudgetTier"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "impact_summary": {
+            "title": "Impact Summary",
+            "type": "string"
+          },
+          "scientific_evidence": {
+            "title": "Scientific Evidence",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "budget_tier",
+          "impact_summary",
+          "action_steps",
+          "scientific_evidence",
+          "applicable_rooms"
+        ],
+        "title": "SourceControlGuidance",
+        "type": "object"
+      },
       "StationInfo": {
         "properties": {
           "approximate_distance_km": {
@@ -2328,6 +3480,23 @@
         "title": "TemperatureUnit",
         "type": "string"
       },
+      "TransportMode": {
+        "enum": [
+          "metro_rail",
+          "bus_cng",
+          "bus_electric",
+          "car_petrol",
+          "car_diesel",
+          "car_cng",
+          "two_wheeler_petrol",
+          "two_wheeler_electric",
+          "auto_cng",
+          "bicycle",
+          "walking"
+        ],
+        "title": "TransportMode",
+        "type": "string"
+      },
       "UnitPreferences": {
         "additionalProperties": false,
         "properties": {
@@ -2341,6 +3510,165 @@
           }
         },
         "title": "UnitPreferences",
+        "type": "object"
+      },
+      "UpdateActivityStatusRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action_status": {
+            "$ref": "#/components/schemas/ActionStatus"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional explanation or user note.",
+            "title": "Note"
+          },
+          "suggested_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required when action_status is 'rescheduled'.",
+            "title": "Suggested End"
+          },
+          "suggested_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required when action_status is 'rescheduled'.",
+            "title": "Suggested Start"
+          }
+        },
+        "required": [
+          "action_status"
+        ],
+        "title": "UpdateActivityStatusRequest",
+        "type": "object"
+      },
+      "UpdateRoomRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "height_m": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 15.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height M"
+          },
+          "length_m": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 50.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Length M"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "purifier_cadr_cmh": {
+            "anyOf": [
+              {
+                "maximum": 5000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purifier Cadr Cmh"
+          },
+          "room_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoomType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_ach": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Ach"
+          },
+          "width_m": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 50.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width M"
+          }
+        },
+        "title": "UpdateRoomRequest",
         "type": "object"
       },
       "ValidationError": {
@@ -2525,6 +3853,205 @@
         "summary": "Delete the caller's account (requires server-side admin configuration)",
         "tags": [
           "account"
+        ]
+      }
+    },
+    "/api/v1/assistant/conversations": {
+      "get": {
+        "description": "List historical advisory conversations for a household.",
+        "operationId": "list_conversations_api_v1_assistant_conversations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Household Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConversationDomain"
+                  },
+                  "title": "Response List Conversations Api V1 Assistant Conversations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Conversations",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/conversations/{conversation_id}": {
+      "delete": {
+        "description": "Delete an advisory conversation and its message history.",
+        "operationId": "delete_conversation_api_v1_assistant_conversations__conversation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Conversation",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/conversations/{conversation_id}/messages": {
+      "get": {
+        "description": "Retrieve message history for an advisory conversation.",
+        "operationId": "get_conversation_messages_api_v1_assistant_conversations__conversation_id__messages_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MessageDomain"
+                  },
+                  "title": "Response Get Conversation Messages Api V1 Assistant Conversations  Conversation Id  Messages Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Conversation Messages",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/messages": {
+      "post": {
+        "description": "Send a user query to the SaansSaathi Advisor and receive structured guidance.",
+        "operationId": "send_message_api_v1_assistant_messages_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantMessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Send Message",
+        "tags": [
+          "assistant"
         ]
       }
     },
@@ -3153,6 +4680,407 @@
         ]
       }
     },
+    "/api/v1/impact/commute": {
+      "post": {
+        "description": "Evaluate commute modal shift emissions, fare/fuel savings, and in-transit exposure.",
+        "operationId": "compare_commute_modes_api_v1_impact_commute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommuteComparisonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommuteComparisonResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Commute Modes",
+        "tags": [
+          "impact"
+        ]
+      }
+    },
+    "/api/v1/impact/exposure-proxy": {
+      "post": {
+        "description": "Calculate time-weighted particulate exposure proxy across daily activity segments.",
+        "operationId": "calculate_exposure_proxy_api_v1_impact_exposure_proxy_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExposureProxyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposureProxyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Calculate Exposure Proxy",
+        "tags": [
+          "impact"
+        ]
+      }
+    },
+    "/api/v1/impact/factors": {
+      "get": {
+        "description": "Retrieve authoritative versioned transport emission and cost factors.",
+        "operationId": "list_emission_factors_api_v1_impact_factors_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EmissionFactorDomain"
+                  },
+                  "title": "Response List Emission Factors Api V1 Impact Factors Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Emission Factors",
+        "tags": [
+          "impact"
+        ]
+      }
+    },
+    "/api/v1/indoor/estimate": {
+      "post": {
+        "description": "Calculate room volume, recommended CADR, and evaluate purifier adequacy.",
+        "operationId": "estimate_cadr_api_v1_indoor_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateCADRRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateCADRResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Estimate Cadr",
+        "tags": [
+          "indoor-air"
+        ]
+      }
+    },
+    "/api/v1/indoor/guidance": {
+      "get": {
+        "description": "Retrieve evidence-based source-control guidance catalogue across budget tiers.",
+        "operationId": "get_source_control_guidance_api_v1_indoor_guidance_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SourceControlGuidance"
+                  },
+                  "title": "Response Get Source Control Guidance Api V1 Indoor Guidance Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Source Control Guidance",
+        "tags": [
+          "indoor-air"
+        ]
+      }
+    },
+    "/api/v1/indoor/rooms": {
+      "get": {
+        "description": "List saved room profiles for the authenticated household.",
+        "operationId": "list_room_profiles_api_v1_indoor_rooms_get",
+        "parameters": [
+          {
+            "description": "Optional explicit household ID filter.",
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional explicit household ID filter.",
+              "title": "Household Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RoomProfileDomain"
+                  },
+                  "title": "Response List Room Profiles Api V1 Indoor Rooms Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Room Profiles",
+        "tags": [
+          "indoor-air"
+        ]
+      },
+      "post": {
+        "description": "Create a new room profile for the authenticated household.",
+        "operationId": "create_room_profile_api_v1_indoor_rooms_post",
+        "parameters": [
+          {
+            "description": "Optional explicit household ID target.",
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional explicit household ID target.",
+              "title": "Household Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomProfileDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Room Profile",
+        "tags": [
+          "indoor-air"
+        ]
+      }
+    },
+    "/api/v1/indoor/rooms/{room_id}": {
+      "delete": {
+        "description": "Delete a room profile.",
+        "operationId": "delete_room_profile_api_v1_indoor_rooms__room_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "title": "Room Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Room Profile",
+        "tags": [
+          "indoor-air"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing room profile.",
+        "operationId": "update_room_profile_api_v1_indoor_rooms__room_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "title": "Room Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRoomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomProfileDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Room Profile",
+        "tags": [
+          "indoor-air"
+        ]
+      }
+    },
     "/api/v1/locations/search": {
       "get": {
         "operationId": "search_locations_api_v1_locations_search_get",
@@ -3247,6 +5175,192 @@
         "summary": "Controlled vocabularies",
         "tags": [
           "meta"
+        ]
+      }
+    },
+    "/api/v1/plans/activities/{activity_id}": {
+      "patch": {
+        "description": "Update activity status (accept, dismiss, complete, or reschedule).",
+        "operationId": "update_activity_status_api_v1_plans_activities__activity_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "activity_id",
+            "required": true,
+            "schema": {
+              "title": "Activity Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateActivityStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityItemDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Activity Status",
+        "tags": [
+          "daily-planner"
+        ]
+      }
+    },
+    "/api/v1/plans/daily": {
+      "get": {
+        "description": "Retrieve active daily routine plan for a specified date (or today).",
+        "operationId": "get_daily_plan_api_v1_plans_daily_get",
+        "parameters": [
+          {
+            "description": "Date for the plan (YYYY-MM-DD). Defaults to current date in Delhi.",
+            "in": "query",
+            "name": "plan_date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Date for the plan (YYYY-MM-DD). Defaults to current date in Delhi.",
+              "title": "Plan Date"
+            }
+          },
+          {
+            "description": "Optional explicit household ID filter.",
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional explicit household ID filter.",
+              "title": "Household Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyPlanDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Daily Plan",
+        "tags": [
+          "daily-planner"
+        ]
+      },
+      "post": {
+        "description": "Generate or regenerate an hour-by-hour daily routine plan for a household.",
+        "operationId": "generate_daily_plan_api_v1_plans_daily_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CreatePlanRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyPlanDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Generate Daily Plan",
+        "tags": [
+          "daily-planner"
         ]
       }
     },

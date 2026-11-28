@@ -16,10 +16,14 @@ from app.integrations.open_meteo.weather import OpenMeteoWeatherClient
 from app.integrations.supabase_rest import SupabaseRest
 from app.repositories.households import HouseholdRepository
 from app.services.account import AccountService
+from app.services.assistant_service import AssistantService
+from app.services.daily_planner import DailyPlannerService
 from app.services.decision_engine import DecisionEngine
 from app.services.environmental_cache import EnvironmentalCache
 from app.services.environmental_service import EnvironmentalService
 from app.services.households import HouseholdService
+from app.services.impact_service import ImpactService
+from app.services.indoor_service import IndoorService
 from app.services.locations import LocationService, SlidingWindowLimiter
 
 bearer_scheme = HTTPBearer(auto_error=False, description="Supabase access token (JWT)")
@@ -119,3 +123,66 @@ def get_decision_engine(request: Request) -> DecisionEngine:
 
 
 DecisionEngineDep = Annotated[DecisionEngine, Depends(get_decision_engine)]
+
+
+def get_daily_planner_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+    household_service: Annotated[HouseholdService, Depends(get_household_service)],
+    household_repo: Annotated[HouseholdRepository, Depends(get_household_repo)],
+    env_service: EnvironmentalServiceDep,
+    engine: DecisionEngineDep,
+) -> DailyPlannerService:
+    return DailyPlannerService(settings, db, household_service, household_repo, env_service, engine)
+
+
+DailyPlannerServiceDep = Annotated[DailyPlannerService, Depends(get_daily_planner_service)]
+
+
+def get_indoor_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+    household_repo: Annotated[HouseholdRepository, Depends(get_household_repo)],
+) -> IndoorService:
+    return IndoorService(settings, db, household_repo)
+
+
+IndoorServiceDep = Annotated[IndoorService, Depends(get_indoor_service)]
+
+
+def get_assistant_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+    household_service: Annotated[HouseholdService, Depends(get_household_service)],
+    household_repo: Annotated[HouseholdRepository, Depends(get_household_repo)],
+    env_service: EnvironmentalServiceDep,
+    planner_service: DailyPlannerServiceDep,
+    indoor_service: IndoorServiceDep,
+    engine: DecisionEngineDep,
+    http_client: HttpClientDep,
+) -> AssistantService:
+    return AssistantService(
+        settings,
+        db,
+        household_service,
+        household_repo,
+        env_service,
+        planner_service,
+        indoor_service,
+        engine,
+        http_client,
+    )
+
+
+AssistantServiceDep = Annotated[AssistantService, Depends(get_assistant_service)]
+
+
+def get_impact_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+    household_repo: Annotated[HouseholdRepository, Depends(get_household_repo)],
+) -> ImpactService:
+    return ImpactService(settings, db, household_repo)
+
+
+ImpactServiceDep = Annotated[ImpactService, Depends(get_impact_service)]

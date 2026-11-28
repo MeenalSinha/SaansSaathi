@@ -3,12 +3,16 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
+    assistant,
     environment,
     health,
     households,
+    impact,
+    indoor,
     locations,
     me,
     meta,
+    plans,
     recommendations,
 )
 
@@ -20,3 +24,7 @@ api_router.include_router(locations.router)
 api_router.include_router(households.router)
 api_router.include_router(environment.router)
 api_router.include_router(recommendations.router)
+api_router.include_router(plans.router)
+api_router.include_router(indoor.router)
+api_router.include_router(assistant.router)
+api_router.include_router(impact.router)

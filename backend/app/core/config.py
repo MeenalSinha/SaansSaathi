@@ -56,6 +56,8 @@ class Settings(BaseSettings):
     max_commute_distance_km: float = Field(default=500, gt=0)
     max_trips_per_week: int = Field(default=100, ge=1)
     location_coordinate_decimals: int = Field(default=2, ge=0, le=3)
+    default_latitude: float = Field(default=28.6139, ge=-90.0, le=90.0)
+    default_longitude: float = Field(default=77.2090, ge=-180.0, le=180.0)
 
     open_meteo_geocoding_base_url: AnyHttpUrl = AnyHttpUrl(_DEFAULT_GEOCODING_URL)
     geocoding_country_code: str | None = Field(default="IN", min_length=2, max_length=2)

@@ -21,6 +21,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assistant/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Conversations
+         * @description List historical advisory conversations for a household.
+         */
+        get: operations["list_conversations_api_v1_assistant_conversations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Conversation
+         * @description Delete an advisory conversation and its message history.
+         */
+        delete: operations["delete_conversation_api_v1_assistant_conversations__conversation_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Conversation Messages
+         * @description Retrieve message history for an advisory conversation.
+         */
+        get: operations["get_conversation_messages_api_v1_assistant_conversations__conversation_id__messages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Message
+         * @description Send a user query to the SaansSaathi Advisor and receive structured guidance.
+         */
+        post: operations["send_message_api_v1_assistant_messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/environment/coverage": {
         parameters: {
             query?: never;
@@ -177,6 +257,154 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/impact/commute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Compare Commute Modes
+         * @description Evaluate commute modal shift emissions, fare/fuel savings, and in-transit exposure.
+         */
+        post: operations["compare_commute_modes_api_v1_impact_commute_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/impact/exposure-proxy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Calculate Exposure Proxy
+         * @description Calculate time-weighted particulate exposure proxy across daily activity segments.
+         */
+        post: operations["calculate_exposure_proxy_api_v1_impact_exposure_proxy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/impact/factors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Emission Factors
+         * @description Retrieve authoritative versioned transport emission and cost factors.
+         */
+        get: operations["list_emission_factors_api_v1_impact_factors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indoor/estimate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Estimate Cadr
+         * @description Calculate room volume, recommended CADR, and evaluate purifier adequacy.
+         */
+        post: operations["estimate_cadr_api_v1_indoor_estimate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indoor/guidance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Source Control Guidance
+         * @description Retrieve evidence-based source-control guidance catalogue across budget tiers.
+         */
+        get: operations["get_source_control_guidance_api_v1_indoor_guidance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indoor/rooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Room Profiles
+         * @description List saved room profiles for the authenticated household.
+         */
+        get: operations["list_room_profiles_api_v1_indoor_rooms_get"];
+        put?: never;
+        /**
+         * Create Room Profile
+         * @description Create a new room profile for the authenticated household.
+         */
+        post: operations["create_room_profile_api_v1_indoor_rooms_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indoor/rooms/{room_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Room Profile
+         * @description Delete a room profile.
+         */
+        delete: operations["delete_room_profile_api_v1_indoor_rooms__room_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Room Profile
+         * @description Update an existing room profile.
+         */
+        patch: operations["update_room_profile_api_v1_indoor_rooms__room_id__patch"];
+        trace?: never;
+    };
     "/api/v1/locations/search": {
         parameters: {
             query?: never;
@@ -222,6 +450,50 @@ export interface paths {
         get: operations["options_api_v1_meta_options_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plans/activities/{activity_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Activity Status
+         * @description Update activity status (accept, dismiss, complete, or reschedule).
+         */
+        patch: operations["update_activity_status_api_v1_plans_activities__activity_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/plans/daily": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Daily Plan
+         * @description Retrieve active daily routine plan for a specified date (or today).
+         */
+        get: operations["get_daily_plan_api_v1_plans_daily_get"];
+        put?: never;
+        /**
+         * Generate Daily Plan
+         * @description Generate or regenerate an hour-by-hour daily routine plan for a household.
+         */
+        post: operations["generate_daily_plan_api_v1_plans_daily_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -309,6 +581,55 @@ export interface components {
              */
             confirm: true;
         };
+        /**
+         * ActionStatus
+         * @enum {string}
+         */
+        ActionStatus: "recommended" | "accepted" | "dismissed" | "completed" | "rescheduled";
+        /** ActivityItemDomain */
+        ActivityItemDomain: {
+            /** @default recommended */
+            action_status: components["schemas"]["ActionStatus"];
+            activity_type: components["schemas"]["ActivityType"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Daily Plan Id */
+            daily_plan_id: string;
+            /** Description */
+            description: string;
+            /** Forecast Aqi Category */
+            forecast_aqi_category?: string | null;
+            /** Forecast Pm25 */
+            forecast_pm25?: number | null;
+            /** Id */
+            id: string;
+            /** Original Time */
+            original_time?: string | null;
+            /** Reason */
+            reason: string;
+            /** Rule Id */
+            rule_id?: string | null;
+            /**
+             * Suggested End
+             * Format: date-time
+             */
+            suggested_end: string;
+            /**
+             * Suggested Start
+             * Format: date-time
+             */
+            suggested_start: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** ActivityPreferences */
         ActivityPreferences: {
             /**
@@ -338,6 +659,105 @@ export interface components {
              * @default false
              */
             work_commute: boolean;
+        };
+        /**
+         * ActivityType
+         * @enum {string}
+         */
+        ActivityType: "morning_exercise" | "evening_exercise" | "work_commute" | "school_commute" | "grocery_trips" | "ventilation" | "outdoor_activity" | "other";
+        /**
+         * AssistantMessagePayload
+         * @description Payload strictly conforming to assistant_response.schema.json with rich extensions.
+         */
+        AssistantMessagePayload: {
+            /** Answer */
+            answer: string;
+            /**
+             * Follow Up Needed
+             * @default false
+             */
+            follow_up_needed: boolean;
+            /** Follow Up Question */
+            follow_up_question?: string | null;
+            /** Headline */
+            headline?: string | null;
+            /** Limitations */
+            limitations?: string[];
+            /**
+             * Medical Disclaimer
+             * @default SaansSaathi provides environmental air quality intelligence and general exposure reduction guidance, not medical diagnosis, treatment, or prescription. Consult a qualified healthcare professional for respiratory health symptoms or medical advice.
+             */
+            medical_disclaimer: string;
+            /** @default general_environmental_guidance */
+            safety_category: components["schemas"]["SafetyCategory"];
+            /** Source Refs */
+            source_refs?: string[];
+            /** Tool Calls Executed */
+            tool_calls_executed?: string[];
+        };
+        /** AssistantMessageResponse */
+        AssistantMessageResponse: {
+            assistant_message: components["schemas"]["MessageDomain"];
+            conversation: components["schemas"]["ConversationDomain"];
+            structured_payload: components["schemas"]["AssistantMessagePayload"];
+            user_message: components["schemas"]["MessageDomain"];
+        };
+        /**
+         * BudgetTier
+         * @enum {string}
+         */
+        BudgetTier: "no_cost" | "affordable" | "higher_cost";
+        /** CommuteComparisonRequest */
+        CommuteComparisonRequest: {
+            /** @default metro_rail */
+            alternative_mode: components["schemas"]["TransportMode"];
+            /** @default car_petrol */
+            baseline_mode: components["schemas"]["TransportMode"];
+            /**
+             * Distance Km
+             * @description One-way commute distance in km
+             */
+            distance_km: number;
+            /** Household Id */
+            household_id?: string | null;
+            /**
+             * Trips Per Week
+             * @description One-way trips per week
+             * @default 10
+             */
+            trips_per_week: number;
+            /**
+             * Weeks Per Year
+             * @default 50
+             */
+            weeks_per_year: number;
+        };
+        /** CommuteComparisonResponse */
+        CommuteComparisonResponse: {
+            /** Alternative Annual Cost Inr */
+            alternative_annual_cost_inr: number;
+            alternative_mode: components["schemas"]["TransportMode"];
+            /** Annual Co2 Avoided Kg */
+            annual_co2_avoided_kg: number;
+            /** Annual Cost Savings Inr */
+            annual_cost_savings_inr: number;
+            /** Annual Distance Km */
+            annual_distance_km: number;
+            /** Annual Pm25 Avoided G */
+            annual_pm25_avoided_g: number;
+            /** Baseline Annual Cost Inr */
+            baseline_annual_cost_inr: number;
+            baseline_mode: components["schemas"]["TransportMode"];
+            /** Distance Km Per Trip */
+            distance_km_per_trip: number;
+            /** In Transit Exposure Reduction Pct */
+            in_transit_exposure_reduction_pct: number;
+            /** Methodology Version */
+            methodology_version: string;
+            /** Source Citation */
+            source_citation: string;
+            /** Trips Per Week */
+            trips_per_week: number;
         };
         /** CommuteIn */
         CommuteIn: {
@@ -374,6 +794,25 @@ export interface components {
             trips_per_week: number;
             vehicle_type?: components["schemas"]["VehicleType"] | null;
         };
+        /** ConversationDomain */
+        ConversationDomain: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Household Id */
+            household_id: string;
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** CoverageInfo */
         CoverageInfo: {
             /** Approximate Distance Km */
@@ -396,6 +835,96 @@ export interface components {
              * @default true
              */
             weather_available: boolean;
+        };
+        /** CreateMessageRequest */
+        CreateMessageRequest: {
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Household Id */
+            household_id?: string | null;
+            /** Prompt */
+            prompt: string;
+        };
+        /** CreatePlanRequest */
+        CreatePlanRequest: {
+            /**
+             * Household Id
+             * @description Optional explicit household ID (must match caller membership).
+             */
+            household_id?: string | null;
+            /**
+             * Plan Date
+             * @description Plan date (YYYY-MM-DD). Defaults to today in Asia/Kolkata.
+             */
+            plan_date?: string | null;
+        };
+        /** CreateRoomRequest */
+        CreateRoomRequest: {
+            /**
+             * Height M
+             * @description Room ceiling height in meters
+             */
+            height_m: number;
+            /**
+             * Length M
+             * @description Room length in meters
+             */
+            length_m: number;
+            /** Name */
+            name: string;
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Purifier Cadr Cmh
+             * @description Rated CADR in m³/h
+             */
+            purifier_cadr_cmh?: number | null;
+            /** @default bedroom */
+            room_type: components["schemas"]["RoomType"];
+            /**
+             * Target Ach
+             * @description Target air changes/hour
+             * @default 5
+             */
+            target_ach: number;
+            /**
+             * Width M
+             * @description Room width in meters
+             */
+            width_m: number;
+        };
+        /** DailyPlanDomain */
+        DailyPlanDomain: {
+            /** Activities */
+            activities: components["schemas"]["ActivityItemDomain"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Forecast Snapshot */
+            forecast_snapshot: {
+                [key: string]: unknown;
+            };
+            /** Household Id */
+            household_id: string;
+            /** Id */
+            id: string;
+            /** Input Context Hash */
+            input_context_hash: string;
+            /**
+             * Plan Date
+             * Format: date
+             */
+            plan_date: string;
+            status: components["schemas"]["PlanStatus"];
+            /** Summary */
+            summary: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** DataFreshness */
         DataFreshness: {
@@ -426,6 +955,25 @@ export interface components {
          * @enum {string}
          */
         DistanceUnit: "km" | "mi";
+        /** EmissionFactorDomain */
+        EmissionFactorDomain: {
+            /** Co2 G Per Pkm */
+            co2_g_per_pkm: number;
+            /** Cost Inr Per Pkm */
+            cost_inr_per_pkm: number;
+            /**
+             * Effective From
+             * Format: date
+             */
+            effective_from: string;
+            mode: components["schemas"]["TransportMode"];
+            /** Pm25 G Per Pkm */
+            pm25_g_per_pkm: number;
+            /** Source Citation */
+            source_citation: string;
+            /** Version */
+            version: string;
+        };
         /** Envelope[HouseholdOut] */
         Envelope_HouseholdOut_: {
             data: components["schemas"]["HouseholdOut"];
@@ -489,6 +1037,85 @@ export interface components {
             region?: string | null;
             station?: components["schemas"]["StationInfo"] | null;
             weather?: components["schemas"]["WeatherSummary"] | null;
+        };
+        /** EstimateCADRRequest */
+        EstimateCADRRequest: {
+            /** Height M */
+            height_m: number;
+            /** Length M */
+            length_m: number;
+            /** Purifier Cadr Cmh */
+            purifier_cadr_cmh?: number | null;
+            /**
+             * Target Ach
+             * @default 5
+             */
+            target_ach: number;
+            /** Width M */
+            width_m: number;
+        };
+        /** EstimateCADRResponse */
+        EstimateCADRResponse: {
+            /** @default not_specified */
+            adequacy: components["schemas"]["PurifierAdequacy"];
+            /** Effective Ach */
+            effective_ach?: number | null;
+            /** Methodology */
+            methodology: string;
+            /** Recommended Cadr Cfm */
+            recommended_cadr_cfm: number;
+            /** Recommended Cadr Cmh */
+            recommended_cadr_cmh: number;
+            /** Target Ach */
+            target_ach: number;
+            /** Volume M3 */
+            volume_m3: number;
+        };
+        /** ExposureProxyRequest */
+        ExposureProxyRequest: {
+            /** Comparison Segments */
+            comparison_segments?: components["schemas"]["ExposureSegment"][] | null;
+            /** Household Id */
+            household_id?: string | null;
+            /** Segments */
+            segments: components["schemas"]["ExposureSegment"][];
+        };
+        /** ExposureProxyResponse */
+        ExposureProxyResponse: {
+            /** Comparison Exposure Proxy */
+            comparison_exposure_proxy?: number | null;
+            /**
+             * Disclaimer
+             * @default This calculation provides an environmental exposure-time proxy (sum of ambient concentration C_i multiplied by time delta t_i), not an individual internal clinical dose or lung deposition measurement.
+             */
+            disclaimer: string;
+            /** Saved Exposure Pct */
+            saved_exposure_pct?: number | null;
+            /** Saved Exposure Proxy */
+            saved_exposure_proxy?: number | null;
+            /** Time Weighted Average Pm25 */
+            time_weighted_average_pm25: number;
+            /** Total Exposure Proxy */
+            total_exposure_proxy: number;
+            /** Total Hours */
+            total_hours: number;
+        };
+        /** ExposureSegment */
+        ExposureSegment: {
+            /** Description */
+            description?: string | null;
+            /**
+             * Duration Hours
+             * @description Duration in hours
+             */
+            duration_hours: number;
+            /** Environment */
+            environment: string;
+            /**
+             * Pm25 Ug M3
+             * @description Ambient PM2.5 in µg/m³
+             */
+            pm25_ug_m3: number;
         };
         /**
          * FuelType
@@ -734,6 +1361,23 @@ export interface components {
          * @enum {string}
          */
         MemberRole: "owner" | "adult_member";
+        /** MessageDomain */
+        MessageDomain: {
+            /** Content */
+            content: string;
+            /** Conversation Id */
+            conversation_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: string;
+            /** Role */
+            role: string;
+            structured_payload?: components["schemas"]["AssistantMessagePayload"] | null;
+        };
         /** Meta */
         Meta: {
             /** Request Id */
@@ -781,6 +1425,11 @@ export interface components {
          * @enum {string}
          */
         OtherActivity: "outdoor_play" | "walking_for_leisure" | "outdoor_work" | "market_visits" | "community_or_religious_visits";
+        /**
+         * PlanStatus
+         * @enum {string}
+         */
+        PlanStatus: "draft" | "active" | "superseded" | "expired";
         /**
          * Pollutant
          * @enum {string}
@@ -845,6 +1494,11 @@ export interface components {
             /** Percent */
             percent: number;
         };
+        /**
+         * PurifierAdequacy
+         * @enum {string}
+         */
+        PurifierAdequacy: "adequate" | "marginal" | "undersized" | "not_specified";
         /**
          * QualityStatus
          * @enum {string}
@@ -931,6 +1585,76 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** RoomProfileDomain */
+        RoomProfileDomain: {
+            /** @default not_specified */
+            adequacy: components["schemas"]["PurifierAdequacy"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Effective Ach */
+            effective_ach?: number | null;
+            /** Height M */
+            height_m: number;
+            /** Household Id */
+            household_id: string;
+            /** Id */
+            id: string;
+            /** Length M */
+            length_m: number;
+            /** Name */
+            name: string;
+            /** Notes */
+            notes?: string | null;
+            /** Purifier Cadr Cmh */
+            purifier_cadr_cmh?: number | null;
+            /** Recommended Cadr Cfm */
+            recommended_cadr_cfm: number;
+            /** Recommended Cadr Cmh */
+            recommended_cadr_cmh: number;
+            room_type: components["schemas"]["RoomType"];
+            /** Target Ach */
+            target_ach: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Volume M3 */
+            volume_m3: number;
+            /** Width M */
+            width_m: number;
+        };
+        /**
+         * RoomType
+         * @enum {string}
+         */
+        RoomType: "bedroom" | "living_room" | "children_room" | "kitchen" | "home_office" | "other";
+        /**
+         * SafetyCategory
+         * @enum {string}
+         */
+        SafetyCategory: "general_environmental_guidance" | "needs_more_context" | "medical_boundary" | "unsupported_request" | "service_unavailable";
+        /** SourceControlGuidance */
+        SourceControlGuidance: {
+            /** Action Steps */
+            action_steps: string[];
+            /** Applicable Rooms */
+            applicable_rooms: components["schemas"]["RoomType"][];
+            budget_tier: components["schemas"]["BudgetTier"];
+            /** Category */
+            category: string;
+            /** Id */
+            id: string;
+            /** Impact Summary */
+            impact_summary: string;
+            /** Scientific Evidence */
+            scientific_evidence: string;
+            /** Title */
+            title: string;
+        };
         /** StationInfo */
         StationInfo: {
             /** Approximate Distance Km */
@@ -1001,12 +1725,54 @@ export interface components {
          * @enum {string}
          */
         TemperatureUnit: "celsius" | "fahrenheit";
+        /**
+         * TransportMode
+         * @enum {string}
+         */
+        TransportMode: "metro_rail" | "bus_cng" | "bus_electric" | "car_petrol" | "car_diesel" | "car_cng" | "two_wheeler_petrol" | "two_wheeler_electric" | "auto_cng" | "bicycle" | "walking";
         /** UnitPreferences */
         UnitPreferences: {
             /** @default km */
             distance: components["schemas"]["DistanceUnit"];
             /** @default celsius */
             temperature: components["schemas"]["TemperatureUnit"];
+        };
+        /** UpdateActivityStatusRequest */
+        UpdateActivityStatusRequest: {
+            action_status: components["schemas"]["ActionStatus"];
+            /**
+             * Note
+             * @description Optional explanation or user note.
+             */
+            note?: string | null;
+            /**
+             * Suggested End
+             * @description Required when action_status is 'rescheduled'.
+             */
+            suggested_end?: string | null;
+            /**
+             * Suggested Start
+             * @description Required when action_status is 'rescheduled'.
+             */
+            suggested_start?: string | null;
+        };
+        /** UpdateRoomRequest */
+        UpdateRoomRequest: {
+            /** Height M */
+            height_m?: number | null;
+            /** Length M */
+            length_m?: number | null;
+            /** Name */
+            name?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Purifier Cadr Cmh */
+            purifier_cadr_cmh?: number | null;
+            room_type?: components["schemas"]["RoomType"] | null;
+            /** Target Ach */
+            target_ach?: number | null;
+            /** Width M */
+            width_m?: number | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -1074,6 +1840,130 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_conversations_api_v1_assistant_conversations_get: {
+        parameters: {
+            query?: {
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDomain"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_conversation_api_v1_assistant_conversations__conversation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_conversation_messages_api_v1_assistant_conversations__conversation_id__messages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDomain"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_message_api_v1_assistant_messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantMessageResponse"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -1447,6 +2337,277 @@ export interface operations {
             };
         };
     };
+    compare_commute_modes_api_v1_impact_commute_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommuteComparisonRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommuteComparisonResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    calculate_exposure_proxy_api_v1_impact_exposure_proxy_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExposureProxyRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExposureProxyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_emission_factors_api_v1_impact_factors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmissionFactorDomain"][];
+                };
+            };
+        };
+    };
+    estimate_cadr_api_v1_indoor_estimate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EstimateCADRRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstimateCADRResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_source_control_guidance_api_v1_indoor_guidance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceControlGuidance"][];
+                };
+            };
+        };
+    };
+    list_room_profiles_api_v1_indoor_rooms_get: {
+        parameters: {
+            query?: {
+                /** @description Optional explicit household ID filter. */
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomProfileDomain"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_room_profile_api_v1_indoor_rooms_post: {
+        parameters: {
+            query?: {
+                /** @description Optional explicit household ID target. */
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRoomRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomProfileDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_room_profile_api_v1_indoor_rooms__room_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_room_profile_api_v1_indoor_rooms__room_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRoomRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomProfileDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_locations_api_v1_locations_search_get: {
         parameters: {
             query: {
@@ -1515,6 +2676,108 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_OptionsOut_"];
+                };
+            };
+        };
+    };
+    update_activity_status_api_v1_plans_activities__activity_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                activity_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateActivityStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityItemDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_daily_plan_api_v1_plans_daily_get: {
+        parameters: {
+            query?: {
+                /** @description Date for the plan (YYYY-MM-DD). Defaults to current date in Delhi. */
+                plan_date?: string | null;
+                /** @description Optional explicit household ID filter. */
+                household_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyPlanDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_daily_plan_api_v1_plans_daily_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreatePlanRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyPlanDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

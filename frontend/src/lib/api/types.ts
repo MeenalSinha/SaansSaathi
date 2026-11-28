@@ -26,3 +26,36 @@ export type StationInfo = S["StationInfo"];
 export type RecommendationItem = S["RecommendationItem"];
 export type RecommendationEvaluationRequest = S["RecommendationEvaluationRequest"];
 export type RecommendationEvaluationResponse = S["RecommendationEvaluationResponse"];
+
+export type DailyPlanDomain = S["DailyPlanDomain"];
+export type ActivityItemDomain = S["ActivityItemDomain"];
+export type CreatePlanRequest = S["CreatePlanRequest"];
+export type UpdateActivityStatusRequest = S["UpdateActivityStatusRequest"];
+export type ActionStatus = S["ActionStatus"];
+export type ActivityType = S["ActivityType"];
+export type PlanStatus = S["PlanStatus"];
+
+export type RoomProfileDomain = S["RoomProfileDomain"];
+export type CreateRoomRequest = S["CreateRoomRequest"];
+export type UpdateRoomRequest = S["UpdateRoomRequest"];
+export type EstimateCADRRequest = S["EstimateCADRRequest"];
+export type EstimateCADRResponse = S["EstimateCADRResponse"];
+export type SourceControlGuidance = S["SourceControlGuidance"];
+export type RoomType = S["RoomType"];
+export type BudgetTier = S["BudgetTier"];
+export type PurifierAdequacy = S["PurifierAdequacy"];
+
+export type AssistantMessageResponse = S["AssistantMessageResponse"];
+export type AssistantMessagePayload = S["AssistantMessagePayload"];
+export type ConversationDomain = S["ConversationDomain"];
+export type MessageDomain = S["MessageDomain"];
+export type CreateMessageRequest = S["CreateMessageRequest"];
+export type SafetyCategory = S["SafetyCategory"];
+
+export type CommuteComparisonRequest = S["CommuteComparisonRequest"];
+export type CommuteComparisonResponse = S["CommuteComparisonResponse"];
+export type EmissionFactorDomain = S["EmissionFactorDomain"];
+export type ExposureProxyRequest = S["ExposureProxyRequest"];
+export type ExposureProxyResponse = S["ExposureProxyResponse"];
+export type ExposureSegment = S["ExposureSegment"];
+export type TransportMode = S["TransportMode"];

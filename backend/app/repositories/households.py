@@ -47,6 +47,8 @@ class HouseholdRepository:
         row["household_preferences"] = _one(row.get("household_preferences"))
         row["commute_profiles"] = _one(row.get("commute_profiles"))
         locations = row.get("saved_locations") or []
+        if isinstance(locations, dict):
+            locations = [locations]
         row["saved_locations"] = next((x for x in locations if x.get("is_primary")), None) or (
             locations[0] if locations else None
         )

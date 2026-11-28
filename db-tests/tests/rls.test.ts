@@ -61,6 +61,12 @@ describe("RLS writes", () => {
     await expect(as(db, bob, () => db.query(
       "insert into public.saved_locations (household_id,label,city,country_code,precision_level,is_primary) values ($1,'x','y','IN','locality',false)", [hAlice]))
     ).rejects.toThrow(/row-level security/);
+    await expect(as(db, bob, () => db.query(
+      "insert into public.daily_plans (household_id,plan_date,status,input_context_hash,summary) values ($1,'2026-11-28','active','hash','summary')", [hAlice]))
+    ).rejects.toThrow(/row-level security/);
+    await expect(as(db, bob, () => db.query(
+      "insert into public.room_profiles (household_id,name,room_type,length_m,width_m,height_m) values ($1,'Bedroom','bedroom',4.0,3.5,3.0)", [hAlice]))
+    ).rejects.toThrow(/row-level security/);
   });
   it("direct inserts into households and memberships are impossible for users", async () => {
     await expect(as(db, bob, () => db.query("insert into public.households (timezone) values ('Asia/Kolkata')"))).rejects.toThrow();
@@ -140,6 +146,60 @@ describe("Environmental & Recommendation RLS", () => {
 
     const bobSnapshots = await as(db, bob, () => db.query("select * from public.environment_snapshots where household_id=$1", [hAlice]));
     expect(bobSnapshots.rows.length).toBe(0);
+
+    // Phase 9: Test conversation and message isolation
+    const convAlice = await as(db, alice, () =>
+      db.query<{ id: string }>(
+        "insert into public.conversations (household_id, title) values ($1, 'Smog Advisory') returning id",
+        [hAlice],
+      ),
+    );
+    const convId = convAlice.rows[0].id;
+    await as(db, alice, () =>
+      db.query(
+        "insert into public.messages (conversation_id, role, content) values ($1, 'user', 'What is AQI today?')",
+        [convId],
+      ),
+    );
+
+    // Carol (member of Alice's household) can view conversation and messages
+    const carolConv = await as(db, carol, () =>
+      db.query("select * from public.conversations where household_id=$1", [hAlice]),
+    );
+    expect(carolConv.rows.length).toBe(1);
+
+    const carolMsg = await as(db, carol, () =>
+      db.query("select * from public.messages where conversation_id=$1", [convId]),
+    );
+    expect(carolMsg.rows.length).toBe(1);
+
+    // Bob (different household) gets 0 rows
+    const bobConv = await as(db, bob, () =>
+      db.query("select * from public.conversations where household_id=$1", [hAlice]),
+    );
+    expect(bobConv.rows.length).toBe(0);
+
+    const bobMsg = await as(db, bob, () =>
+      db.query("select * from public.messages where conversation_id=$1", [convId]),
+    );
+    expect(bobMsg.rows.length).toBe(0);
+
+    // Phase 10: Test impact estimates isolation
+    await as(db, alice, () =>
+      db.query(
+        "insert into public.impact_estimates (household_id, calculation_type, inputs, results) values ($1, 'commute_modal_shift', '{\"distance\":10}', '{\"saved_co2\":500}')",
+        [hAlice],
+      ),
+    );
+    const carolImpact = await as(db, carol, () =>
+      db.query("select * from public.impact_estimates where household_id=$1", [hAlice]),
+    );
+    expect(carolImpact.rows.length).toBe(1);
+
+    const bobImpact = await as(db, bob, () =>
+      db.query("select * from public.impact_estimates where household_id=$1", [hAlice]),
+    );
+    expect(bobImpact.rows.length).toBe(0);
 
     // Anon is denied permission
     await expect(as(db, null, () => db.query("select * from public.recommendation_evaluations"), "anon")).rejects.toThrow(/permission denied/);

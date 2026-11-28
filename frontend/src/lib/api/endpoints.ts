@@ -1,7 +1,21 @@
 import type { ApiClient } from "./client";
 import type {
+  ActivityItemDomain,
+  AssistantMessageResponse,
+  CommuteComparisonRequest,
+  CommuteComparisonResponse,
+  ConversationDomain,
   CoverageInfo,
+  CreateMessageRequest,
+  CreatePlanRequest,
+  CreateRoomRequest,
+  DailyPlanDomain,
+  EmissionFactorDomain,
   EnvironmentalSummaryResponse,
+  EstimateCADRRequest,
+  EstimateCADRResponse,
+  ExposureProxyRequest,
+  ExposureProxyResponse,
   HourlyForecastPoint,
   HouseholdCreate,
   HouseholdOut,
@@ -10,10 +24,15 @@ import type {
   LiveOut,
   LocationSearchResult,
   MeOut,
+  MessageDomain,
   OptionsOut,
   ReadyOut,
   RecommendationEvaluationRequest,
   RecommendationEvaluationResponse,
+  RoomProfileDomain,
+  SourceControlGuidance,
+  UpdateActivityStatusRequest,
+  UpdateRoomRequest,
   WeatherSummary,
 } from "./types";
 
@@ -84,4 +103,70 @@ export const api = {
     }),
   listRecommendationRules: (c: ApiClient, signal?: AbortSignal) =>
     c.request<Array<Record<string, unknown>>>("recommendations/rules", { signal }),
+  getDailyPlan: (
+    c: ApiClient,
+    query?: { plan_date?: string; household_id?: string },
+    signal?: AbortSignal,
+  ) =>
+    c.request<DailyPlanDomain>("plans/daily", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  generateDailyPlan: (c: ApiClient, body?: CreatePlanRequest, signal?: AbortSignal) =>
+    c.request<DailyPlanDomain>("plans/daily", { method: "POST", body: body ?? {}, signal }),
+  updateActivityStatus: (
+    c: ApiClient,
+    activityId: string,
+    body: UpdateActivityStatusRequest,
+    signal?: AbortSignal,
+  ) =>
+    c.request<ActivityItemDomain>(`plans/activities/${activityId}`, {
+      method: "PATCH",
+      body,
+      signal,
+    }),
+  estimateCADR: (c: ApiClient, body: EstimateCADRRequest, signal?: AbortSignal) =>
+    c.request<EstimateCADRResponse>("indoor/estimate", { method: "POST", body, signal }),
+  getSourceControlGuidance: (
+    c: ApiClient,
+    query?: { room_type?: string; budget_tier?: string },
+    signal?: AbortSignal,
+  ) =>
+    c.request<SourceControlGuidance[]>("indoor/guidance", {
+      query: query as Record<string, string | number | undefined>,
+      signal,
+    }),
+  listRooms: (c: ApiClient, householdId?: string, signal?: AbortSignal) =>
+    c.request<RoomProfileDomain[]>("indoor/rooms", {
+      query: householdId ? { household_id: householdId } : undefined,
+      signal,
+    }),
+  createRoom: (c: ApiClient, body: CreateRoomRequest, householdId?: string, signal?: AbortSignal) =>
+    c.request<RoomProfileDomain>("indoor/rooms", {
+      method: "POST",
+      body,
+      query: householdId ? { household_id: householdId } : undefined,
+      signal,
+    }),
+  updateRoom: (c: ApiClient, roomId: string, body: UpdateRoomRequest, signal?: AbortSignal) =>
+    c.request<RoomProfileDomain>(`indoor/rooms/${roomId}`, { method: "PATCH", body, signal }),
+  deleteRoom: (c: ApiClient, roomId: string, signal?: AbortSignal) =>
+    c.request<void>(`indoor/rooms/${roomId}`, { method: "DELETE", signal }),
+  sendAssistantMessage: (c: ApiClient, body: CreateMessageRequest, signal?: AbortSignal) =>
+    c.request<AssistantMessageResponse>("assistant/messages", { method: "POST", body, signal }),
+  listConversations: (c: ApiClient, householdId?: string, signal?: AbortSignal) =>
+    c.request<ConversationDomain[]>("assistant/conversations", {
+      query: householdId ? { household_id: householdId } : undefined,
+      signal,
+    }),
+  getConversationMessages: (c: ApiClient, convId: string, signal?: AbortSignal) =>
+    c.request<MessageDomain[]>(`assistant/conversations/${convId}/messages`, { signal }),
+  deleteConversation: (c: ApiClient, convId: string, signal?: AbortSignal) =>
+    c.request<void>(`assistant/conversations/${convId}`, { method: "DELETE", signal }),
+  calculateExposureProxy: (c: ApiClient, body: ExposureProxyRequest, signal?: AbortSignal) =>
+    c.request<ExposureProxyResponse>("impact/exposure-proxy", { method: "POST", body, signal }),
+  compareCommute: (c: ApiClient, body: CommuteComparisonRequest, signal?: AbortSignal) =>
+    c.request<CommuteComparisonResponse>("impact/commute", { method: "POST", body, signal }),
+  listEmissionFactors: (c: ApiClient, signal?: AbortSignal) =>
+    c.request<EmissionFactorDomain[]>("impact/factors", { signal }),
 };

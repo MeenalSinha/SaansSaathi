@@ -396,6 +396,340 @@
         "title": "BudgetTier",
         "type": "string"
       },
+      "CommunityDashboardSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "active_initiatives": {
+            "items": {
+              "$ref": "#/components/schemas/CommunityInitiativeDomain"
+            },
+            "title": "Active Initiatives",
+            "type": "array"
+          },
+          "current_user_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommunityRole"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "group": {
+            "$ref": "#/components/schemas/CommunityGroupDomain"
+          },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "pending_reports_count": {
+            "title": "Pending Reports Count",
+            "type": "integer"
+          },
+          "recent_approved_reports": {
+            "items": {
+              "$ref": "#/components/schemas/CommunityReportDomain"
+            },
+            "title": "Recent Approved Reports",
+            "type": "array"
+          }
+        },
+        "required": [
+          "group",
+          "member_count",
+          "pending_reports_count",
+          "recent_approved_reports",
+          "active_initiatives"
+        ],
+        "title": "CommunityDashboardSummary",
+        "type": "object"
+      },
+      "CommunityGroupDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "default": "Delhi NCR",
+            "title": "City",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "locality": {
+            "title": "Locality",
+            "type": "string"
+          },
+          "member_count": {
+            "default": 0,
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Slug",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "locality",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CommunityGroupDomain",
+        "type": "object"
+      },
+      "CommunityInitiativeDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "action_type": {
+            "$ref": "#/components/schemas/InitiativeActionType"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "description": {
+            "maxLength": 2000,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "pledge_count": {
+            "default": 0,
+            "title": "Pledge Count",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InitiativeStatus",
+            "default": "upcoming"
+          },
+          "target_date": {
+            "format": "date",
+            "title": "Target Date",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 150,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "user_pledged": {
+            "default": false,
+            "title": "User Pledged",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "group_id",
+          "title",
+          "description",
+          "target_date",
+          "action_type",
+          "created_at"
+        ],
+        "title": "CommunityInitiativeDomain",
+        "type": "object"
+      },
+      "CommunityMembershipDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "joined_at": {
+            "format": "date-time",
+            "title": "Joined At",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/CommunityRole",
+            "default": "member"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "group_id",
+          "user_id",
+          "joined_at"
+        ],
+        "title": "CommunityMembershipDomain",
+        "type": "object"
+      },
+      "CommunityReportDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/ReportCategory"
+          },
+          "coarse_locality": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Coarse Locality",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ReportSeverity",
+            "default": "medium"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus",
+            "default": "pending_review"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "group_id",
+          "user_id",
+          "category",
+          "coarse_locality",
+          "description",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CommunityReportDomain",
+        "type": "object"
+      },
+      "CommunityRole": {
+        "enum": [
+          "member",
+          "moderator",
+          "admin"
+        ],
+        "title": "CommunityRole",
+        "type": "string"
+      },
       "CommuteComparisonRequest": {
         "additionalProperties": false,
         "properties": {
@@ -750,6 +1084,45 @@
         "title": "CoverageInfo",
         "type": "object"
       },
+      "CreateInitiativeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action_type": {
+            "$ref": "#/components/schemas/InitiativeActionType"
+          },
+          "description": {
+            "maxLength": 2000,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "target_date": {
+            "format": "date",
+            "title": "Target Date",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 150,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id",
+          "title",
+          "description",
+          "target_date",
+          "action_type"
+        ],
+        "title": "CreateInitiativeRequest",
+        "type": "object"
+      },
       "CreateMessageRequest": {
         "additionalProperties": false,
         "properties": {
@@ -818,6 +1191,55 @@
           }
         },
         "title": "CreatePlanRequest",
+        "type": "object"
+      },
+      "CreateReportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/ReportCategory"
+          },
+          "coarse_locality": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Coarse Locality",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ReportSeverity",
+            "default": "medium"
+          }
+        },
+        "required": [
+          "group_id",
+          "category",
+          "coarse_locality",
+          "description"
+        ],
+        "title": "CreateReportRequest",
         "type": "object"
       },
       "CreateRoomRequest": {
@@ -2191,6 +2613,77 @@
         "title": "HouseholdUpdate",
         "type": "object"
       },
+      "InitiativeActionType": {
+        "enum": [
+          "carpool",
+          "tree_canopy_wash",
+          "anti_idling",
+          "cyclothon",
+          "clean_cooking_advocacy",
+          "other"
+        ],
+        "title": "InitiativeActionType",
+        "type": "string"
+      },
+      "InitiativeParticipationDomain": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "initiative_id": {
+            "format": "uuid",
+            "title": "Initiative Id",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ParticipationStatus",
+            "default": "pledged"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "initiative_id",
+          "user_id",
+          "created_at"
+        ],
+        "title": "InitiativeParticipationDomain",
+        "type": "object"
+      },
+      "InitiativeStatus": {
+        "enum": [
+          "upcoming",
+          "active",
+          "completed",
+          "cancelled"
+        ],
+        "title": "InitiativeStatus",
+        "type": "string"
+      },
       "LiveOut": {
         "properties": {
           "environment": {
@@ -2655,6 +3148,33 @@
         "title": "Meta",
         "type": "object"
       },
+      "ModerateReportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "pattern": "^(approve|reject|flag)$",
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ModerateReportRequest",
+        "type": "object"
+      },
       "OptionsOut": {
         "properties": {
           "commute_modes": {
@@ -2783,6 +3303,15 @@
         "title": "OtherActivity",
         "type": "string"
       },
+      "ParticipationStatus": {
+        "enum": [
+          "pledged",
+          "completed",
+          "cancelled"
+        ],
+        "title": "ParticipationStatus",
+        "type": "string"
+      },
       "PlanStatus": {
         "enum": [
           "draft",
@@ -2792,6 +3321,33 @@
         ],
         "title": "PlanStatus",
         "type": "string"
+      },
+      "PledgeInitiativeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "household_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Id"
+          },
+          "initiative_id": {
+            "format": "uuid",
+            "title": "Initiative Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "initiative_id"
+        ],
+        "title": "PledgeInitiativeRequest",
+        "type": "object"
       },
       "Pollutant": {
         "enum": [
@@ -3319,6 +3875,39 @@
         ],
         "title": "RecommendationItem",
         "type": "object"
+      },
+      "ReportCategory": {
+        "enum": [
+          "smoke_plume",
+          "waste_burning",
+          "construction_dust",
+          "road_dust",
+          "biomass_burning",
+          "industrial_emission",
+          "other"
+        ],
+        "title": "ReportCategory",
+        "type": "string"
+      },
+      "ReportSeverity": {
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "severe"
+        ],
+        "title": "ReportSeverity",
+        "type": "string"
+      },
+      "ReportStatus": {
+        "enum": [
+          "pending_review",
+          "approved",
+          "flagged",
+          "rejected"
+        ],
+        "title": "ReportStatus",
+        "type": "string"
       },
       "RoomProfileDomain": {
         "properties": {
@@ -4320,6 +4909,523 @@
         "summary": "Send Message",
         "tags": [
           "assistant"
+        ]
+      }
+    },
+    "/api/v1/community/groups": {
+      "get": {
+        "description": "List all available neighbourhood air collectives in Delhi NCR.",
+        "operationId": "list_groups_api_v1_community_groups_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityGroupDomain"
+                  },
+                  "title": "Response List Groups Api V1 Community Groups Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Groups",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/groups/{group_id}": {
+      "get": {
+        "description": "Retrieve details and member count for a specific community collective.",
+        "operationId": "get_group_api_v1_community_groups__group_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityGroupDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Group",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/groups/{group_id}/dashboard": {
+      "get": {
+        "description": "Get community dashboard including members, approved reports, and initiatives.",
+        "operationId": "get_dashboard_api_v1_community_groups__group_id__dashboard_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityDashboardSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Dashboard",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/groups/{group_id}/initiatives": {
+      "get": {
+        "description": "List collective clean air initiatives for a community collective.",
+        "operationId": "list_initiatives_api_v1_community_groups__group_id__initiatives_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityInitiativeDomain"
+                  },
+                  "title": "Response List Initiatives Api V1 Community Groups  Group Id  Initiatives Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Initiatives",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/groups/{group_id}/join": {
+      "post": {
+        "description": "Join a neighbourhood air collective as an active member.",
+        "operationId": "join_group_api_v1_community_groups__group_id__join_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "household_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Household Id"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityMembershipDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Join Group",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/groups/{group_id}/reports": {
+      "get": {
+        "description": "List pollution reports for a community group.",
+        "operationId": "list_reports_api_v1_community_groups__group_id__reports_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ReportStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityReportDomain"
+                  },
+                  "title": "Response List Reports Api V1 Community Groups  Group Id  Reports Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Reports",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/initiatives": {
+      "post": {
+        "description": "Launch a collective action initiative. Requires moderator or admin role.",
+        "operationId": "create_initiative_api_v1_community_initiatives_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInitiativeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityInitiativeDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Initiative",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/initiatives/pledge": {
+      "post": {
+        "description": "Pledge household or personal participation in a clean air initiative.",
+        "operationId": "pledge_initiative_api_v1_community_initiatives_pledge_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PledgeInitiativeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitiativeParticipationDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Pledge Initiative",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/reports": {
+      "post": {
+        "description": "Submit a localized air pollution source report (smoke, waste burning, dust).",
+        "operationId": "create_report_api_v1_community_reports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityReportDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Report",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/reports/{report_id}/moderate": {
+      "post": {
+        "description": "Moderate a community report (Approve, Reject, or Flag). Requires moderator or admin.",
+        "operationId": "moderate_report_api_v1_community_reports__report_id__moderate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Report Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerateReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityReportDomain"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Moderate Report",
+        "tags": [
+          "community"
         ]
       }
     },

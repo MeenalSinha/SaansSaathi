@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     assistant,
+    community,
     environment,
     family,
     health,
@@ -30,3 +31,4 @@ api_router.include_router(indoor.router)
 api_router.include_router(assistant.router)
 api_router.include_router(impact.router)
 api_router.include_router(family.router)
+api_router.include_router(community.router)

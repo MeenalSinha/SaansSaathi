@@ -4,10 +4,17 @@ import type {
   AssistantMessageResponse,
   CommuteComparisonRequest,
   CommuteComparisonResponse,
+  CommunityDashboardSummary,
+  CommunityGroupDomain,
+  CommunityInitiativeDomain,
+  CommunityMembershipDomain,
+  CommunityReportDomain,
   ConversationDomain,
   CoverageInfo,
+  CreateInitiativeRequest,
   CreateMessageRequest,
   CreatePlanRequest,
+  CreateReportRequest,
   CreateRoomRequest,
   DailyPlanDomain,
   EmissionFactorDomain,
@@ -24,11 +31,14 @@ import type {
   HouseholdOut,
   HouseholdSummary,
   HouseholdUpdate,
+  InitiativeParticipationDomain,
   LiveOut,
   LocationSearchResult,
   MeOut,
   MessageDomain,
+  ModerateReportRequest,
   OptionsOut,
+  PledgeInitiativeRequest,
   ReadyOut,
   RecommendationEvaluationRequest,
   RecommendationEvaluationResponse,
@@ -198,5 +208,37 @@ export const api = {
     c.request<FamilyRecommendationCard[]>("family/recommendations", {
       query: query as Record<string, string | number | undefined>,
       signal,
+    }),
+  listCommunityGroups: (c: ApiClient, signal?: AbortSignal) =>
+    c.request<CommunityGroupDomain[]>("community/groups", { signal }),
+  getCommunityGroup: (c: ApiClient, groupId: string, signal?: AbortSignal) =>
+    c.request<CommunityGroupDomain>(`community/groups/${groupId}`, { signal }),
+  joinCommunityGroup: (c: ApiClient, groupId: string, householdId?: string) =>
+    c.request<CommunityMembershipDomain>(`community/groups/${groupId}/join`, {
+      method: "POST",
+      query: householdId ? { household_id: householdId } : undefined,
+    }),
+  getCommunityDashboard: (c: ApiClient, groupId: string, signal?: AbortSignal) =>
+    c.request<CommunityDashboardSummary>(`community/groups/${groupId}/dashboard`, { signal }),
+  createCommunityReport: (c: ApiClient, body: CreateReportRequest) =>
+    c.request<CommunityReportDomain>("community/reports", { method: "POST", body }),
+  listCommunityReports: (c: ApiClient, groupId: string, status?: string, signal?: AbortSignal) =>
+    c.request<CommunityReportDomain[]>(`community/groups/${groupId}/reports`, {
+      query: status ? { status } : undefined,
+      signal,
+    }),
+  moderateCommunityReport: (c: ApiClient, reportId: string, body: ModerateReportRequest) =>
+    c.request<CommunityReportDomain>(`community/reports/${reportId}/moderate`, {
+      method: "POST",
+      body,
+    }),
+  listCommunityInitiatives: (c: ApiClient, groupId: string, signal?: AbortSignal) =>
+    c.request<CommunityInitiativeDomain[]>(`community/groups/${groupId}/initiatives`, { signal }),
+  createCommunityInitiative: (c: ApiClient, body: CreateInitiativeRequest) =>
+    c.request<CommunityInitiativeDomain>("community/initiatives", { method: "POST", body }),
+  pledgeCommunityInitiative: (c: ApiClient, body: PledgeInitiativeRequest) =>
+    c.request<InitiativeParticipationDomain>("community/initiatives/pledge", {
+      method: "POST",
+      body,
     }),
 };

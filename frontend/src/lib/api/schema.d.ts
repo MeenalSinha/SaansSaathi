@@ -101,6 +101,206 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/community/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Groups
+         * @description List all available neighbourhood air collectives in Delhi NCR.
+         */
+        get: operations["list_groups_api_v1_community_groups_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/groups/{group_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Group
+         * @description Retrieve details and member count for a specific community collective.
+         */
+        get: operations["get_group_api_v1_community_groups__group_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/groups/{group_id}/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Dashboard
+         * @description Get community dashboard including members, approved reports, and initiatives.
+         */
+        get: operations["get_dashboard_api_v1_community_groups__group_id__dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/groups/{group_id}/initiatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Initiatives
+         * @description List collective clean air initiatives for a community collective.
+         */
+        get: operations["list_initiatives_api_v1_community_groups__group_id__initiatives_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/groups/{group_id}/join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Join Group
+         * @description Join a neighbourhood air collective as an active member.
+         */
+        post: operations["join_group_api_v1_community_groups__group_id__join_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/groups/{group_id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Reports
+         * @description List pollution reports for a community group.
+         */
+        get: operations["list_reports_api_v1_community_groups__group_id__reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/initiatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Initiative
+         * @description Launch a collective action initiative. Requires moderator or admin role.
+         */
+        post: operations["create_initiative_api_v1_community_initiatives_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/initiatives/pledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pledge Initiative
+         * @description Pledge household or personal participation in a clean air initiative.
+         */
+        post: operations["pledge_initiative_api_v1_community_initiatives_pledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Report
+         * @description Submit a localized air pollution source report (smoke, waste burning, dust).
+         */
+        post: operations["create_report_api_v1_community_reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/community/reports/{report_id}/moderate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Moderate Report
+         * @description Moderate a community report (Approve, Reject, or Flag). Requires moderator or admin.
+         */
+        post: operations["moderate_report_api_v1_community_reports__report_id__moderate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/environment/coverage": {
         parameters: {
             query?: never;
@@ -774,6 +974,170 @@ export interface components {
          * @enum {string}
          */
         BudgetTier: "no_cost" | "affordable" | "higher_cost";
+        /** CommunityDashboardSummary */
+        CommunityDashboardSummary: {
+            /** Active Initiatives */
+            active_initiatives: components["schemas"]["CommunityInitiativeDomain"][];
+            current_user_role?: components["schemas"]["CommunityRole"] | null;
+            group: components["schemas"]["CommunityGroupDomain"];
+            /** Member Count */
+            member_count: number;
+            /** Pending Reports Count */
+            pending_reports_count: number;
+            /** Recent Approved Reports */
+            recent_approved_reports: components["schemas"]["CommunityReportDomain"][];
+        };
+        /** CommunityGroupDomain */
+        CommunityGroupDomain: {
+            /**
+             * City
+             * @default Delhi NCR
+             */
+            city: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Locality */
+            locality: string;
+            /**
+             * Member Count
+             * @default 0
+             */
+            member_count: number;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** CommunityInitiativeDomain */
+        CommunityInitiativeDomain: {
+            action_type: components["schemas"]["InitiativeActionType"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Pledge Count
+             * @default 0
+             */
+            pledge_count: number;
+            /** @default upcoming */
+            status: components["schemas"]["InitiativeStatus"];
+            /**
+             * Target Date
+             * Format: date
+             */
+            target_date: string;
+            /** Title */
+            title: string;
+            /**
+             * User Pledged
+             * @default false
+             */
+            user_pledged: boolean;
+        };
+        /** CommunityMembershipDomain */
+        CommunityMembershipDomain: {
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            /** Household Id */
+            household_id?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Joined At
+             * Format: date-time
+             */
+            joined_at: string;
+            /** @default member */
+            role: components["schemas"]["CommunityRole"];
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /** CommunityReportDomain */
+        CommunityReportDomain: {
+            category: components["schemas"]["ReportCategory"];
+            /** Coarse Locality */
+            coarse_locality: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Description */
+            description: string;
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            /** Household Id */
+            household_id?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** @default medium */
+            severity: components["schemas"]["ReportSeverity"];
+            /** @default pending_review */
+            status: components["schemas"]["ReportStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /**
+         * CommunityRole
+         * @enum {string}
+         */
+        CommunityRole: "member" | "moderator" | "admin";
         /** CommuteComparisonRequest */
         CommuteComparisonRequest: {
             /** @default metro_rail */
@@ -905,6 +1269,24 @@ export interface components {
              */
             weather_available: boolean;
         };
+        /** CreateInitiativeRequest */
+        CreateInitiativeRequest: {
+            action_type: components["schemas"]["InitiativeActionType"];
+            /** Description */
+            description: string;
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            /**
+             * Target Date
+             * Format: date
+             */
+            target_date: string;
+            /** Title */
+            title: string;
+        };
         /** CreateMessageRequest */
         CreateMessageRequest: {
             /** Conversation Id */
@@ -926,6 +1308,23 @@ export interface components {
              * @description Plan date (YYYY-MM-DD). Defaults to today in Asia/Kolkata.
              */
             plan_date?: string | null;
+        };
+        /** CreateReportRequest */
+        CreateReportRequest: {
+            category: components["schemas"]["ReportCategory"];
+            /** Coarse Locality */
+            coarse_locality: string;
+            /** Description */
+            description: string;
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            /** Household Id */
+            household_id?: string | null;
+            /** @default medium */
+            severity: components["schemas"]["ReportSeverity"];
         };
         /** CreateRoomRequest */
         CreateRoomRequest: {
@@ -1395,6 +1794,43 @@ export interface components {
             preferred_language: string;
             unit_preferences?: components["schemas"]["UnitPreferences"];
         };
+        /**
+         * InitiativeActionType
+         * @enum {string}
+         */
+        InitiativeActionType: "carpool" | "tree_canopy_wash" | "anti_idling" | "cyclothon" | "clean_cooking_advocacy" | "other";
+        /** InitiativeParticipationDomain */
+        InitiativeParticipationDomain: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Household Id */
+            household_id?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Initiative Id
+             * Format: uuid
+             */
+            initiative_id: string;
+            /** @default pledged */
+            status: components["schemas"]["ParticipationStatus"];
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /**
+         * InitiativeStatus
+         * @enum {string}
+         */
+        InitiativeStatus: "upcoming" | "active" | "completed" | "cancelled";
         /** LiveOut */
         LiveOut: {
             /** Environment */
@@ -1542,6 +1978,13 @@ export interface components {
             /** Request Id */
             request_id?: string | null;
         };
+        /** ModerateReportRequest */
+        ModerateReportRequest: {
+            /** Action */
+            action: string;
+            /** Reason */
+            reason?: string | null;
+        };
         /** OptionsOut */
         OptionsOut: {
             /** Commute Modes */
@@ -1585,10 +2028,25 @@ export interface components {
          */
         OtherActivity: "outdoor_play" | "walking_for_leisure" | "outdoor_work" | "market_visits" | "community_or_religious_visits";
         /**
+         * ParticipationStatus
+         * @enum {string}
+         */
+        ParticipationStatus: "pledged" | "completed" | "cancelled";
+        /**
          * PlanStatus
          * @enum {string}
          */
         PlanStatus: "draft" | "active" | "superseded" | "expired";
+        /** PledgeInitiativeRequest */
+        PledgeInitiativeRequest: {
+            /** Household Id */
+            household_id?: string | null;
+            /**
+             * Initiative Id
+             * Format: uuid
+             */
+            initiative_id: string;
+        };
         /**
          * Pollutant
          * @enum {string}
@@ -1744,6 +2202,21 @@ export interface components {
             /** Version */
             version: string;
         };
+        /**
+         * ReportCategory
+         * @enum {string}
+         */
+        ReportCategory: "smoke_plume" | "waste_burning" | "construction_dust" | "road_dust" | "biomass_burning" | "industrial_emission" | "other";
+        /**
+         * ReportSeverity
+         * @enum {string}
+         */
+        ReportSeverity: "low" | "medium" | "high" | "severe";
+        /**
+         * ReportStatus
+         * @enum {string}
+         */
+        ReportStatus: "pending_review" | "approved" | "flagged" | "rejected";
         /** RoomProfileDomain */
         RoomProfileDomain: {
             /** @default not_specified */
@@ -2127,6 +2600,319 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AssistantMessageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_groups_api_v1_community_groups_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityGroupDomain"][];
+                };
+            };
+        };
+    };
+    get_group_api_v1_community_groups__group_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityGroupDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_dashboard_api_v1_community_groups__group_id__dashboard_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityDashboardSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_initiatives_api_v1_community_groups__group_id__initiatives_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityInitiativeDomain"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    join_group_api_v1_community_groups__group_id__join_post: {
+        parameters: {
+            query?: {
+                household_id?: string | null;
+            };
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityMembershipDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_reports_api_v1_community_groups__group_id__reports_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["ReportStatus"] | null;
+            };
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityReportDomain"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_initiative_api_v1_community_initiatives_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateInitiativeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityInitiativeDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pledge_initiative_api_v1_community_initiatives_pledge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PledgeInitiativeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InitiativeParticipationDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_report_api_v1_community_reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityReportDomain"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    moderate_report_api_v1_community_reports__report_id__moderate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerateReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityReportDomain"];
                 };
             };
             /** @description Validation Error */

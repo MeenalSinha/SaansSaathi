@@ -17,6 +17,7 @@ from app.integrations.supabase_rest import SupabaseRest
 from app.repositories.households import HouseholdRepository
 from app.services.account import AccountService
 from app.services.assistant_service import AssistantService
+from app.services.community_service import CommunityService
 from app.services.daily_planner import DailyPlannerService
 from app.services.decision_engine import DecisionEngine
 from app.services.environmental_cache import EnvironmentalCache
@@ -208,3 +209,13 @@ def get_family_service(
 
 
 FamilyProtectionServiceDep = Annotated[FamilyProtectionService, Depends(get_family_service)]
+
+
+def get_community_service(
+    settings: SettingsDep,
+    db: SupabaseRestDep,
+) -> CommunityService:
+    return CommunityService(settings, db)
+
+
+CommunityServiceDep = Annotated[CommunityService, Depends(get_community_service)]

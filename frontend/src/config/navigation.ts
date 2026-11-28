@@ -92,7 +92,7 @@ export const NAV_GROUPS: NavGroup[] = [
         labelKey: "nav.community",
         href: "/community",
         icon: Users,
-        status: "planned",
+        status: "available",
       },
       {
         id: "advisor",

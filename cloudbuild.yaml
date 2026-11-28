@@ -1,0 +1,57 @@
+# =============================================================================
+# Google Cloud Build Pipeline for SaansSaathi Backend
+# Builds, tests, and deploys the FastAPI backend to Google Cloud Run
+# =============================================================================
+
+steps:
+  # 1. Build container image using Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/saansaathi/backend:$SHORT_SHA'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/saansaathi/backend:latest'
+      - '-f'
+      - 'backend/Dockerfile'
+      - 'backend'
+    id: 'build-image'
+
+  # 2. Push image to Google Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '--all-tags'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/saansaathi/backend'
+    id: 'push-image'
+
+  # 3. Deploy to Google Cloud Run (asia-south1 Mumbai region)
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'saansaathi-backend'
+      - '--image=asia-south1-docker.pkg.dev/$PROJECT_ID/saansaathi/backend:$SHORT_SHA'
+      - '--region=asia-south1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--port=8000'
+      - '--min-instances=0'
+      - '--max-instances=10'
+      - '--memory=512Mi'
+      - '--cpu=1'
+      - '--timeout=60s'
+      - '--set-env-vars=APP_ENV=production,LOCATION_COORDINATE_DECIMALS=2'
+      - '--set-secrets=SUPABASE_URL=saansaathi-supabase-url:latest,SUPABASE_ANON_KEY=saansaathi-supabase-anon-key:latest,SUPABASE_SERVICE_ROLE_KEY=saansaathi-supabase-service-role-key:latest,SUPABASE_JWT_JWKS_URL=saansaathi-supabase-jwt-jwks-url:latest,GOOGLE_GENAI_API_KEY=saansaathi-gemini-api-key:latest,CPCB_API_KEY=saansaathi-cpcb-api-key:latest'
+    id: 'deploy-cloud-run'
+
+images:
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/saansaathi/backend:$SHORT_SHA'
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/saansaathi/backend:latest'
+
+substitutions:
+  _REGION: 'asia-south1'
+
+options:
+  logging: CLOUD_LOGGING_ONLY

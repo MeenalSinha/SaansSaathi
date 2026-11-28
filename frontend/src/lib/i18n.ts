@@ -2,7 +2,11 @@ import en from "@messages/en/common.json";
 import hi from "@messages/hi/common.json";
 
 export type Locale = "en" | "hi";
-export const ACTIVE_LOCALE: Locale = "en";
+export let ACTIVE_LOCALE: Locale = "en";
+
+export function setLocale(locale: Locale) {
+  ACTIVE_LOCALE = locale;
+}
 
 type Dict = Record<string, unknown>;
 const catalogs: Record<Locale, Dict> = { en: en as unknown as Dict, hi: hi as unknown as Dict };
@@ -28,12 +32,22 @@ export function t(
   return raw.replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? `{${name}}`));
 }
 
-/** Returns a structured catalog node (for lists of items). English only until Hindi is reviewed. */
-export function tList<T = string>(key: string): T[] {
-  let node: unknown = catalogs.en;
+/** Returns a structured catalog node (for lists of items). Falls back to English if missing in chosen locale. */
+export function tList<T = string>(key: string, locale: Locale = ACTIVE_LOCALE): T[] {
+  let node: unknown = catalogs[locale];
   for (const part of key.split(".")) {
-    if (typeof node !== "object" || node === null) return [];
+    if (typeof node !== "object" || node === null) {
+      node = undefined;
+      break;
+    }
     node = (node as Record<string, unknown>)[part];
+  }
+  if (!Array.isArray(node)) {
+    node = catalogs.en;
+    for (const part of key.split(".")) {
+      if (typeof node !== "object" || node === null) return [];
+      node = (node as Record<string, unknown>)[part];
+    }
   }
   return Array.isArray(node) ? (node as T[]) : [];
 }

@@ -10,10 +10,10 @@ export function Metric({
   hint?: string;
 }) {
   return (
-    <div className="rounded-md border border-border bg-surface-muted/60 p-4">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-1 font-serif text-2xl font-semibold">{value}</dd>
-      {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
+    <div className="rounded-lg border border-border/80 bg-surface-muted/40 p-4 transition-colors">
+      <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">{label}</dt>
+      <dd className="mt-1 font-serif text-2xl font-bold tracking-tight text-foreground">{value}</dd>
+      {hint ? <p className="mt-1 text-xs text-muted/80">{hint}</p> : null}
     </div>
   );
 }

@@ -27,15 +27,15 @@ function formatTime(isoString: string): string {
 function getStatusBadgeClass(status: string): string {
   switch (status) {
     case "accepted":
-      return "bg-emerald-100 text-emerald-800 border-emerald-300";
+      return "bg-emerald-50 text-emerald-900 border-emerald-300 font-semibold";
     case "completed":
-      return "bg-teal-100 text-teal-800 border-teal-300";
+      return "bg-teal-50 text-teal-900 border-teal-300 font-semibold";
     case "rescheduled":
-      return "bg-purple-100 text-purple-800 border-purple-300";
+      return "bg-purple-50 text-purple-900 border-purple-300 font-semibold";
     case "dismissed":
-      return "bg-slate-100 text-slate-600 border-slate-300";
+      return "bg-surface-muted text-muted border-border";
     default:
-      return "bg-blue-100 text-blue-800 border-blue-300";
+      return "bg-info-soft text-info border-info/30 font-semibold";
   }
 }
 
@@ -43,17 +43,17 @@ function getPollutantCategoryBadge(cat: string | null): string {
   switch (cat?.toLowerCase()) {
     case "good":
     case "satisfactory":
-      return "bg-emerald-100 text-emerald-800";
+      return "bg-emerald-50 text-emerald-900 border-emerald-300 border";
     case "moderate":
-      return "bg-amber-100 text-amber-800";
+      return "bg-amber-50 text-amber-950 border-amber-300 border";
     case "poor":
-      return "bg-orange-100 text-orange-800";
+      return "bg-orange-50 text-orange-950 border-orange-300 border";
     case "very poor":
-      return "bg-rose-100 text-rose-800";
+      return "bg-rose-50 text-rose-950 border-rose-300 border";
     case "severe":
-      return "bg-purple-900 text-white";
+      return "bg-red-50 text-red-950 border-red-400 border font-bold";
     default:
-      return "bg-slate-100 text-slate-800";
+      return "bg-surface-muted text-muted border border-border";
   }
 }
 

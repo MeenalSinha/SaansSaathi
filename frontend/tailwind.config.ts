@@ -16,7 +16,11 @@ const config: Config = {
     extend: {
       colors: {
         background: rgb("background"),
-        surface: { DEFAULT: rgb("surface"), muted: rgb("surface-muted") },
+        surface: {
+          DEFAULT: rgb("surface"),
+          muted: rgb("surface-muted"),
+          raised: rgb("surface-raised"),
+        },
         border: { DEFAULT: rgb("border"), strong: rgb("border-strong") },
         foreground: rgb("foreground"),
         muted: rgb("muted"),

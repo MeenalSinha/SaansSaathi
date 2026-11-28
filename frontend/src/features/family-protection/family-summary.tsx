@@ -23,11 +23,11 @@ export function FamilySummaryCard({ summary, onOpenPreferences }: Props) {
   const groups = summary.active_member_groups || {};
 
   return (
-    <Card className="p-6 space-y-6 bg-surface border-border">
+    <Card className="p-6 space-y-6 bg-surface border-border/80 shadow-card">
       {/* Header with Member Groups & Settings Trigger */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+          <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 font-serif">
             <Shield className="w-5 h-5 text-primary" />
             Family Protection Intelligence
           </h3>
@@ -39,7 +39,7 @@ export function FamilySummaryCard({ summary, onOpenPreferences }: Props) {
 
         <button
           onClick={onOpenPreferences}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border bg-surface-raised hover:bg-surface-muted text-foreground transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border bg-surface hover:bg-surface-muted text-foreground transition-colors shadow-xs"
           aria-label="Edit household member group preferences"
         >
           <Settings2 className="w-3.5 h-3.5" />
@@ -50,7 +50,7 @@ export function FamilySummaryCard({ summary, onOpenPreferences }: Props) {
       {/* Composition & Atmospheric Status Bar */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Active Member Groups */}
-        <div className="p-4 rounded-xl bg-surface-raised border border-border space-y-2">
+        <div className="p-4 rounded-xl bg-surface-muted/60 border border-border/80 space-y-2">
           <div className="text-xs font-medium text-muted flex items-center justify-between">
             <span>Household Composition</span>
             {summary.conservative_guidance_active && (

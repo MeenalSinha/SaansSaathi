@@ -7,6 +7,7 @@ import {
   Home,
   LayoutDashboard,
   Leaf,
+  Lock,
   Settings,
   ShieldCheck,
   Users,
@@ -30,29 +31,16 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   {
-    id: "main",
-    labelKey: "nav.groups.main",
+    id: "overview",
+    labelKey: "nav.groups.overview",
     items: [
       {
         id: "overview",
-        labelKey: "nav.overview",
+        labelKey: "nav.dashboard",
         href: "/overview",
         icon: LayoutDashboard,
         status: "available",
       },
-      {
-        id: "household",
-        labelKey: "nav.household",
-        href: "/household",
-        icon: Home,
-        status: "available",
-      },
-    ],
-  },
-  {
-    id: "modules",
-    labelKey: "nav.groups.modules",
-    items: [
       {
         id: "air",
         labelKey: "nav.airIntelligence",
@@ -60,18 +48,17 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Wind,
         status: "available",
       },
+    ],
+  },
+  {
+    id: "household",
+    labelKey: "nav.groups.household",
+    items: [
       {
         id: "plan",
         labelKey: "nav.dailyPlan",
         href: "/daily-plan",
         icon: CalendarCheck,
-        status: "available",
-      },
-      {
-        id: "indoor",
-        labelKey: "nav.indoorAir",
-        href: "/indoor-air",
-        icon: Activity,
         status: "available",
       },
       {
@@ -82,24 +69,50 @@ export const NAV_GROUPS: NavGroup[] = [
         status: "available",
       },
       {
+        id: "indoor",
+        labelKey: "nav.indoorAir",
+        href: "/indoor-air",
+        icon: Activity,
+        status: "available",
+      },
+      {
+        id: "household",
+        labelKey: "nav.householdProfile",
+        href: "/household",
+        icon: Home,
+        status: "available",
+      },
+    ],
+  },
+  {
+    id: "intelligence",
+    labelKey: "nav.groups.intelligence",
+    items: [
+      {
+        id: "advisor",
+        labelKey: "nav.aiAdvisor",
+        href: "/ai-advisor",
+        icon: Bot,
+        status: "available",
+      },
+      {
         id: "impact",
         labelKey: "nav.commuteImpact",
         href: "/commute-impact",
         icon: Leaf,
         status: "available",
       },
+    ],
+  },
+  {
+    id: "community",
+    labelKey: "nav.groups.community",
+    items: [
       {
         id: "community",
         labelKey: "nav.community",
         href: "/community",
         icon: Users,
-        status: "available",
-      },
-      {
-        id: "advisor",
-        labelKey: "nav.aiAdvisor",
-        href: "/ai-advisor",
-        icon: Bot,
         status: "available",
       },
       {
@@ -112,14 +125,21 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    id: "account",
-    labelKey: "nav.groups.account",
+    id: "preferences",
+    labelKey: "nav.groups.preferences",
     items: [
       {
         id: "settings",
         labelKey: "nav.settings",
         href: "/settings",
         icon: Settings,
+        status: "available",
+      },
+      {
+        id: "privacy",
+        labelKey: "nav.privacy",
+        href: "/settings#privacy",
+        icon: Lock,
         status: "available",
       },
     ],

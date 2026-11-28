@@ -102,10 +102,10 @@ export function FamilyProtectionView() {
             role="tab"
             aria-selected={activeTab === "all"}
             onClick={() => setActiveTab("all")}
-            className={`px-3 py-1 text-xs font-medium rounded-lg transition-colors ${
+            className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
               activeTab === "all"
-                ? "bg-primary text-primary-contrast"
-                : "bg-surface-raised border border-border text-foreground hover:bg-surface-muted"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface border border-border text-foreground hover:bg-surface-muted"
             }`}
           >
             All Guidance ({allCards.length})
@@ -116,10 +116,10 @@ export function FamilyProtectionView() {
               role="tab"
               aria-selected={activeTab === "children"}
               onClick={() => setActiveTab("children")}
-              className={`flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-lg transition-colors ${
+              className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                 activeTab === "children"
-                  ? "bg-primary text-primary-contrast"
-                  : "bg-surface-raised border border-border text-foreground hover:bg-surface-muted"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface border border-border text-foreground hover:bg-surface-muted"
               }`}
             >
               <Baby className="w-3 h-3" />
@@ -132,10 +132,10 @@ export function FamilyProtectionView() {
               role="tab"
               aria-selected={activeTab === "older_adults"}
               onClick={() => setActiveTab("older_adults")}
-              className={`flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-lg transition-colors ${
+              className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                 activeTab === "older_adults"
-                  ? "bg-primary text-primary-contrast"
-                  : "bg-surface-raised border border-border text-foreground hover:bg-surface-muted"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface border border-border text-foreground hover:bg-surface-muted"
               }`}
             >
               <Users className="w-3 h-3" />
@@ -149,10 +149,10 @@ export function FamilyProtectionView() {
             role="tab"
             aria-selected={activeTab === "general_household"}
             onClick={() => setActiveTab("general_household")}
-            className={`flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-lg transition-colors ${
+            className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
               activeTab === "general_household"
-                ? "bg-primary text-primary-contrast"
-                : "bg-surface-raised border border-border text-foreground hover:bg-surface-muted"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface border border-border text-foreground hover:bg-surface-muted"
             }`}
           >
             <Shield className="w-3 h-3" />

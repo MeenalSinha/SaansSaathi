@@ -77,7 +77,7 @@ export function AdvisorChat({ messages, onSendMessage, sending }: AdvisorChatPro
                   type="button"
                   onClick={() => handleSuggestionClick(suggestion)}
                   disabled={sending}
-                  className="w-full text-left p-3 text-xs bg-surface-raised hover:bg-surface-muted border border-border rounded-lg transition-colors flex items-center justify-between group"
+                  className="w-full text-left p-3 text-xs bg-surface hover:bg-surface-muted/70 border border-border/80 rounded-lg transition-colors flex items-center justify-between group shadow-xs"
                 >
                   <span className="text-foreground group-hover:text-primary transition-colors">
                     {suggestion}
@@ -102,8 +102,8 @@ export function AdvisorChat({ messages, onSendMessage, sending }: AdvisorChatPro
               <div
                 className={`max-w-2xl rounded-xl p-4 text-xs sm:text-sm ${
                   msg.role === "user"
-                    ? "bg-primary text-primary-foreground ml-12"
-                    : "bg-surface-raised border border-border text-foreground space-y-3 mr-12"
+                    ? "bg-primary text-primary-foreground ml-12 shadow-xs"
+                    : "bg-surface border border-border/80 text-foreground space-y-3 mr-12 shadow-card"
                 }`}
               >
                 {msg.role === "assistant" && msg.structured_payload ? (
@@ -158,7 +158,7 @@ export function AdvisorChat({ messages, onSendMessage, sending }: AdvisorChatPro
               </div>
 
               {msg.role === "user" && (
-                <div className="w-8 h-8 rounded-full bg-surface-raised border border-border text-foreground flex items-center justify-center shrink-0 mt-1">
+                <div className="w-8 h-8 rounded-full bg-surface-muted border border-border text-foreground flex items-center justify-center shrink-0 mt-1">
                   <User className="w-4 h-4 text-muted" />
                 </div>
               )}
@@ -171,7 +171,7 @@ export function AdvisorChat({ messages, onSendMessage, sending }: AdvisorChatPro
             <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="p-3 bg-surface-raised border border-border rounded-xl">
+            <div className="p-3 bg-surface border border-border/80 rounded-xl shadow-xs">
               <Spinner
                 className="size-4 text-primary"
                 label="Reasoning with environmental tools..."
@@ -182,7 +182,7 @@ export function AdvisorChat({ messages, onSendMessage, sending }: AdvisorChatPro
       </div>
 
       {/* Input Bar */}
-      <div className="p-4 bg-surface-raised border-t border-border">
+      <div className="p-4 bg-surface-muted/40 border-t border-border">
         <form onSubmit={handleSubmit} className="flex gap-2">
           <Input
             value={inputPrompt}

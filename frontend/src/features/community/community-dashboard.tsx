@@ -169,8 +169,8 @@ export function CommunityDashboard() {
           onClick={() => setActiveTab("overview")}
           className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             activeTab === "overview"
-              ? "bg-primary text-primary-contrast"
-              : "text-muted hover:text-foreground hover:bg-surface-raised"
+              ? "bg-primary text-primary-foreground"
+              : "text-muted hover:text-foreground hover:bg-surface-muted"
           }`}
         >
           Recent Pollution Reports ({summary.recent_approved_reports.length})
@@ -179,8 +179,8 @@ export function CommunityDashboard() {
           onClick={() => setActiveTab("initiatives")}
           className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             activeTab === "initiatives"
-              ? "bg-primary text-primary-contrast"
-              : "text-muted hover:text-foreground hover:bg-surface-raised"
+              ? "bg-primary text-primary-foreground"
+              : "text-muted hover:text-foreground hover:bg-surface-muted"
           }`}
         >
           Clean Air Initiatives ({summary.active_initiatives.length})
@@ -191,8 +191,8 @@ export function CommunityDashboard() {
             onClick={() => setActiveTab("moderation")}
             className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
               activeTab === "moderation"
-                ? "bg-warning text-primary-contrast"
-                : "text-muted hover:text-foreground hover:bg-surface-raised"
+                ? "bg-warning text-primary-foreground"
+                : "text-muted hover:text-foreground hover:bg-surface-muted"
             }`}
           >
             <Shield className="w-3.5 h-3.5" />

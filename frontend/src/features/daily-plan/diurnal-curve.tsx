@@ -21,7 +21,7 @@ export function DiurnalCurve({ hourlyPm25 }: DiurnalCurveProps) {
   const maxVal = Math.max(...values, 250);
 
   return (
-    <Card className="border-border">
+    <Card>
       <CardHeader className="pb-3">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-base font-semibold">

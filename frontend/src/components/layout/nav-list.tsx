@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 export function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={t("common.primaryNavigation")} className="space-y-6 px-3 py-4">
+    <nav aria-label={t("common.primaryNavigation")} className="space-y-4 px-3 py-3">
       {NAV_GROUPS.map((group) => (
-        <div key={group.id}>
-          <h2 className="px-3 pb-2 font-sans text-xs font-semibold uppercase tracking-wide text-muted">
+        <div key={group.id} className="space-y-1">
+          <h2 className="px-3 pt-2 pb-1 font-sans text-[10px] font-bold uppercase tracking-widest text-muted/80">
             {t(group.labelKey)}
           </h2>
           <ul className="space-y-0.5">
@@ -25,15 +25,15 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
                     <span
                       aria-disabled="true"
                       aria-label={t("nav.plannedLabel", { name: label })}
-                      className="flex min-h-touch items-center gap-3 rounded-md px-3 text-sm text-muted"
+                      className="flex min-h-[2.35rem] items-center gap-2.5 rounded-md px-3 text-sm text-muted/70 cursor-not-allowed"
                     >
-                      <Icon className="size-5 shrink-0" aria-hidden="true" />
+                      <Icon className="size-4 shrink-0 opacity-50" aria-hidden="true" />
                       <span className="flex-1" aria-hidden="true">
                         {label}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="rounded-sm border border-border-strong px-1.5 py-0.5 text-[0.7rem] font-semibold"
+                        className="rounded border border-border px-1.5 py-0.2 text-[0.65rem] font-semibold text-muted"
                       >
                         {t("common.planned")}
                       </span>
@@ -41,7 +41,14 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
                   </li>
                 );
               }
-              const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const isSettingsAnchor = item.href.includes("#");
+              const current = isSettingsAnchor
+                ? pathname === "/settings" &&
+                  typeof window !== "undefined" &&
+                  window.location.hash === "#privacy"
+                : pathname === item.href ||
+                  (item.href !== "/overview" && pathname.startsWith(`${item.href}/`));
+
               return (
                 <li key={item.id}>
                   <Link
@@ -49,14 +56,20 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
                     onClick={onNavigate}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "flex min-h-touch items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors duration-fast",
+                      "group flex min-h-[2.35rem] items-center gap-2.5 rounded-md px-3 text-sm font-medium transition-all duration-fast",
                       current
-                        ? "bg-primary-soft text-primary"
-                        : "text-foreground hover:bg-surface-muted",
+                        ? "bg-primary/10 text-primary font-semibold shadow-xs"
+                        : "text-foreground/80 hover:bg-surface-muted/80 hover:text-foreground",
                     )}
                   >
-                    <Icon className="size-5 shrink-0" aria-hidden="true" />
-                    {label}
+                    <Icon
+                      className={cn(
+                        "size-4 shrink-0 transition-colors",
+                        current ? "text-primary" : "text-muted group-hover:text-foreground",
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span className="flex-1 truncate">{label}</span>
                   </Link>
                 </li>
               );

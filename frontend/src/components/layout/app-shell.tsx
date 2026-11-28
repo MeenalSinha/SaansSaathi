@@ -39,13 +39,35 @@ export function AppShell({ email, children }: { email: string | null; children: 
       <a href="#main" className="skip-link">
         {t("common.skipToContent")}
       </a>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-sidebar overflow-y-auto border-r border-border bg-surface lg:block">
-        <div className="flex h-header items-center border-b border-border px-5">
-          <Link href="/overview" aria-label={t("brand.name")}>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r border-border bg-surface lg:flex">
+        <div className="flex h-header items-center justify-between border-b border-border px-5">
+          <Link href="/overview" aria-label={t("brand.name")} className="flex items-center gap-2">
             <BrandMark />
           </Link>
+          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+            v1.0
+          </span>
         </div>
-        <NavList />
+        <div className="flex-1 overflow-y-auto">
+          <NavList />
+        </div>
+        {email ? (
+          <div className="border-t border-border p-3">
+            <Link
+              href="/settings"
+              className="flex items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-surface-muted"
+              title={email}
+            >
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-xs font-bold text-primary">
+                {email[0]?.toUpperCase() ?? "U"}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-medium text-foreground">{email}</p>
+                <p className="truncate text-[10px] text-muted">{t("nav.settings")}</p>
+              </div>
+            </Link>
+          </div>
+        ) : null}
       </aside>
 
       <div className="lg:pl-sidebar">
@@ -72,10 +94,14 @@ export function AppShell({ email, children }: { email: string | null; children: 
             <LanguageSwitcher />
             <Link
               href="/notifications"
-              className="relative rounded-md p-2 text-muted hover:bg-surface-subtle hover:text-foreground transition-colors"
+              className="relative rounded-md p-2 text-muted hover:bg-surface-muted hover:text-foreground transition-colors"
               aria-label={t("nav.notifications")}
             >
-              <Bell className="size-5" aria-hidden="true" />
+              <Bell className="size-4" aria-hidden="true" />
+              <span
+                className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-warning ring-2 ring-surface"
+                aria-hidden="true"
+              />
             </Link>
             {email ? (
               <span className="hidden max-w-56 truncate text-sm text-muted md:inline" title={email}>

@@ -83,13 +83,15 @@ export function CADRCalculator({ onSaveToProfile }: CADRCalculatorProps) {
       <Card className="p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
           <div>
-            <h3 className="text-lg font-semibold text-foreground">Room CADR Sizing Calculator</h3>
+            <h3 className="text-lg font-semibold text-foreground font-serif">
+              Room CADR Sizing Calculator
+            </h3>
             <p className="text-sm text-muted">
               Size your air purifier to achieve clean indoor air based on AHAM AC-1 and EPA
               standards.
             </p>
           </div>
-          <div className="flex items-center gap-1 bg-surface-raised p-1 rounded-lg border border-border self-start">
+          <div className="flex items-center gap-1 bg-surface-muted p-1 rounded-lg border border-border self-start">
             <button
               type="button"
               onClick={() => handleUnitToggle("meters")}

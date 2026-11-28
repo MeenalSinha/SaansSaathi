@@ -57,14 +57,14 @@ export default function IndoorAirPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Page Header */}
-      <div>
-        <div className="flex items-center gap-2">
+      <div className="border-b border-border/80 pb-4">
+        <div className="flex items-center gap-2.5">
           <Activity className="w-6 h-6 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
             Indoor Air Quality Assistant
           </h1>
         </div>
-        <p className="text-sm text-muted mt-1">
+        <p className="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
           Scientific Clean Air Delivery Rate (CADR) sizing, room turnover monitoring, and zero-cost
           source control guidance.
         </p>
@@ -83,7 +83,7 @@ export default function IndoorAirPage() {
           onClick={() => setActiveTab("calculator")}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
             activeTab === "calculator"
-              ? "border-primary text-primary"
+              ? "border-primary text-primary font-semibold"
               : "border-transparent text-muted hover:text-foreground"
           }`}
         >
@@ -95,7 +95,7 @@ export default function IndoorAirPage() {
           onClick={() => setActiveTab("rooms")}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
             activeTab === "rooms"
-              ? "border-primary text-primary"
+              ? "border-primary text-primary font-semibold"
               : "border-transparent text-muted hover:text-foreground"
           }`}
         >
@@ -107,7 +107,7 @@ export default function IndoorAirPage() {
           onClick={() => setActiveTab("guidance")}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
             activeTab === "guidance"
-              ? "border-primary text-primary"
+              ? "border-primary text-primary font-semibold"
               : "border-transparent text-muted hover:text-foreground"
           }`}
         >

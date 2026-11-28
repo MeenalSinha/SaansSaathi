@@ -15,56 +15,56 @@ export function getAqiColorTheme(aqi: number | null | undefined): {
 } {
   if (aqi === null || aqi === undefined) {
     return {
-      bg: "bg-muted",
-      text: "text-muted-foreground",
+      bg: "bg-surface-muted",
+      text: "text-muted",
       border: "border-border",
       label: "Unavailable",
     };
   }
   if (aqi <= 50) {
     return {
-      bg: "bg-emerald-500/15 dark:bg-emerald-500/25",
-      text: "text-emerald-700 dark:text-emerald-300",
-      border: "border-emerald-500/30",
+      bg: "bg-emerald-50",
+      text: "text-emerald-900",
+      border: "border-emerald-300",
       label: "Good (0–50)",
     };
   }
   if (aqi <= 100) {
     return {
-      bg: "bg-green-500/15 dark:bg-green-500/25",
-      text: "text-green-700 dark:text-green-300",
-      border: "border-green-500/30",
+      bg: "bg-green-50",
+      text: "text-green-900",
+      border: "border-green-300",
       label: "Satisfactory (51–100)",
     };
   }
   if (aqi <= 200) {
     return {
-      bg: "bg-amber-500/15 dark:bg-amber-500/25",
-      text: "text-amber-800 dark:text-amber-300",
-      border: "border-amber-500/30",
+      bg: "bg-amber-50",
+      text: "text-amber-950",
+      border: "border-amber-300",
       label: "Moderate (101–200)",
     };
   }
   if (aqi <= 300) {
     return {
-      bg: "bg-orange-500/15 dark:bg-orange-500/25",
-      text: "text-orange-800 dark:text-orange-300",
-      border: "border-orange-500/30",
+      bg: "bg-orange-50",
+      text: "text-orange-950",
+      border: "border-orange-300",
       label: "Poor (201–300)",
     };
   }
   if (aqi <= 400) {
     return {
-      bg: "bg-red-500/15 dark:bg-red-500/25",
-      text: "text-red-800 dark:text-red-300",
-      border: "border-red-500/30",
+      bg: "bg-rose-50",
+      text: "text-rose-950",
+      border: "border-rose-300",
       label: "Very Poor (301–400)",
     };
   }
   return {
-    bg: "bg-purple-500/15 dark:bg-purple-500/25",
-    text: "text-purple-800 dark:text-purple-300",
-    border: "border-purple-500/30",
+    bg: "bg-red-50",
+    text: "text-red-950",
+    border: "border-red-400 font-bold",
     label: "Severe (401–500)",
   };
 }

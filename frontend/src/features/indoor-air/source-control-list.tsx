@@ -83,7 +83,7 @@ export function SourceControlList({ guidanceList }: SourceControlListProps) {
                 {getTierBadge(item.budget_tier)}
               </div>
 
-              <div className="p-3 rounded-lg bg-surface-raised border border-border text-xs text-foreground mb-3 flex items-start gap-2">
+              <div className="p-3 rounded-lg bg-surface-muted/60 border border-border/80 text-xs text-foreground mb-3 flex items-start gap-2">
                 <ShieldAlert className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                 <span>{item.impact_summary}</span>
               </div>

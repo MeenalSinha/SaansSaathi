@@ -86,12 +86,12 @@ export default async function AirIntelligencePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border/80 pb-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-2 mb-1.5">
             <Link
               href="/overview"
-              className="inline-flex items-center text-xs text-muted-foreground hover:text-foreground transition"
+              className="inline-flex items-center text-xs text-muted hover:text-foreground transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5 mr-1" />
               Back to Overview
@@ -99,25 +99,25 @@ export default async function AirIntelligencePage() {
           </div>
           <SectionHeading
             title={`Air Intelligence: ${locationLabel}`}
-            description={`Ambient environmental intelligence near ${summary.latitude_rounded}°N, ${summary.longitude_rounded}°E`}
+            description={`Ambient environmental telemetry measured near ${summary.latitude_rounded}°N, ${summary.longitude_rounded}°E`}
           />
         </div>
       </div>
 
       {/* Hero AQI Status Card */}
-      <Card className="border-border shadow-sm">
+      <Card>
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-bold uppercase tracking-wider text-muted">
                   Indian National AQI (CPCB Standard)
                 </span>
-                <span className="text-xs text-muted-foreground">· {summary.aqi.source_type}</span>
+                <span className="text-xs text-muted">· {summary.aqi.source_type}</span>
               </div>
 
               <div className="flex items-baseline gap-4">
-                <span className="text-5xl font-extrabold tracking-tight text-foreground">
+                <span className="font-serif text-5xl font-extrabold tracking-tight text-foreground">
                   {summary.aqi.aqi !== null && summary.aqi.aqi !== undefined
                     ? summary.aqi.aqi
                     : "—"}
@@ -126,23 +126,23 @@ export default async function AirIntelligencePage() {
               </div>
 
               {summary.aqi.dominant_pollutant_display ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted">
                   Dominant Pollutant:{" "}
-                  <strong className="text-foreground">
+                  <strong className="font-semibold text-foreground">
                     {summary.aqi.dominant_pollutant_display}
                   </strong>
                 </p>
               ) : null}
 
               {summary.aqi.is_insufficient_data ? (
-                <div className="flex items-start gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+                <div className="flex items-start gap-1.5 text-xs text-warning">
                   <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>{summary.aqi.insufficient_reason}</span>
                 </div>
               ) : null}
             </div>
 
-            <div className="flex flex-col gap-2 md:text-right border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-6 text-xs text-muted-foreground">
+            <div className="flex flex-col gap-2 md:text-right border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-6 text-xs text-muted">
               <div>
                 Methodology:{" "}
                 <span className="font-medium text-foreground">
@@ -150,11 +150,11 @@ export default async function AirIntelligencePage() {
                 </span>
               </div>
               <div>
-                Location: <span className="font-medium text-foreground">{locationLabel}</span>
+                Locality: <span className="font-medium text-foreground">{locationLabel}</span>
               </div>
               {summary.station ? (
                 <div>
-                  Monitoring Station:{" "}
+                  Station:{" "}
                   <span className="font-medium text-foreground">
                     {summary.station.station_name}
                     {summary.station.approximate_distance_km !== null &&

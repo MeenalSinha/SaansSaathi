@@ -41,13 +41,20 @@
   "nav": {
     "groups": {
       "main": "Home",
+      "overview": "Overview",
+      "household": "Household",
+      "intelligence": "Intelligence",
+      "community": "Community",
+      "preferences": "Preferences",
       "modules": "Planned modules",
       "account": "Account"
     },
     "overview": "Overview",
+    "dashboard": "Dashboard",
     "household": "Household",
+    "householdProfile": "Household Profile",
     "airIntelligence": "Air Intelligence",
-    "dailyPlan": "My Daily Plan",
+    "dailyPlan": "Daily Planner",
     "indoorAir": "Indoor Air",
     "familyProtection": "Family Protection",
     "commuteImpact": "Commute & Impact",
@@ -55,6 +62,7 @@
     "aiAdvisor": "AI Advisor",
     "notifications": "Notifications",
     "settings": "Settings",
+    "privacy": "Privacy",
     "plannedLabel": "{name}, not yet available",
     "signOut": "Sign out",
     "signingOut": "Signing out",
@@ -127,9 +135,9 @@
           "status": "available"
         },
         {
-          "title": "Get air-quality guidance",
-          "body": "Live observations, forecasts and household recommendations are not enabled yet.",
-          "status": "planned"
+          "title": "Act on environmental intelligence",
+          "body": "Real-time CPCB observations, diurnal routine planning, indoor CADR sizing, and deterministic household precautions.",
+          "status": "available"
         }
       ]
     },

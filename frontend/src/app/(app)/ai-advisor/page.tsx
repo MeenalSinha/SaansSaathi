@@ -107,14 +107,14 @@ export default function AIAdvisorPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Page Header */}
-      <div>
-        <div className="flex items-center gap-2">
+      <div className="border-b border-border/80 pb-4">
+        <div className="flex items-center gap-2.5">
           <Bot className="w-6 h-6 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
             SaansSaathi AI Advisor
           </h1>
         </div>
-        <p className="text-sm text-muted mt-1">
+        <p className="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed">
           GenAI-powered environmental decision intelligence with deterministic tool grounding and
           medical safety guardrails.
         </p>
@@ -159,7 +159,7 @@ export default function AIAdvisorPage() {
                     className={`p-2.5 rounded-lg text-xs font-medium cursor-pointer transition-colors flex items-center justify-between group ${
                       activeConvId === conv.id
                         ? "bg-primary/10 text-primary border border-primary/20"
-                        : "hover:bg-surface-raised text-muted hover:text-foreground"
+                        : "hover:bg-surface-muted text-muted hover:text-foreground"
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate">

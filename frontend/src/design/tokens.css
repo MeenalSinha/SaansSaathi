@@ -7,8 +7,9 @@
 :root {
   /* Surfaces */
   --color-background: 248 245 239; /* warm off-white page */
-  --color-surface: 255 253 249;
-  --color-surface-muted: 242 238 229;
+  --color-surface: 255 253 249; /* clean ivory / white cards */
+  --color-surface-muted: 242 238 229; /* subtle warm grey tint */
+  --color-surface-raised: 255 255 255; /* crisp pure white inner container */
   --color-border: 224 218 204;
   --color-border-strong: 148 140 124; /* 3:1 against surface for input boundaries */
 
@@ -56,9 +57,11 @@
   /* Shape and elevation */
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
-  --radius-lg: 0.625rem;
-  --shadow-card: 0 1px 2px rgb(28 38 32 / 0.06), 0 0 0 1px rgb(var(--color-border) / 0.6);
-  --shadow-raised: 0 8px 24px rgb(28 38 32 / 0.14);
+  --radius-lg: 0.5rem;
+  --shadow-card:
+    0 1px 3px 0 rgb(28 38 32 / 0.03), 0 1px 2px -1px rgb(28 38 32 / 0.03),
+    0 0 0 1px rgb(var(--color-border) / 0.85);
+  --shadow-raised: 0 4px 16px -2px rgb(28 38 32 / 0.08), 0 0 0 1px rgb(var(--color-border) / 0.7);
 
   /* Layout */
   --sidebar-width: 15.5rem;

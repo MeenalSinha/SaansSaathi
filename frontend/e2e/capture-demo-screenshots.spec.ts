@@ -1,6 +1,7 @@
 import { test, type Page } from "@playwright/test";
 import * as path from "path";
 
+const AUTH = process.env.E2E_AUTH === "1";
 const TEST_EMAIL = "qa.saansaathi.1795890942058@gmail.com";
 const TEST_PASSWORD = "TestPassword123!";
 
@@ -39,7 +40,11 @@ async function login(page: Page) {
 test.describe("Demo Video 1080p Screenshot Capture Suite", () => {
   test.use({ viewport: { width: 1920, height: 1080 } });
 
-  test("01 - Public Routes Capture", async ({ page }) => {
+  test("01 - Public Routes Capture", async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "Demo screenshots are captured at 1920x1080 desktop resolution only",
+    );
     test.setTimeout(90_000);
 
     // 01: Landing Page
@@ -70,7 +75,12 @@ test.describe("Demo Video 1080p Screenshot Capture Suite", () => {
     });
   });
 
-  test("02 - Authenticated Application Flow Capture", async ({ page }) => {
+  test("02 - Authenticated Application Flow Capture", async ({ page }, testInfo) => {
+    test.skip(!AUTH, "Requires E2E_AUTH=1 with live backend and Supabase credentials");
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "Demo screenshots are captured at 1920x1080 desktop resolution only",
+    );
     test.setTimeout(240_000);
 
     // Perform single login for the entire authenticated walkthrough

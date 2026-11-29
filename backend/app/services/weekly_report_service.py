@@ -16,7 +16,6 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from app.core.config import Settings
-from app.core.exceptions import ValidationFailedError
 from app.core.security import AuthenticatedUser
 from app.domain.notifications.contracts import WeeklyReportDomain
 from app.integrations.supabase_rest import SupabaseRest
@@ -63,7 +62,7 @@ class WeeklyReportService:
             )
 
         # 2. Query historical daily plans for the week
-        plans_list = []
+        plans_list: list[dict[str, Any]] = []
         try:
             plans = await self._db.request(
                 "GET",
@@ -223,8 +222,8 @@ class WeeklyReportService:
                     highlights=r["highlights"],
                     created_at=datetime.fromisoformat(r["created_at"]),
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to persist weekly report to database: %s", exc)
 
         return WeeklyReportDomain(
             id=UUID(report_id),

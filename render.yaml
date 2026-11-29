@@ -29,7 +29,7 @@ services:
       - key: LOCATION_COORDINATE_DECIMALS
         value: "2"
       - key: CORS_ALLOWED_ORIGINS
-        value: "*"
+        value: "https://saansaathi-frontend.onrender.com,http://localhost:3000"
       # Supabase Credentials (sync: false prompts for value during Blueprint setup)
       - key: SUPABASE_URL
         sync: false

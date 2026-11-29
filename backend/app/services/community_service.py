@@ -95,7 +95,7 @@ class CommunityService:
             "GET",
             "community_groups",
             token,
-            params={"select": "*,community_memberships(count)", "order": "name.asc"},
+            params={"select": "*", "order": "name.asc"},
         )
         groups = []
         for r in rows or []:
@@ -130,7 +130,7 @@ class CommunityService:
             "GET",
             "community_groups",
             token,
-            params={"id": f"eq.{group_id}", "select": "*,community_memberships(count)"},
+            params={"id": f"eq.{group_id}", "select": "*"},
         )
         if not rows:
             raise NotFoundError(f"Community group {group_id} not found.")
@@ -143,6 +143,18 @@ class CommunityService:
             and "count" in r["community_memberships"][0]
         ):
             count = r["community_memberships"][0]["count"]
+        return CommunityGroupDomain(
+            id=UUID(r["id"]),
+            name=r["name"],
+            slug=r["slug"],
+            description=r["description"],
+            city=r["city"],
+            locality=r["locality"],
+            created_by=UUID(r["created_by"]) if r.get("created_by") else None,
+            created_at=datetime.fromisoformat(r["created_at"]),
+            updated_at=datetime.fromisoformat(r["updated_at"]),
+            member_count=count,
+        )
         return CommunityGroupDomain(
             id=UUID(r["id"]),
             name=r["name"],
@@ -549,18 +561,31 @@ class CommunityService:
         self, user: AuthenticatedUser, token: str, group_id: UUID
     ) -> CommunityDashboardSummary:
         group = await self.get_group(user, token, group_id)
-        membership = await self.get_membership(user, token, group_id)
+        try:
+            membership = await self.get_membership(user, token, group_id)
+        except Exception:
+            membership = None
         user_role = membership.role if membership else None
 
-        reports = await self.list_reports(user, token, group_id, status=ReportStatus.APPROVED)
-        initiatives = await self.list_initiatives(user, token, group_id)
+        try:
+            reports = await self.list_reports(user, token, group_id, status=ReportStatus.APPROVED)
+        except Exception:
+            reports = []
+
+        try:
+            initiatives = await self.list_initiatives(user, token, group_id)
+        except Exception:
+            initiatives = []
 
         pending_count = 0
         if user_role in (CommunityRole.MODERATOR, CommunityRole.ADMIN):
-            pending_reports = await self.list_reports(
-                user, token, group_id, status=ReportStatus.PENDING_REVIEW
-            )
-            pending_count = len(pending_reports)
+            try:
+                pending_reports = await self.list_reports(
+                    user, token, group_id, status=ReportStatus.PENDING_REVIEW
+                )
+                pending_count = len(pending_reports)
+            except Exception:
+                pending_count = 0
 
         return CommunityDashboardSummary(
             group=group,

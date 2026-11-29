@@ -1,0 +1,77 @@
+# =============================================================================
+# SaansSaathi — Render Infrastructure as Code Blueprint (Free Tier)
+# Deploy both FastAPI Backend and Next.js Frontend with one click.
+# Documentation: https://render.com/docs/blueprint-spec
+# =============================================================================
+
+version: "1"
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1. FastAPI Backend API Service
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: saansaathi-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: singapore # Closest Render region to Delhi NCR / India
+    buildCommand: "pip install --upgrade pip && pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:build_app --factory --host 0.0.0.0 --port $PORT --workers 1"
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_LOG_LEVEL
+        value: INFO
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      - key: LOCATION_COORDINATE_DECIMALS
+        value: "2"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "*"
+      # Supabase Credentials (sync: false prompts for value during Blueprint setup)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_ISSUER
+        sync: false
+      - key: SUPABASE_JWT_JWKS_URL
+        sync: false
+      - key: SUPABASE_JWT_AUDIENCE
+        value: authenticated
+      - key: SUPABASE_JWT_ALGORITHMS
+        value: ES256,RS256
+      # AI & External Data Gateways
+      - key: GOOGLE_GENAI_API_KEY
+        sync: false
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
+
+  # ---------------------------------------------------------------------------
+  # 2. Next.js 15 Frontend Web Service
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: saansaathi-frontend
+    runtime: node
+    rootDir: frontend
+    plan: free
+    region: singapore
+    buildCommand: "npm ci && npm run build"
+    startCommand: "npx next start -p $PORT"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_APP_NAME
+        value: SaansSaathi
+      # Backend API URL (e.g. https://saansaathi-backend.onrender.com/api/v1)
+      - key: NEXT_PUBLIC_API_BASE_URL
+        sync: false
+      # Supabase Public Keys
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false

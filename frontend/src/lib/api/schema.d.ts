@@ -932,7 +932,13 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Evaluate Recommendations */
+        /**
+         * Evaluate Recommendations
+         * @description Evaluate deterministic CPCB air quality and health protection guidelines.
+         *
+         *     Tailors recommendations to household demographic vulnerabilities (infants, children,
+         *     seniors) and real-time environmental context.
+         */
         post: operations["evaluate_recommendations_api_v1_recommendations_evaluate_post"];
         delete?: never;
         options?: never;
@@ -947,7 +953,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Rules */
+        /**
+         * List Rules
+         * @description Return the complete catalog of deterministic health protection rules.
+         */
         get: operations["list_rules_api_v1_recommendations_rules_get"];
         put?: never;
         post?: never;
@@ -2462,7 +2471,10 @@ export interface components {
             /** Status */
             status: string;
         };
-        /** RecommendationEvaluationRequest */
+        /**
+         * RecommendationEvaluationRequest
+         * @description Payload for evaluating protective recommendations for household or anonymous context.
+         */
         RecommendationEvaluationRequest: {
             activity_preferences?: components["schemas"]["ActivityPreferences"] | null;
             /** Aqi */
@@ -2483,7 +2495,10 @@ export interface components {
             /** Pm2 5 */
             pm2_5?: number | null;
         };
-        /** RecommendationEvaluationResponse */
+        /**
+         * RecommendationEvaluationResponse
+         * @description Output envelope holding tailored recommendations, methodology, and CPCB disclaimer.
+         */
         RecommendationEvaluationResponse: {
             /** Aqi Category Used */
             aqi_category_used: string | null;
@@ -2509,7 +2524,10 @@ export interface components {
             /** Rules Matched Count */
             rules_matched_count: number;
         };
-        /** RecommendationItem */
+        /**
+         * RecommendationItem
+         * @description An individual deterministic health advisory action matched by the rules engine.
+         */
         RecommendationItem: {
             /** Actionable Steps */
             actionable_steps: string[];

@@ -937,7 +937,6 @@
         "type": "string"
       },
       "CommuteOut": {
-        "additionalProperties": false,
         "properties": {
           "distance_km_one_way": {
             "minimum": 0.0,
@@ -3924,6 +3923,7 @@
       },
       "RecommendationEvaluationRequest": {
         "additionalProperties": false,
+        "description": "Payload for evaluating protective recommendations for household or anonymous context.",
         "properties": {
           "activity_preferences": {
             "anyOf": [
@@ -4049,6 +4049,7 @@
       },
       "RecommendationEvaluationResponse": {
         "additionalProperties": false,
+        "description": "Output envelope holding tailored recommendations, methodology, and CPCB disclaimer.",
         "properties": {
           "aqi_category_used": {
             "anyOf": [
@@ -4133,6 +4134,7 @@
       },
       "RecommendationItem": {
         "additionalProperties": false,
+        "description": "An individual deterministic health advisory action matched by the rules engine.",
         "properties": {
           "actionable_steps": {
             "items": {
@@ -8084,6 +8086,7 @@
     },
     "/api/v1/recommendations/evaluate": {
       "post": {
+        "description": "Evaluate deterministic CPCB air quality and health protection guidelines.\n\nTailors recommendations to household demographic vulnerabilities (infants, children,\nseniors) and real-time environmental context.",
         "operationId": "evaluate_recommendations_api_v1_recommendations_evaluate_post",
         "requestBody": {
           "content": {
@@ -8137,6 +8140,7 @@
     },
     "/api/v1/recommendations/rules": {
       "get": {
+        "description": "Return the complete catalog of deterministic health protection rules.",
         "operationId": "list_rules_api_v1_recommendations_rules_get",
         "responses": {
           "200": {

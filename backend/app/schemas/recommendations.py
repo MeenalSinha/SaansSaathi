@@ -9,6 +9,8 @@ from app.schemas.household import ActivityPreferences, MemberGroups
 
 
 class RecommendationItem(BaseModel):
+    """An individual deterministic health advisory action matched by the rules engine."""
+
     model_config = ConfigDict(extra="forbid")
 
     rule_id: str
@@ -25,6 +27,8 @@ class RecommendationItem(BaseModel):
 
 
 class RecommendationEvaluationRequest(BaseModel):
+    """Payload for evaluating protective recommendations for household or anonymous context."""
+
     model_config = ConfigDict(extra="forbid")
 
     household_id: UUID | None = None
@@ -40,6 +44,8 @@ class RecommendationEvaluationRequest(BaseModel):
 
 
 class RecommendationEvaluationResponse(BaseModel):
+    """Output envelope holding tailored recommendations, methodology, and CPCB disclaimer."""
+
     model_config = ConfigDict(extra="forbid")
 
     household_id: UUID | None = None

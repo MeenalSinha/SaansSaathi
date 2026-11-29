@@ -81,6 +81,8 @@ EMERGENCY_KEYWORDS = {
 
 
 class AssistantService:
+    """Service orchestrating AI advisory conversations with strict medical boundary guardrails."""
+
     def __init__(
         self,
         settings: Settings,
@@ -93,6 +95,7 @@ class AssistantService:
         engine: DecisionEngine,
         http_client: httpx.AsyncClient,
     ) -> None:
+        """Initialize the Gemini environmental advisor service."""
         self._settings = settings
         self._db = db
         self._household_service = household_service

@@ -152,12 +152,15 @@ VERSION_STRING = "CPCB_TERI_ARAI_2024_v2"
 
 
 class ImpactService:
+    """Service estimating human particulate exposure proxies and commute modal-shift emissions."""
+
     def __init__(
         self,
         settings: Settings,
         db: SupabaseRest,
         household_repo: HouseholdRepository,
     ) -> None:
+        """Initialize the sustainability impact service."""
         self._settings = settings
         self._db = db
         self._household_repo = household_repo

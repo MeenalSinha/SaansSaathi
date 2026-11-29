@@ -1,6 +1,9 @@
 export type ApiErrorKind =
   "config_missing" | "network" | "timeout" | "cancelled" | "http" | "invalid_response";
 
+/**
+ * Strongly-typed HTTP error envelope encapsulating status, error code, and correlation ID.
+ */
 export class ApiError extends Error {
   readonly kind: ApiErrorKind;
   readonly status?: number;
@@ -46,6 +49,9 @@ export interface RequestOptions {
 
 const DEFAULT_TIMEOUT_MS = 10_000;
 
+/**
+ * Core HTTP client for executing type-safe REST operations against the backend API.
+ */
 export class ApiClient {
   private readonly opts: ApiClientOptions;
 
@@ -53,6 +59,15 @@ export class ApiClient {
     this.opts = opts;
   }
 
+  /**
+   * Execute an asynchronous HTTP request with timeout, JWT authentication, and structured error handling.
+   *
+   * @typeParam T - Expected return type deserialized from JSON.
+   * @param path - Relative route path (e.g., `/health/ready`, `/recommendations/evaluate`).
+   * @param options - Request options including method, body, query parameters, and abort signal.
+   * @returns Deserialized JSON payload matching type `T`.
+   * @throws {@link ApiError} On network failure, request timeout, or non-2xx status.
+   */
   async request<T>(path: string, options: RequestOptions = {}): Promise<T> {
     const { baseUrl } = this.opts;
     if (!baseUrl) throw new ApiError("config_missing", "The API base URL is not configured.");

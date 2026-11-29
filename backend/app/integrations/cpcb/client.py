@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 import httpx
+from fastapi import status
 
 from app.core.config import Settings
 from app.core.exceptions import RateLimitedError, UpstreamError, UpstreamTimeoutError
@@ -120,9 +121,9 @@ class CPCBClient:
         except httpx.HTTPError as exc:
             raise UpstreamError("data.gov.in CPCB observation service is unreachable.") from exc
 
-        if response.status_code == 429:
+        if response.status_code == status.HTTP_429_TOO_MANY_REQUESTS:
             raise RateLimitedError("data.gov.in rate limit reached. Please retry later.")
-        if response.status_code >= 400:
+        if response.status_code >= status.HTTP_400_BAD_REQUEST:
             raise UpstreamError(f"data.gov.in rejected the query (status {response.status_code}).")
 
         return self._parse_ogd_response(response, station, now)

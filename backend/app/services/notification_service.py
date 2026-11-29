@@ -164,7 +164,7 @@ class NotificationService:
         severity: NotificationSeverity = NotificationSeverity.INFO,
         user_id: UUID | None = None,
     ) -> NotificationEventDomain | None:
-        """Evaluates quiet hours, deduplication cooldown, and writes to inbox."""
+        """Evaluate quiet hours, deduplication cooldown, and dispatch to inbox."""
         now = self._now()
 
         # Fetch preferences using system/token

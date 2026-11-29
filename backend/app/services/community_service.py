@@ -60,7 +60,10 @@ EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b
 
 
 class CommunityService:
+    """Service managing neighbourhood community groups, reporting, and collective action."""
+
     def __init__(self, settings: Settings, db: SupabaseRest) -> None:
+        """Initialize the community engagement service."""
         self._settings = settings
         self._db = db
 

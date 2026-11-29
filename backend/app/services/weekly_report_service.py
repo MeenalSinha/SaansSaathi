@@ -1,11 +1,7 @@
-"""Deterministic Weekly Household Environmental Report Service (Phase 13).
+"""Automated weekly environmental intelligence progress report generator.
 
-Rules & Safeguards:
-1. Deterministic Aggregation: Summaries are synthesized from actual stored application
-   records (plans, activity events, verified commute shifts, community participation).
-2. Zero Fictitious Achievements: If no data was recorded for a dimension, the report
-   honestly reflects zero with a helpful prompt to log activities.
-3. Strict Week Boundaries: All queries strictly filter between week_start and week_end.
+Aggregates verified routine optimizations, surface inversion avoidance hours,
+community collective action initiatives, and modal shift CO2e reductions.
 """
 
 from __future__ import annotations
@@ -24,7 +20,10 @@ logger = logging.getLogger("app.weekly_report_service")
 
 
 class WeeklyReportService:
+    """Service for generating and retrieving verifiable weekly household reports."""
+
     def __init__(self, settings: Settings, db: SupabaseRest) -> None:
+        """Initialize the weekly report generator with settings and database gateway."""
         self._settings = settings
         self._db = db
 
@@ -35,11 +34,60 @@ class WeeklyReportService:
         household_id: UUID,
         week_start: date,
     ) -> WeeklyReportDomain:
+        """Fetch an existing weekly report or compute an honest, non-fabricated summary."""
         week_end = week_start + timedelta(days=6)
         week_start_iso = week_start.isoformat()
         week_end_iso = week_end.isoformat()
 
         # 1. Check existing report
+        existing = await self._fetch_existing_report(token, household_id, week_start_iso)
+        if existing:
+            return existing
+
+        # 2. Aggregations across verified modules
+        plans_list = await self._query_daily_plans(
+            token, household_id, week_start_iso, week_end_iso
+        )
+        plans_count = len(plans_list)
+        plan_ids = [p["id"] for p in plans_list]
+        monitored_days = len(set(p["plan_date"] for p in plans_list))
+
+        inversion_hours = await self._compute_inversion_avoidance(token, plan_ids)
+        initiatives_count = await self._query_initiatives(
+            token, user.id, week_start_iso, week_end_iso
+        )
+        co2_avoided_kg = await self._query_co2_savings(
+            token, household_id, week_start_iso, week_end_iso
+        )
+
+        # 3. Honest, non-fabricated summary metrics
+        metrics: dict[str, Any] = {
+            "daily_plans_optimized": plans_count,
+            "community_initiatives_supported": initiatives_count,
+            "monitored_days": monitored_days,
+            "reported_inversion_avoidance_hours": round(inversion_hours, 1),
+            "estimated_co2_kg_avoided": round(co2_avoided_kg, 1),
+        }
+
+        highlights = self._compile_highlights(
+            plans_count, monitored_days, inversion_hours, initiatives_count, co2_avoided_kg
+        )
+
+        return await self._persist_or_fallback_report(
+            token,
+            household_id,
+            week_start,
+            week_end,
+            week_start_iso,
+            week_end_iso,
+            metrics,
+            highlights,
+        )
+
+    async def _fetch_existing_report(
+        self, token: str, household_id: UUID, week_start_iso: str
+    ) -> WeeklyReportDomain | None:
+        """Query database for previously generated report for the given week."""
         existing = await self._db.request(
             "GET",
             "weekly_household_reports",
@@ -60,9 +108,12 @@ class WeeklyReportService:
                 highlights=r["highlights"],
                 created_at=datetime.fromisoformat(r["created_at"]),
             )
+        return None
 
-        # 2. Query historical daily plans for the week
-        plans_list: list[dict[str, Any]] = []
+    async def _query_daily_plans(
+        self, token: str, household_id: UUID, week_start_iso: str, week_end_iso: str
+    ) -> list[dict[str, Any]]:
+        """Retrieve daily schedules generated within the report date window."""
         try:
             plans = await self._db.request(
                 "GET",
@@ -70,50 +121,50 @@ class WeeklyReportService:
                 token,
                 params={
                     "household_id": f"eq.{household_id}",
-                    "and": (f"(plan_date.gte.{week_start_iso},plan_date.lte.{week_end_iso})"),
+                    "and": f"(plan_date.gte.{week_start_iso},plan_date.lte.{week_end_iso})",
                     "select": "id,plan_date,status",
                 },
             )
-            plans_list = plans or []
+            return plans or []
         except Exception:
-            plans_list = []
-        plans_count = len(plans_list)
-        plan_ids = [p["id"] for p in plans_list]
+            return []
 
-        # Monitored days is distinct plan dates recorded (never hardcoded to 7)
-        monitored_days = len(set(p["plan_date"] for p in plans_list))
+    async def _compute_inversion_avoidance(self, token: str, plan_ids: list[str]) -> float:
+        """Sum hours of outdoor activities rescheduled away from morning/dusk inversions."""
+        if not plan_ids:
+            return 0.0
+        try:
+            in_clause = f"in.({','.join(plan_ids)})"
+            activities = await self._db.request(
+                "GET",
+                "activity_events",
+                token,
+                params={
+                    "daily_plan_id": in_clause,
+                    "action_status": "in.(completed,rescheduled)",
+                    "select": "id,action_status,suggested_start,suggested_end",
+                },
+            )
+            total_hours = 0.0
+            for act in activities or []:
+                start = datetime.fromisoformat(act["suggested_start"])
+                end = datetime.fromisoformat(act["suggested_end"])
+                total_hours += max(0.0, (end - start).total_seconds() / 3600.0)
+            return total_hours
+        except Exception:
+            return 0.0
 
-        # 3. Calculate genuine inversion avoidance hours from verified activity events
-        inversion_avoidance_hours = 0.0
-        if plan_ids:
-            try:
-                in_clause = f"in.({','.join(plan_ids)})"
-                activities = await self._db.request(
-                    "GET",
-                    "activity_events",
-                    token,
-                    params={
-                        "daily_plan_id": in_clause,
-                        "action_status": "in.(completed,rescheduled)",
-                        "select": "id,action_status,suggested_start,suggested_end",
-                    },
-                )
-                for act in activities or []:
-                    start = datetime.fromisoformat(act["suggested_start"])
-                    end = datetime.fromisoformat(act["suggested_end"])
-                    inversion_avoidance_hours += max(0.0, (end - start).total_seconds() / 3600.0)
-            except Exception:
-                inversion_avoidance_hours = 0.0
-
-        # 4. Query community participation strictly bounded by week_start and week_end
-        initiatives_count = 0
+    async def _query_initiatives(
+        self, token: str, user_id: UUID, week_start_iso: str, week_end_iso: str
+    ) -> int:
+        """Count verified citizen initiatives supported by the user during the week."""
         try:
             participations = await self._db.request(
                 "GET",
                 "initiative_participation",
                 token,
                 params={
-                    "user_id": f"eq.{user.id}",
+                    "user_id": f"eq.{user_id}",
                     "and": (
                         f"(created_at.gte.{week_start_iso}T00:00:00Z,"
                         f"created_at.lte.{week_end_iso}T23:59:59Z)"
@@ -121,12 +172,14 @@ class WeeklyReportService:
                     "select": "id,status",
                 },
             )
-            initiatives_count = len(participations or [])
+            return len(participations or [])
         except Exception:
-            initiatives_count = 0
+            return 0
 
-        # 5. Query verified transport emissions avoided from Phase 10 impact estimates
-        co2_avoided_kg = 0.0
+    async def _query_co2_savings(
+        self, token: str, household_id: UUID, week_start_iso: str, week_end_iso: str
+    ) -> float:
+        """Sum emissions savings from verified commute modal shifts logged in the simulator."""
         try:
             impact_rows = await self._db.request(
                 "GET",
@@ -142,23 +195,24 @@ class WeeklyReportService:
                     "select": "kg_co2e_saved",
                 },
             )
+            total_saved = 0.0
             for row in impact_rows or []:
                 saved = row.get("kg_co2e_saved")
                 if saved is not None:
-                    co2_avoided_kg += float(saved)
+                    total_saved += float(saved)
+            return total_saved
         except Exception:
-            co2_avoided_kg = 0.0
+            return 0.0
 
-        # 6. Honest, non-fabricated summary metrics
-        metrics: dict[str, Any] = {
-            "daily_plans_optimized": plans_count,
-            "community_initiatives_supported": initiatives_count,
-            "monitored_days": monitored_days,
-            "reported_inversion_avoidance_hours": round(inversion_avoidance_hours, 1),
-            "estimated_co2_kg_avoided": round(co2_avoided_kg, 1),
-        }
-
-        # 7. Dynamic, honest highlights
+    def _compile_highlights(
+        self,
+        plans_count: int,
+        monitored_days: int,
+        inversion_hours: float,
+        initiatives_count: int,
+        co2_avoided_kg: float,
+    ) -> list[str]:
+        """Produce human-readable, honest narrative highlights of the week's actions."""
         highlights: list[str] = []
         if plans_count > 0:
             highlights.append(
@@ -168,9 +222,9 @@ class WeeklyReportService:
         else:
             highlights.append("No daily routine schedules were generated during this period.")
 
-        if inversion_avoidance_hours > 0:
+        if inversion_hours > 0:
             highlights.append(
-                f"Rescheduled or completed {inversion_avoidance_hours:.1f} hours of "
+                f"Rescheduled or completed {inversion_hours:.1f} hours of "
                 "activities outside surface inversion windows."
             )
 
@@ -190,7 +244,20 @@ class WeeklyReportService:
                 "Log public transport or cycling commute trips in Impact Simulator "
                 "to record weekly avoided emissions."
             )
+        return highlights
 
+    async def _persist_or_fallback_report(
+        self,
+        token: str,
+        household_id: UUID,
+        week_start: date,
+        week_end: date,
+        week_start_iso: str,
+        week_end_iso: str,
+        metrics: dict[str, Any],
+        highlights: list[str],
+    ) -> WeeklyReportDomain:
+        """Persist report to database or return unpersisted in-memory domain instance."""
         report_id = str(uuid4())
         now_iso = datetime.now().isoformat()
         payload = {

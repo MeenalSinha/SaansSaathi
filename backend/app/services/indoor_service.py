@@ -32,18 +32,22 @@ CMH_TO_CFM_FACTOR = 0.588578
 
 
 class IndoorService:
+    """Service providing room volume estimation, CADR sizing, and indoor air mitigation."""
+
     def __init__(
         self,
         settings: Settings,
         db: SupabaseRest,
         household_repo: HouseholdRepository,
     ) -> None:
+        """Initialize the indoor air service with settings, database, and repository."""
         self._settings = settings
         self._db = db
         self._household_repo = household_repo
 
     @staticmethod
     def calculate_cadr(req: EstimateCADRRequest) -> EstimateCADRResponse:
+        """Calculate required Clean Air Delivery Rate (CADR) from room dimensions and target ACH."""
         volume_m3 = round(req.length_m * req.width_m * req.height_m, 2)
         target_ach = req.target_ach
         cadr_cmh = round(volume_m3 * target_ach, 1)

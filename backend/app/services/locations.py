@@ -11,6 +11,7 @@ from app.schemas.location import LocationCandidate, LocationSearchResult, Sugges
 
 _CITY_FEATURE_CODES = {"PPLC", "PPLA", "PPLA2", "PPLA3", "PPLG"}
 MAX_QUERY_LENGTH = 100
+MIN_PRINTABLE_ASCII = 32
 ATTRIBUTION = "Location search by Open-Meteo.com (geocoding data from GeoNames)."
 
 
@@ -84,7 +85,7 @@ class LocationService:
             raise ValidationFailedError(
                 f"Enter at least {self._settings.geocoding_min_query_length} characters."
             )
-        if len(query) > MAX_QUERY_LENGTH or any(ord(ch) < 32 for ch in query):
+        if len(query) > MAX_QUERY_LENGTH or any(ord(ch) < MIN_PRINTABLE_ASCII for ch in query):
             raise ValidationFailedError("The search text is not valid.")
         self._limiter.check(user_id)
         raw = _dedupe(await self._client.search(query))

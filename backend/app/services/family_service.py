@@ -31,6 +31,12 @@ from app.services.households import HouseholdService
 
 logger = logging.getLogger("app.family_service")
 
+# CPCB NAQI and public health ambient PM2.5 thresholds (µg/m³)
+PM25_THRESHOLD_MODERATE: float = 60.0
+PM25_THRESHOLD_POOR: float = 90.0
+PM25_THRESHOLD_VERY_POOR: float = 120.0
+PM25_THRESHOLD_ELEVATED_RISK: float = 150.0
+
 STANDARD_FAMILY_DISCLAIMER = (
     "Family protection guidance is based on regional environmental observations, forecasts, "
     "and published public-health literature. It is not clinical advice, medical diagnosis, or "
@@ -322,7 +328,11 @@ class FamilyProtectionService:
                     current_metric_summary=f"Current PM2.5: {pm25_val:.0f} µg/m³",
                     forecast_trend=trend,
                     source_reference="CPCB NAQI Advisory / EPA Residential Air Cleaners Guide",
-                    priority=FamilyPriority.urgent if pm25_val > 150 else FamilyPriority.high,
+                    priority=(
+                        FamilyPriority.urgent
+                        if pm25_val > PM25_THRESHOLD_ELEVATED_RISK
+                        else FamilyPriority.high
+                    ),
                     validity_hours=12,
                     limitations="Ensure purifier CADR is sized adequately for room volume.",
                     rule_id="RULE_FAM_GEN_003",
@@ -337,10 +347,10 @@ class FamilyProtectionService:
         # 2. Children Precautionary Guidance (if household has children)
         # ----------------------------------------------------------------------
         if members.children > 0:
-            if pm25_val > 60.0:
+            if pm25_val > PM25_THRESHOLD_MODERATE:
                 child_prio = (
                     FamilyPriority.urgent
-                    if (pm25_val > 120 or conservative_mode)
+                    if (pm25_val > PM25_THRESHOLD_VERY_POOR or conservative_mode)
                     else FamilyPriority.high
                 )
                 cards_by_group[TargetGroup.children.value].append(
@@ -378,7 +388,7 @@ class FamilyProtectionService:
                     "Shift children's outdoor sports and high-exertion play indoors today."
                 )
 
-            if pm25_val > 120.0:
+            if pm25_val > PM25_THRESHOLD_VERY_POOR:
                 cards_by_group[TargetGroup.children.value].append(
                     FamilyRecommendationCard(
                         id=str(uuid4()),
@@ -419,10 +429,10 @@ class FamilyProtectionService:
         # 3. Older Adults Precautionary Guidance (if household has older adults)
         # ----------------------------------------------------------------------
         if members.older_adults > 0:
-            if pm25_val > 60.0:
+            if pm25_val > PM25_THRESHOLD_MODERATE:
                 senior_prio = (
                     FamilyPriority.urgent
-                    if (pm25_val > 120 or conservative_mode)
+                    if (pm25_val > PM25_THRESHOLD_VERY_POOR or conservative_mode)
                     else FamilyPriority.high
                 )
                 cards_by_group[TargetGroup.older_adults.value].append(
@@ -459,7 +469,7 @@ class FamilyProtectionService:
                     "Shift senior morning walks to the afternoon or a HEPA-filtered indoor area."
                 )
 
-            if pm25_val > 120.0:
+            if pm25_val > PM25_THRESHOLD_VERY_POOR:
                 cards_by_group[TargetGroup.older_adults.value].append(
                     FamilyRecommendationCard(
                         id=str(uuid4()),
@@ -492,7 +502,7 @@ class FamilyProtectionService:
         # ----------------------------------------------------------------------
         # 4. Adults Commute & Workout Guidance
         # ----------------------------------------------------------------------
-        if members.adults > 0 and pm25_val > 90.0:
+        if members.adults > 0 and pm25_val > PM25_THRESHOLD_POOR:
             cards_by_group[TargetGroup.adults.value].append(
                 FamilyRecommendationCard(
                     id=str(uuid4()),

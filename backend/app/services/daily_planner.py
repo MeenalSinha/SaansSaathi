@@ -33,6 +33,8 @@ logger = logging.getLogger("app.daily_planner")
 
 
 class DailyPlannerService:
+    """Service providing 24-hour diurnal schedule optimization avoiding pollution peaks."""
+
     def __init__(
         self,
         settings: Settings,
@@ -42,6 +44,7 @@ class DailyPlannerService:
         env_service: EnvironmentalService,
         decision_engine: DecisionEngine,
     ) -> None:
+        """Initialize the daily routine schedule optimization service."""
         self._settings = settings
         self._db = db
         self._household_service = household_service

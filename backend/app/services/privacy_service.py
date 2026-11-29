@@ -36,7 +36,10 @@ logger = logging.getLogger("app.privacy_service")
 
 
 class PrivacyService:
+    """Service governing DPDP Act 2023 compliance, audit logging, and data privacy rights."""
+
     def __init__(self, settings: Settings, db: SupabaseRest) -> None:
+        """Initialize the privacy service with application settings and database gateway."""
         self._settings = settings
         self._db = db
 
@@ -57,7 +60,7 @@ class PrivacyService:
         metadata: dict[str, Any] | None = None,
         fail_closed: bool = False,
     ) -> None:
-        """Appends an immutable audit record. Configurable fail-closed for compliance."""
+        """Record an immutable audit event for DPDP Act 2023 regulatory compliance."""
         try:
             row = {
                 "id": str(uuid4()),
@@ -77,6 +80,7 @@ class PrivacyService:
                 ) from err
 
     async def list_consents(self, user: AuthenticatedUser, token: str) -> list[ConsentRecordDomain]:
+        """Retrieve active and historical consent records for the authenticated user."""
         rows = await self._db.request(
             "GET",
             "consent_records",
